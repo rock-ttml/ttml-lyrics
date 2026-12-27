@@ -19,7 +19,11 @@
   会变成「-.Vaundy.ttml」「-.ttml」这类乱名且永远改不回去，
   每轮规范化还重复 PATCH、计数却为 0。故绝不把原名写进
   实际名，只写安全名，label 与下载按钮保存名保持原文件名；
-- 无 .ttml 附件的发行版补传附件（原文件名 + 完整 label）。
+- 无 .ttml 附件的发行版补传附件（原文件名 + 完整 label）；
+- 仓库里已有 .ttml 却没有对应发行版时自动补建发行版
+  （网友/本人贡献合并后都一样进仓库、进发行版；发行版
+  工作流漏跑/失败时靠这里兜底，草稿传附件校验后才发布，
+  同歌已有发行版绝不重复建）。
 
 由 update-readme 工作流运行（push .ttml / 发行版发布后触发），
 需要 GH_TOKEN/GITHUB_TOKEN 与 GITHUB_REPOSITORY 环境变量。
@@ -35,6 +39,8 @@ import os
 import subprocess
 import re
 import sys
+import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -602,6 +608,175 @@ def build_body(title, song, artist, target_file, contributor, sources,
             [f"- {ln}" for ln in keep_overwrite] + change_table_md(keep_overwrite)
     return "\n".join(lines) + "\n"
 
+def _strip_junk_brackets(text):
+    """剥分轨/内嵌等杂项括号段，(Live) 等版本后缀保留。"""
+    def repl(m):
+        junk = re.search(r"分轨|内嵌|副本|\bcopy\b|已处理|伴奏轨|人声轨"
+                         r"|^\d+\s*轨$", m.group(1), re.I)
+        return "" if junk else m.group(0)
+    out = re.sub(r"\s*[\[【（(]([^\]】）)]*)[\]】）)]", repl, text or "")
+    return re.sub(r"\s+", " ", out).strip()
+
+
+def _ttml_meta(filename):
+    """读 TTML 头部 amll:meta 的 musicName/artists（文件名不全时兜底）。"""
+    try:
+        head = (ROOT / filename).read_text(
+            encoding="utf-8", errors="ignore")[:8192]
+    except Exception:
+        return "", []
+    name, artists = "", []
+    for key, val in re.findall(
+            r'<[^>]*meta[^>]*key="(musicName|artists)"[^>]*value="([^"]*)"',
+            head):
+        if key == "musicName" and val.strip():
+            name = val.strip()
+        elif key == "artists" and val.strip() and val.strip() not in artists:
+            artists.append(val.strip())
+    return name, artists
+
+
+def song_artist_for_file(filename):
+    """补建发行版用的 (歌名, 歌手, 标题)。
+
+    文件名「歌名 - 歌手」按最后一个括号外分隔拆；文件名只有
+    歌手（如「国风堂&哦漏.ttml」）时用 TTML 元数据补歌名，
+    歌手按文件名出现顺序排。"""
+    stem = _strip_junk_brackets(filename[:-5])
+    song, artist = stem, ""
+    if " - " in stem:
+        song, artist = (x.strip() for x in stem.rsplit(" - ", 1))
+        if re.search(r"分轨|内嵌|副本|^\d+\s*轨$", artist, re.I):
+            artist = ""
+    if not artist:
+        meta_name, meta_artists = _ttml_meta(filename)
+        if meta_name and meta_name != song:
+            ordered = sorted(meta_artists,
+                             key=lambda a: stem.find(a) if a in stem else 999)
+            song, artist = meta_name, " & ".join(ordered)
+        elif meta_name == song and meta_artists:
+            artist = " & ".join(meta_artists)
+    title = f"{song} - {artist}" if artist else song
+    return song, artist, title
+
+
+def _file_contributor(filename):
+    """文件最近提交作者 @login（网友/本人都认提交 author）。"""
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(ROOT), "log", "-1", "--format=%H",
+             "--", filename],
+            capture_output=True, text=True, timeout=30)
+        sha = out.stdout.strip()
+        if out.returncode != 0 or not sha:
+            return ""
+        c = api(f"/repos/{REPO}/commits/{sha}")
+        for who in ("author", "committer"):
+            login = ((c.get(who) or {}).get("login") or "")
+            if login and "[bot]" not in login and login != "github-actions":
+                return "@" + login
+    except Exception:
+        pass
+    return ""
+
+
+def _slugify_tag(song, stem):
+    """确定性 tag：英文歌名用 slug，纯中文用「歌名-哈希」。"""
+    ascii_part = unicodedata.normalize("NFKD", song).encode(
+        "ascii", "ignore").decode().lower()
+    slug = re.sub(r"[^a-z0-9]+", "-", ascii_part).strip("-")
+    if len(slug) >= 2:
+        return slug
+    clean = re.sub(r"[\s~^:?*\[\\]+", "-", song).strip("-.")
+    return f"{clean or 'lyrics'}-" + hashlib.sha1(stem.encode()).hexdigest()[:8]
+
+
+def _release_covers_file(rel, filename, song, artist, title):
+    labels = [(a.get("label") or "") for a in rel.get("assets") or []]
+    names = [(a.get("name") or "") for a in rel.get("assets") or []]
+    body = rel.get("body") or ""
+    if filename in labels or filename in names or f"`{filename}`" in body:
+        return True
+    if (rel.get("name") or "").strip() in (title, filename[:-5]):
+        return True
+    return bool(song and artist
+                and parse_field(body, "歌名") == song
+                and parse_field(body, "歌手") == artist)
+
+
+def create_missing_releases(releases, repo_files, matched_files):
+    """仓库有 .ttml 但无发行版时补建（每轮最多 5 首，发布会
+    再触发本工作流续补）。返回新建数；失败只报不拖垮规范化。"""
+    created = 0
+    for filename in repo_files:
+        if created >= 5:
+            break
+        if filename in matched_files:
+            continue
+        local = ROOT / filename
+        try:
+            if not local.exists() or local.stat().st_size == 0:
+                continue
+            song, artist, title = song_artist_for_file(filename)
+            if not song:
+                continue
+            if any(_release_covers_file(r, filename, song, artist, title)
+                   for r in releases):
+                continue
+            contributor = _file_contributor(filename)
+            body = build_body(title, song, artist, filename,
+                              contributor, [], ())
+            base_tag = _slugify_tag(song, filename[:-5])
+            release = None
+            for i in range(1, 6):
+                tag = base_tag if i == 1 else f"{base_tag}-{i}"
+                try:
+                    release = api(f"/repos/{REPO}/releases", method="POST",
+                                  payload={"tag_name": tag, "name": title,
+                                            "body": body, "draft": True})
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code != 422:
+                        raise
+                    # tag 已占用：已有同歌发行版就跳过，绝不重复建
+                    fresh = list_releases()
+                    if any(_release_covers_file(r, filename, song,
+                                                artist, title)
+                           for r in fresh):
+                        release = None
+                        break
+                    print(f"tag {tag} 已被占用，换下一个补建 {filename}")
+            if release is None:
+                continue
+            try:
+                asset = upload_asset(release, local, filename)
+                digest = "sha256:" + hashlib.sha256(
+                    local.read_bytes()).hexdigest()
+                if (asset.get("size") or 0) == 0 or \
+                        (asset.get("digest") and asset["digest"] != digest):
+                    raise RuntimeError("补建附件校验失败")
+            except Exception:
+                # 删草稿与 tag，不留无附件发行版，下次触发重试
+                try:
+                    api(f"/repos/{REPO}/releases/{release['id']}",
+                        method="DELETE")
+                    api(f"/repos/{REPO}/git/refs/tags/"
+                        + urllib.parse.quote(release["tag_name"], safe=""),
+                        method="DELETE")
+                except Exception:
+                    pass
+                raise
+            api(f"/repos/{REPO}/releases/{release['id']}", method="PATCH",
+                payload={"draft": False})
+            print(f"补建发行版：{title}（{release['tag_name']}）")
+            releases.append(release)
+            created += 1
+        except Exception as e:
+            print(f"补建发行版失败 {filename}（下次触发重试）：{e}",
+                  file=sys.stderr)
+    return created
+
+
 def main():
     if not TOKEN:
         print("缺少 GH_TOKEN/GITHUB_TOKEN", file=sys.stderr)
@@ -615,7 +790,9 @@ def main():
         print(f"重复发行版清理失败（下次触发重试）：{e}", file=sys.stderr)
     repo_files = repo_ttml_files()
     changed = 0
-    for rel in list_releases():
+    releases = list_releases()
+    matched_files = set()
+    for rel in releases:
         if rel.get("draft"):
             continue
         body = rel.get("body") or ""
@@ -625,6 +802,8 @@ def main():
         file_field = parse_field(body, "文件")
         contributor = parse_first_contributor(body)
         matched = match_file(body, old_title, song, file_field, repo_files)
+        if matched in repo_files:
+            matched_files.add(matched)
         file_song = file_artist = ""
         if matched.endswith(".ttml") and " - " in matched[:-5]:
             file_song, file_artist = matched[:-5].split(" - ", 1)
@@ -726,6 +905,9 @@ def main():
                 if fixed.get("name") != asset.get("name") or \
                         fixed.get("label") != asset.get("label"):
                     changed += 1
+    # 网友/本人贡献合并进仓库后都应进发行版：发行版工作流
+    # 漏跑或失败时，这里按仓库文件补建缺失发行版兜底
+    changed += create_missing_releases(releases, repo_files, matched_files)
     print(f"完成，共 {changed} 处更新")
     return 0
 
