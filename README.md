@@ -12,7 +12,7 @@
   <a href="https://github.com/rock-ttml/ttml-lyrics/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/rock-ttml/ttml-lyrics?style=flat&label=Stars&color=fa2c55&labelColor=141a38"></a>
 </p>
 
-<p align="center"><sub>♪ 共 39 首歌词 · 39 个发行版 · 1 位贡献者 · 总贡献值 390 分（每首 10 分）</sub></p>
+<p align="center"><sub>♪ 共 40 首歌词 · 39 个发行版 · 1 位贡献者 · 总贡献值 390 分（每首 10 分）</sub></p>
 
 大家用「[TTML 修改](https://rock-ttml.github.io/ttml-editor/)」做好的逐字歌词都在这里：点「▶ 预览」在歌词板里看逐字注音与翻译，点「⬇ .ttml」直接下载歌词文件。
 
@@ -20,11 +20,11 @@
 
 | # | 歌曲 | 歌手 | 上架 | 贡献者 |
 | --- | --- | --- | --- | --- |
-| 01 | **嗵嗵** | DOUDOU | 2026-12-27 | [@zjbenjamin](https://github.com/zjbenjamin) |
-| 02 | **知我** | 国风堂 &amp; 哦漏 | 2026-12-27 | [@zjbenjamin](https://github.com/zjbenjamin) |
-| 03 | **情蛊**（替换） | 白翎 &amp; 朱强 | 2026-12-27 | [@zjbenjamin](https://github.com/zjbenjamin) |
-| 04 | **兰亭序** | 周杰伦 | 2026-12-27 | [@zjbenjamin](https://github.com/zjbenjamin) |
-| 05 | **mabataki** | Vaundy | 2026-12-26 | [@zjbenjamin](https://github.com/zjbenjamin) |
+| 01 | **盗墓笔记·十年人间** | 李常超 (Lao乾妈 | 2026-12-27 | [@zjbenjamin](https://github.com/zjbenjamin) |
+| 02 | **嗵嗵** | DOUDOU | 2026-12-27 | [@zjbenjamin](https://github.com/zjbenjamin) |
+| 03 | **知我** | 国风堂 &amp; 哦漏 | 2026-12-27 | [@zjbenjamin](https://github.com/zjbenjamin) |
+| 04 | **情蛊**（替换） | 白翎 &amp; 朱强 | 2026-12-27 | [@zjbenjamin](https://github.com/zjbenjamin) |
+| 05 | **兰亭序** | 周杰伦 | 2026-12-27 | [@zjbenjamin](https://github.com/zjbenjamin) |
 
 ## 搜索歌词
 
@@ -77,11 +77,12 @@
 | 32 | **极楽浄土** | GARNiDELiA | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E6%9E%81%E6%A5%BD%E6%B5%84%E5%9C%9F%20-%20GARNiDELiA.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E6%9E%81%E6%A5%BD%E6%B5%84%E5%9C%9F-b3ae3e60/GARNiDELiA-4cfb8968.ttml) |
 | 33 | **森罗清浄事祓** | 志方あきこ | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E6%A3%AE%E7%BD%97%E6%B8%85%E6%B5%84%E4%BA%8B%E7%A5%93%20-%20%E5%BF%97%E6%96%B9%E3%81%82%E3%81%8D%E3%81%93.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E6%A3%AE%E7%BD%97%E6%B8%85%E6%B5%84%E4%BA%8B%E7%A5%93-f897afa3/lyrics-634057fb.ttml) |
 | 34 | **生きていたんだよな** | あいみょん | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E7%94%9F%E3%81%8D%E3%81%A6%E3%81%84%E3%81%9F%E3%82%93%E3%81%A0%E3%82%88%E3%81%AA%20-%20%E3%81%82%E3%81%84%E3%81%BF%E3%82%87%E3%82%93.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E7%94%9F%E3%81%8D%E3%81%A6%E3%81%84%E3%81%9F%E3%82%93%E3%81%A0%E3%82%88%E3%81%AA-a2042e3a/lyrics-317b934e.ttml) |
-| 35 | **神のまにまに (神的随波逐流)** | 初音未来 GUMI 镜音铃 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E7%A5%9E%E3%81%AE%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB%20%28%E7%A5%9E%E7%9A%84%E9%9A%8F%E6%B3%A2%E9%80%90%E6%B5%81%29%20-%20%E5%88%9D%E9%9F%B3%E6%9C%AA%E6%9D%A5%20GUMI%20%E9%95%9C%E9%9F%B3%E9%93%83.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E7%A5%9E%E3%81%AE%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB-%E7%A5%9E%E7%9A%84%E9%9A%8F%E6%B3%A2%E9%80%90%E6%B5%81-20261218/GUMI-9b98951f.ttml) |
-| 36 | **红莲华** | LiSA | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E7%BA%A2%E8%8E%B2%E5%8D%8E%20-%20LiSA.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E7%BA%A2%E8%8E%B2%E5%8D%8E-15d34b60/LiSA-35472114.ttml) |
-| 37 | **花昙り (樱花朦胧)** | 佐藤千亜妃 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E8%8A%B1%E6%98%99%E3%82%8A%20%28%E6%A8%B1%E8%8A%B1%E6%9C%A6%E8%83%A7%29%20-%20%E4%BD%90%E8%97%A4%E5%8D%83%E4%BA%9C%E5%A6%83.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E8%8A%B1%E6%98%99%E3%82%8A-%E6%A8%B1%E8%8A%B1%E6%9C%A6%E8%83%A7-e25ef802/lyrics-7824bd71.ttml) |
-| 38 | **茶花开了** | 王睿卓 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E8%8C%B6%E8%8A%B1%E5%BC%80%E4%BA%86%20-%20%E7%8E%8B%E7%9D%BF%E5%8D%93%EF%BC%88%E5%86%85%E5%B5%8C%E5%90%8C%E6%AD%A5%E6%AD%8C%E8%AF%8D%EF%BC%89.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E8%8C%B6%E8%8A%B1%E5%BC%80%E4%BA%86-20261217/lyrics-ed90666d.ttml) |
-| 39 | **踊り子** | Vaundy | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E8%B8%8A%E3%82%8A%E5%AD%90%20-%20Vaundy.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E8%B8%8A%E3%82%8A%E5%AD%90-7234e0e0/Vaundy-e449faf8.ttml) |
+| 35 | **盗墓笔记·十年人间** | 李常超 (Lao乾妈 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E7%9B%97%E5%A2%93%E7%AC%94%E8%AE%B0%C2%B7%E5%8D%81%E5%B9%B4%E4%BA%BA%E9%97%B4%20-%20%E6%9D%8E%E5%B8%B8%E8%B6%85%20%28Lao%E4%B9%BE%E5%A6%88%29.ttml) | — |
+| 36 | **神のまにまに (神的随波逐流)** | 初音未来 GUMI 镜音铃 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E7%A5%9E%E3%81%AE%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB%20%28%E7%A5%9E%E7%9A%84%E9%9A%8F%E6%B3%A2%E9%80%90%E6%B5%81%29%20-%20%E5%88%9D%E9%9F%B3%E6%9C%AA%E6%9D%A5%20GUMI%20%E9%95%9C%E9%9F%B3%E9%93%83.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E7%A5%9E%E3%81%AE%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB-%E7%A5%9E%E7%9A%84%E9%9A%8F%E6%B3%A2%E9%80%90%E6%B5%81-20261218/GUMI-9b98951f.ttml) |
+| 37 | **红莲华** | LiSA | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E7%BA%A2%E8%8E%B2%E5%8D%8E%20-%20LiSA.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E7%BA%A2%E8%8E%B2%E5%8D%8E-15d34b60/LiSA-35472114.ttml) |
+| 38 | **花昙り (樱花朦胧)** | 佐藤千亜妃 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E8%8A%B1%E6%98%99%E3%82%8A%20%28%E6%A8%B1%E8%8A%B1%E6%9C%A6%E8%83%A7%29%20-%20%E4%BD%90%E8%97%A4%E5%8D%83%E4%BA%9C%E5%A6%83.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E8%8A%B1%E6%98%99%E3%82%8A-%E6%A8%B1%E8%8A%B1%E6%9C%A6%E8%83%A7-e25ef802/lyrics-7824bd71.ttml) |
+| 39 | **茶花开了** | 王睿卓 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E8%8C%B6%E8%8A%B1%E5%BC%80%E4%BA%86%20-%20%E7%8E%8B%E7%9D%BF%E5%8D%93%EF%BC%88%E5%86%85%E5%B5%8C%E5%90%8C%E6%AD%A5%E6%AD%8C%E8%AF%8D%EF%BC%89.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E8%8C%B6%E8%8A%B1%E5%BC%80%E4%BA%86-20261217/lyrics-ed90666d.ttml) |
+| 40 | **踊り子** | Vaundy | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E8%B8%8A%E3%82%8A%E5%AD%90%20-%20Vaundy.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E8%B8%8A%E3%82%8A%E5%AD%90-7234e0e0/Vaundy-e449faf8.ttml) |
 
 ## 贡献者
 
