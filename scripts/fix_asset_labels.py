@@ -187,6 +187,25 @@ def match_file(body, title, song, file_field, repo_files):
                 file_artist = stem[len(key) + 3:]
                 if not artist or file_artist == artist:
                     return name
+    # 覆盖时旧「歌名 - 歌手」文件被删、只剩带杂项标注的同歌文件
+    # （如「情蛊 [分轨 - 2轨].ttml」）时，按核心歌名认领现存文件，
+    # 否则说明会继续指向已删文件、补记覆盖也找不到目标。
+    # 只剥分轨/内嵌等杂项括号，(Live) 等版本后缀保留不误认。
+    def core_stem(stem):
+        return re.sub(
+            r"\s*[\[【（(][^\]】）)]*"
+            r"(?:分轨|内嵌\s*TTML|已处理|副本|copy)[^\]】）)]*[\]】）)]",
+            "", stem, flags=re.I).strip()
+    for name in repo_files:
+        core = core_stem(name[:-5])
+        if song and core == song:
+            return name
+        if song and artist and core == f"{song} - {artist}":
+            return name
+        if song and core.startswith(song + " - "):
+            file_artist = core[len(song) + 3:]
+            if not artist or file_artist == artist:
+                return name
     return file_field if file_field.endswith(".ttml") else ""
 
 
