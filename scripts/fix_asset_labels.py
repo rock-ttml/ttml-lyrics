@@ -26,7 +26,11 @@
 - 仓库里已有 .ttml 却没有对应发行版时自动补建发行版
   （网友/本人贡献合并后都一样进仓库、进发行版；发行版
   工作流漏跑/失败时靠这里兜底，草稿传附件校验后才发布，
-  同歌已有发行版绝不重复建）。
+  同歌已有发行版绝不重复建）。补建防与 release-lyrics
+  并发重复（2026-12-27 嗵嗵同秒双建）：文件最近提交
+  10 分钟内不补建（先等主工作流建）、建前重查发行版、
+  发布后发现已有更早的同歌发行版就删掉自己刚建的，
+  规范化结尾再跑一遍重复清理兜底。
 
 由 update-readme 工作流运行（push .ttml / 发行版发布后触发），
 需要 GH_TOKEN/GITHUB_TOKEN 与 GITHUB_REPOSITORY 环境变量。
@@ -736,6 +740,20 @@ def _release_covers_file(rel, filename, song, artist, title):
                 and parse_field(body, "歌手") == artist)
 
 
+def _file_commit_age_seconds(filename):
+    """文件最近提交距今秒数；查不到返回 None（不拦补建）。"""
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(ROOT), "log", "-1", "--format=%ct",
+             "--", filename],
+            capture_output=True, text=True, timeout=30)
+        ts = int(out.stdout.strip())
+        return max(0, int(datetime.datetime.now(
+            datetime.timezone.utc).timestamp()) - ts)
+    except Exception:
+        return None
+
+
 def create_missing_releases(releases, repo_files, matched_files):
     """仓库有 .ttml 但无发行版时补建（每轮最多 5 首，发布会
     再触发本工作流续补）。返回新建数；失败只报不拖垮规范化。"""
@@ -754,6 +772,21 @@ def create_missing_releases(releases, repo_files, matched_files):
                 continue
             if any(_release_covers_file(r, filename, song, artist, title)
                    for r in releases):
+                continue
+            # 防并发重复：合并 push 会同时触发 release-lyrics 与
+            # 本规范化，两边都查到无发行版就会同秒各建一个
+            # （嗵嗵双建）。文件刚提交 10 分钟内先等主工作流建，
+            # 补建只兜底漏跑/失败，下次触发再补不迟。
+            age = _file_commit_age_seconds(filename)
+            if age is not None and age < 600:
+                print(f"补建暂缓 {filename}：提交才 {age} 秒，"
+                      "先等发行版工作流建版")
+                continue
+            # 建前重查一遍最新发行版，别用本轮开始时的旧快照
+            fresh = list_releases()
+            if any(_release_covers_file(r, filename, song, artist, title)
+                   for r in fresh):
+                releases[:] = fresh
                 continue
             contributor = _file_contributor(filename)
             base_tag = _slugify_tag(song, filename[:-5])
@@ -802,6 +835,30 @@ def create_missing_releases(releases, repo_files, matched_files):
                 raise
             api(f"/repos/{REPO}/releases/{release['id']}", method="PATCH",
                 payload={"draft": False})
+            # 发布后自检：并发下若已有更早建的同歌发行版，
+            # 删掉自己刚建的这份（连 tag），只留先到的一份
+            try:
+                others = [r for r in list_releases()
+                          if r.get("id") != release["id"]
+                          and not r.get("draft")
+                          and (r.get("id") or 0) < release["id"]
+                          and _release_covers_file(r, filename, song,
+                                                   artist, title)]
+            except Exception:
+                others = []
+            if others:
+                try:
+                    api(f"/repos/{REPO}/releases/{release['id']}",
+                        method="DELETE")
+                    api(f"/repos/{REPO}/git/refs/tags/"
+                        + urllib.parse.quote(release["tag_name"], safe=""),
+                        method="DELETE")
+                except Exception:
+                    pass
+                print(f"补建与已有发行版重复，已删自己刚建的："
+                      f"{title}（{release['tag_name']}），"
+                      f"保留 {others[0].get('tag_name')}")
+                continue
             print(f"补建发行版：{title}（{release['tag_name']}）")
             releases.append(release)
             created += 1
@@ -943,6 +1000,15 @@ def main():
     # 网友/本人贡献合并进仓库后都应进发行版：发行版工作流
     # 漏跑或失败时，这里按仓库文件补建缺失发行版兜底
     changed += create_missing_releases(releases, repo_files, matched_files)
+    # 结尾再清一遍重复：本轮运行期间 release-lyrics 可能刚建了
+    # 同歌发行版（开头清理时还不存在），同轮清掉不留到下次
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import cleanup_duplicate_releases
+        cleanup_duplicate_releases.cleanup()
+    except Exception as e:
+        print(f"结尾重复发行版清理失败（下次触发重试）：{e}",
+              file=sys.stderr)
     print(f"完成，共 {changed} 处更新")
     return 0
 
