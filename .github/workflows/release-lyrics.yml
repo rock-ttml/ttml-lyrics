@@ -147,13 +147,13 @@ jobs:
                   labels = [(a.get("label") or "") for a in rel.get("assets") or []]
                   names = [(a.get("name") or "") for a in rel.get("assets") or []]
                   # 完整「歌名 - 歌手」/原文件名（先剥分轨标注），或核心歌名与歌手均相同且附件字节数相同；
-                    # 歌手缺失或不同时不做模糊匹配，避免同名异歌手误覆盖
+                    # 双方歌手均有值时必须相同，避免同名异歌手误覆盖；一方缺失（如分轨版无歌手）仍靠核心歌名+字节数认领
                     if (base in labels or base in names
                       or f"`{base}`" in body
                       or (normalize(strip_stem(stem_clean(title)))
                           and normalize(strip_stem(stem_clean(title))) == normalize(strip_stem(stem)))
                       or (core_title(title) and core_title(title) == core_title(stem)
-                          and artist_key(title) and artist_key(title) == artist_key(stem)
+                          and (not artist_key(title) or not artist_key(stem) or artist_key(title) == artist_key(stem))
                           and Path(path).stat().st_size in {a.get("size") for a in rel.get("assets") or []})):
                       matches.append(rel)
               return matches
