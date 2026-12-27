@@ -3,13 +3,18 @@ name: 投稿审核通过通知
 # 人工手动合并 PR 时评论 @投稿人，GitHub 发通知邮件。
 # 自动合并（GITHUB_TOKEN）不触发本工作流，由 auto-merge-ttml
 # 合并步骤内直接评论，两条路径都只通知一次。
+# 必须用 pull_request_target：网友投稿来自 fork，pull_request 事件
+# 的 GITHUB_TOKEN 被强制只读，gh pr comment 会 403 失败（PR #8 实测）。
+# pull_request_target 在目标仓库上下文运行、令牌可写；本工作流不检出
+# PR 代码、只读事件标题与文件列表发评论，无执行 fork 代码的风险。
 on:
-  pull_request:
+  pull_request_target:
     types: [closed]
     branches: [main]
 
 permissions:
   pull-requests: write
+  issues: write
 
 jobs:
   notify:
@@ -22,15 +27,17 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
           # 歌名-歌手优先取 PR 标题（去掉「贡献歌词：」前缀），
           # 标题不规范时退到变更的 .ttml 文件名，再不行用「歌词」兜底。
-          title=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json title --jq '.title')
+          # 标题直接取事件载荷，不依赖 API，避免查询失败拖垮通知。
+          title="$PR_TITLE"
           song="${title#贡献歌词：}"
           song="${song#贡献歌词:}"
           song="$(printf '%s' "$song" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
           if [ -z "$song" ] || [ "$song" = "$title" ]; then
-            file=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json files --jq '[.files[].path | select(endswith(".ttml"))][0] // empty')
+            file=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json files --jq '[.files[].path | select(endswith(".ttml"))][0] // empty' || true)
             if [ -n "$file" ]; then
               song="$(basename "$file" .ttml)"
             elif [ -z "$song" ]; then
