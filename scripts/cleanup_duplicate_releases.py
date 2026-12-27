@@ -95,13 +95,13 @@ def fold(s):
 
 
 def strip_tail_paren(text):
-    return re.sub(r"\s*[（(][^（）()]*[）)]\s*$", "", text or "").strip()
+    # 只剥副本/内嵌等杂项尾缀；(Live)/(Remix) 是版本名，绝不能折掉误删
+    return re.sub(r"\s*[（(\[【][^（）()\[\]【】]*(?:分轨|内嵌|副本|copy|已处理)[^（）()\[\]【】]*[）)\]】]\s*$", "", text or "", flags=re.I).strip()
 
 
 def title_key(release):
     """标题键：去括号尾缀、去尾随序号（CHROMANCE 2 → CHROMANCE）。"""
-    title = strip_tail_paren((release.get("name") or "").strip())
-    title = re.sub(r"\s+\d{1,2}$", "", title)
+    title = strip_junk_brackets(strip_tail_paren((release.get("name") or "").strip()))
     return fold(title)
 
 
@@ -110,7 +110,7 @@ def song_key(release):
     return fold(re.split(r"\s*[-–—]\s*", title, maxsplit=1)[0])
 
 
-JUNK_RE = re.compile(r"分轨|内嵌|副本|copy|已处理|伴奏轨|人声轨|^\d+\s*轨$|轨\s*\d*$", re.I)
+JUNK_RE = re.compile(r"分轨|内嵌|副本|\bcopy\b|已处理|伴奏轨|人声轨|^\d+\s*轨$", re.I)
 
 
 def strip_junk_brackets(text):
@@ -135,9 +135,9 @@ def parse_title_artist(release):
     # 说明表里歌名可能被「-」拆坏成「情蛊 [分轨」：砍掉未闭合的杂项括号尾
     title = re.sub(r"\s*[\[【（(][^\]】）)]*$", "", title).strip()
     if not artist:
-        parts = re.split(r"\s*[-–—]\s*", title, maxsplit=1)
-        if len(parts) == 2:
-            title, artist = parts[0], parts[1]
+        parts = re.split(r"\s+[-–—]\s+", title)
+        if len(parts) >= 2:
+            title, artist = " - ".join(parts[:-1]), parts[-1]
     artist = strip_junk_brackets(artist.strip()).strip(" []【】()（）" + chr(92))
     if JUNK_RE.search(artist):
         artist = ""
@@ -176,7 +176,11 @@ def file_field(release):
 def same_song(a, b):
     """两发行版是否同一首歌（强证据才算，见模块 docstring）。"""
     if asset_digests(a) & asset_digests(b):
-        return True
+        # 内容相同但歌名/歌手明确不同可能是误传/模板，宁可漏删不误删
+        ca0, cb0 = core_song_key(a), core_song_key(b)
+        _, aa0 = parse_title_artist(a); _, ab0 = parse_title_artist(b)
+        if (not ca0 or not cb0 or ca0 == cb0) and (not aa0 or not ab0 or aa0 == ab0):
+            return True
     ta, tb = title_key(a), title_key(b)
     if ta and ta == tb:
         if asset_sizes(a) & asset_sizes(b):
@@ -190,13 +194,15 @@ def same_song(a, b):
     labels_a = asset_labels(a) | ({fa} if fa else set())
     labels_b = asset_labels(b) | ({fb} if fb else set())
     if labels_a & labels_b and song_key(a) and song_key(a) == song_key(b):
-        return True
+        _, aa1 = parse_title_artist(a); _, ab1 = parse_title_artist(b)
+        if not aa1 or not ab1 or aa1 == ab1:
+            return True
     # 核心歌名相同 + 附件字节数完全相同 + 歌手不冲突（缺失/杂项/相近）
     ca, cb = core_song_key(a), core_song_key(b)
     if ca and ca == cb and asset_sizes(a) & asset_sizes(b):
         _, aa = parse_title_artist(a)
         _, ab = parse_title_artist(b)
-        if not aa or not ab or aa == ab or aa in ab or ab in aa:
+        if not aa or not ab or aa == ab:
             return True
     return False
 
@@ -246,6 +252,8 @@ def keeper_score(release):
     _, artist = parse_title_artist(release)
     if artist:
         score += 3
+    if "覆盖更新" in (release.get("body") or ""):
+        score += 2  # 带覆盖记录的是更新后的正版，别留旧版删新版
     if JUNK_RE.search(title) or JUNK_RE.search(release.get("tag_name") or ""):
         score -= 5
     return score
@@ -295,8 +303,9 @@ def cleanup_duplicate_assets(release, dry_run=False):
                     key=lambda a: (0 if a.get("label") else 1,
                                    a.get("created_at") or ""))
     for asset in assets:
+        # 无 digest 时同大小+同 label 也可能是不同内容，绝不删
         key = (asset.get("digest"), asset.get("size")) if asset.get("digest") \
-            else (None, asset.get("size"), fold(asset.get("label")))
+            else (asset.get("id"),)
         if key in seen and (asset.get("size") or 0) > 0:
             print(f"{'[dry-run] ' if dry_run else ''}删除重复附件："
                   f"{release.get('tag_name')} / {asset.get('name')}")

@@ -71,12 +71,18 @@ def collect():
     releases = []
     if TOKEN:
         try:
-            releases = api("/releases?per_page=100")
+            releases = []
+            page = 1
+            while True:
+                batch = api(f"/releases?per_page=100&page={page}")
+                releases += batch
+                if len(batch) < 100: break
+                page += 1
         except Exception as e:
             print(f"发行版读取失败，跳过：{e}", file=sys.stderr)
     # 发行版说明解析贡献者（每发行版记 1 首）
     for rel in releases:
-        m = re.search(r"贡献者[:：]?\s*@([A-Za-z0-9-]+)", rel.get("body") or "")
+        m = re.search(r"(?:首次发布(?:歌词)?|贡献者)[:：]?\s*@([A-Za-z0-9-]+)", rel.get("body") or "")
         if m:
             per_user[m.group(1)] += 1
     if not per_user:  # 兜底：git 作者
@@ -96,17 +102,18 @@ def recent_uploads(files, releases, limit=5):
     authors = git_authors(files)
     rel_user = {}
     for rel in releases:
-        m = re.search(r"贡献者[:：]?\s*@([A-Za-z0-9-]+)", rel.get("body") or "")
+        m = re.search(r"(?:首次发布(?:歌词)?|贡献者)[:：]?\s*@([A-Za-z0-9-]+)", rel.get("body") or "")
         if m:
             rel_user[rel.get("name") or ""] = m.group(1)
     rows = []
     for f in files:
         ts, date = 0, ""
         try:
+            # 最近一次触碰（新增/覆盖修改都算），同路径覆盖也要进最近上架
             line = subprocess.check_output(
-                ["git", "log", "--diff-filter=A", "--format=%ct %cs", "--",
+                ["git", "log", "-1", "--format=%ct %cs", "--",
                  str(f.relative_to(ROOT))],
-                cwd=ROOT, text=True, timeout=15).strip().splitlines()[-1]
+                cwd=ROOT, text=True, timeout=15).strip().splitlines()[0]
             ts_s, date = line.split(None, 1)
             ts = int(ts_s)
         except Exception:
@@ -128,7 +135,7 @@ def recent_uploads(files, releases, limit=5):
 
 
 JUNK_RE = re.compile(
-    r"分轨|内嵌|副本|copy|已处理|伴奏轨|人声轨|^\d+\s*轨$|轨\s*\d*$", re.I)
+    r"分轨|内嵌|副本|\bcopy\b|已处理|伴奏轨|人声轨|^\d+\s*轨$", re.I)
 
 
 def strip_junk_brackets(text):
@@ -168,16 +175,15 @@ def split_song(stem):
 
 
 def release_for_file(f, releases):
-    """按文件名/label/核心歌名找这首歌对应的发行版，找不到返回 None。"""
-    core, _ = split_song(f.stem)
+    """按文件名/label/歌名+歌手找发行版；同歌名不同歌手绝不串。"""
+    core, artist = split_song(f.stem)
     for r in releases:
-        body = r.get("body") or ""
         labels = [(a.get("label") or "") for a in r.get("assets") or []]
-        if f.name in body or f.name in labels:
+        if f.name in labels or f"`{f.name}`" in (r.get("body") or ""):
             return r
     for r in releases:
-        r_song, _ = split_song(r.get("name") or "")
-        if core and r_song == core:
+        r_song, r_artist = split_song(r.get("name") or "")
+        if core and r_song == core and (not artist or not r_artist or artist == r_artist):
             return r
     return None
 
@@ -207,13 +213,13 @@ def is_replacement(f, date, releases):
             import datetime
             gap = (datetime.date.fromisoformat(date)
                    - datetime.date.fromisoformat(published)).days
-            if gap > 2 or "覆盖" in body or "最近修改" in body or "替换" in body:
+            if "覆盖更新" in body:
                 return True
     try:
         commit = subprocess.check_output(
-            ["git", "log", "--diff-filter=A", "--format=%H", "--",
+            ["git", "log", "-1", "--format=%H", "--",
              str(f.relative_to(ROOT))],
-            cwd=ROOT, text=True, timeout=15).strip().splitlines()[-1]
+            cwd=ROOT, text=True, timeout=15).strip().splitlines()[0]
         deleted = subprocess.check_output(
             ["git", "show", "--diff-filter=D", "--name-only",
              "--format=", commit],
@@ -232,31 +238,15 @@ def cell(text):
 
 
 def asset_url_for(f, releases):
-    """发行版附件直链 releases/download/<tag>/<附件名>，点开即下载落文件，
-    不跳发行版页面；优先用 API 给的 browser_download_url（附件名已被
-    GitHub 净化时以 API 为准）。尚无发行版返回 None。"""
-    head = f.stem.split("（")[0].strip()
-    for r in releases:
-        name = r.get("name") or ""
-        body = r.get("body") or ""
-        if not (f.stem in name or (head and head in name)
-                or (len(name) >= 2 and name in f.stem) or f.name in body):
-            continue
-        ttml_assets = [a for a in r.get("assets") or []
-                       if (a.get("name") or "").lower().endswith(".ttml")]
-        # 多附件时优先选附件名与本首歌对应的，避免串到别的歌；
-        # 单附件直接用（附件名可能已被 GitHub 净化成 -.TTML.ttml 之类）。
-        # label 与文件名完全一致优先，子串命中可能串到同名前缀的另一首
-        pick = next((a for a in ttml_assets
-                     if (a.get("label") or "") == f.name), None) or next(
-                    (a for a in ttml_assets
-                     if head and head in (a.get("label") or a.get("name") or "")),
-                    ttml_assets[0] if len(ttml_assets) == 1 else None)
-        if pick:
-            return pick.get("browser_download_url") or (
-                f"https://github.com/{REPO}/releases/download/"
-                f"{quote(r.get('tag_name') or '')}/{quote(pick['name'])}")
-    return None
+    """只用歌名+歌手对上的发行版附件，绝不按子串串到同名另一首。"""
+    r = release_for_file(f, releases)
+    if not r:
+        return None
+    assets = [a for a in r.get("assets") or [] if (a.get("name") or "").lower().endswith(".ttml")]
+    pick = next((a for a in assets if (a.get("label") or "") == f.name), None) or (assets[0] if len(assets) == 1 else None)
+    if not pick:
+        return None
+    return pick.get("browser_download_url") or f"https://github.com/{REPO}/releases/download/{quote(r.get('tag_name') or '')}/{quote(pick['name'])}"
 
 
 def build_readme(files, releases, per_user):

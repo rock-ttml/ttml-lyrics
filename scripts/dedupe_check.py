@@ -45,17 +45,20 @@ def song_artist(stem):
         if new == name:
             break
         name = new.strip()
-    parts = re.split(r"\s*[-–—]\s*", name, maxsplit=1)
-    if len(parts) == 2 and parts[0] and parts[1]:
-        # 歌手尾随裸数字按副本折叠（CHROMANCE 2 = CHROMANCE）；
-        # 歌名尾随数字不折（续作可能是真名）
-        artist = re.sub(r"\s+\d{1,2}$", "", parts[1].strip())
-        return normalize(parts[0]), normalize(artist)
+    # 只认括号外的「 - 」且取最后一个：歌名本身可带连字符，
+    # 「情蛊 [分轨 - 2轨]」已剥杂项；歌手尾随数字可能是真名不折
+    depth, cut = 0, -1
+    for i, ch in enumerate(name):
+        if ch in "[【（(": depth += 1
+        elif ch in "]】）)": depth = max(0, depth - 1)
+        elif depth == 0 and name.startswith(" - ", i): cut = i
+    if cut > 0:
+        return normalize(name[:cut]), normalize(name[cut + 3:])
     return normalize(name), ""
 
 
 def content_hash(path):
-    data = path.read_bytes().replace(b"\r\n", b"\n").rstrip(b"\n")
+    data = path.read_bytes().lstrip(b"\xef\xbb\xbf").replace(b"\r\n", b"\n").rstrip(b"\n")
     return hashlib.sha256(data).hexdigest()
 
 

@@ -28,6 +28,7 @@
 同一首歌只留一个正版，再做下面的规范化，避免给重复版白干活。
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -124,10 +125,10 @@ def restore_asset_name(asset, target_file):
             return asset
 
 
-def upload_asset(release, filepath, label):
+def upload_asset(release, filepath, label, name=None):
     # 实际名用安全名（原名会被 GitHub 净化成乱名），label 原文件名
     url = (f"https://uploads.github.com/repos/{REPO}/releases/{release['id']}/assets"
-           f"?name={urllib.parse.quote(safe_asset_name(label))}"
+           f"?name={urllib.parse.quote(name or safe_asset_name(label))}"
            f"&label={urllib.parse.quote(label)}")
     req = urllib.request.Request(
         url, method="POST", data=filepath.read_bytes(),
@@ -167,7 +168,7 @@ def match_file(body, title, song, file_field, repo_files):
         return file_field
     decoded = urllib.parse.unquote(body)
     for name in repo_files:
-        if name in body or name in decoded:
+        if f"`{name}`" in body or f"`{name}`" in decoded:
             return name
     # 歌名+歌手全对上优先；只对歌名时须歌手也对得上或缺歌手，
     # 不能按字母序拿同歌名另一歌手的版本顶替
@@ -461,7 +462,23 @@ def supplement_overwrite(rel, target_file, lines):
             ["git", "-C", str(ROOT), "show", f"{sha}^:{target_file}"],
             capture_output=True, text=True, timeout=30)
         if old.returncode != 0 or not old.stdout:
-            return lines  # 首次新增，不是覆盖
+            # 改名/删旧文件覆盖：同提交删了另一份 .ttml 且核心歌名相同
+            deleted = subprocess.run(
+                ["git", "-C", str(ROOT), "show", "--diff-filter=D",
+                 "--name-only", "--format=", sha],
+                capture_output=True, text=True, timeout=30)
+            found = None
+            for name in deleted.stdout.splitlines():
+                name = name.strip()
+                if name.lower().endswith(".ttml") and name != target_file:
+                    cand = subprocess.run(
+                        ["git", "-C", str(ROOT), "show", f"{sha}^:{name}"],
+                        capture_output=True, text=True, timeout=30)
+                    if cand.returncode == 0 and cand.stdout:
+                        found = cand; break
+            if not found:
+                return lines  # 首次新增，不是覆盖
+            old = found
         new_text = (ROOT / target_file).read_text(
             encoding="utf-8", errors="replace")
         if old.stdout.replace("\r\n", "\n") == new_text.replace("\r\n", "\n"):
@@ -683,6 +700,21 @@ def main():
                 changed += 1
             else:
                 print(f"警告：{title} 无附件且仓库无 {target_file}")
+        # 附件内容与仓库文件不一致（工作流漏同步）时先换附件再改名
+        local_file = ROOT / target_file
+        if assets and local_file.exists():
+            digest = "sha256:" + hashlib.sha256(local_file.read_bytes()).hexdigest()
+            if not any((a.get("digest") or "") == digest for a in assets):
+                try:
+                    new_asset = upload_asset(rel, local_file, target_file, name=safe_asset_name(target_file)[:-5] + "-new.ttml")
+                    if (new_asset.get("digest") or "") == digest:
+                        for old_a in assets:
+                            try: api(f"/repos/{REPO}/releases/assets/{old_a['id']}", method="DELETE")
+                            except Exception: pass
+                        assets = [new_asset]; changed += 1
+                        print(f"{title}：附件内容已同步仓库文件")
+                except Exception as e:
+                    print(f"{title}：附件同步失败（下次重试）：{e}")
         for asset in assets:
             # 实际名应为安全名、label 应为原文件名；存量乱名
             # （-.Vaundy.ttml / -.ttml 等 GitHub 净化产物）改成安全名
