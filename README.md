@@ -12,7 +12,7 @@
   <a href="https://github.com/rock-ttml/ttml-lyrics/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/rock-ttml/ttml-lyrics?style=flat&label=Stars&color=fa2c55&labelColor=141a38"></a>
 </p>
 
-<p align="center"><sub>♪ 共 41 首歌词 · 40 个发行版 · 1 位贡献者 · 总贡献值 400 分（每首 10 分）</sub></p>
+<p align="center"><sub>♪ 共 41 首歌词 · 41 个发行版 · 1 位贡献者 · 总贡献值 410 分（每首 10 分）</sub></p>
 
 大家用「[TTML 修改](https://rock-ttml.github.io/ttml-editor/)」做好的逐字歌词都在这里：点「▶ 预览」在歌词板里看逐字注音与翻译，点「⬇ .ttml」直接下载歌词文件。
 
@@ -61,7 +61,7 @@
 | 16 | **Zoo** | Disney Shakira | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=Zoo%20-%20Disney%20Shakira.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/Zoo-20261219/Zoo-Disney-Shakira.ttml) |
 | 17 | **mabataki** | Vaundy | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=mabataki%20-%20Vaundy.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/mabataki-eb0b08ce/mabataki-Vaundy.ttml) |
 | 18 | **secret base～君がくれたもの～ (10 years after Ver.)** | 茅野爱衣 戸松遥 早见沙织 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=secret%20base%EF%BD%9E%E5%90%9B%E3%81%8C%E3%81%8F%E3%82%8C%E3%81%9F%E3%82%82%E3%81%AE%EF%BD%9E%20%2810%20years%20after%20Ver.%29%20-%20%E8%8C%85%E9%87%8E%E7%88%B1%E8%A1%A3%20%E6%88%B8%E6%9D%BE%E9%81%A5%20%E6%97%A9%E8%A7%81%E6%B2%99%E7%BB%87.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/secret-base-%E5%90%9B%E3%81%8C%E3%81%8F%E3%82%8C%E3%81%9F%E3%82%82%E3%81%AE-10-years-after-Ver.-4d0ecb9e/secret-base-10-years-after-Ver.-97044f8a.ttml) |
-| 19 | **this is what winter feels like** | JVKE | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=this%20is%20what%20winter%20feels%20like%20-%20JVKE.ttml) | — |
+| 19 | **this is what winter feels like** | JVKE | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=this%20is%20what%20winter%20feels%20like%20-%20JVKE.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/this-is-what-winter-feels-like-jvke/this-is-what-winter-feels-like-JVKE.ttml) |
 | 20 | **ソシアルイル** | 初音ミク v flower manika | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB%20-%20%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%20v%20flower%20manika.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB-20261218/v-flower-manika-dd834d35.ttml) |
 | 21 | **タングステン** | LIL LEAGUE from EXILE TRIBE | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E3%82%BF%E3%83%B3%E3%82%B0%E3%82%B9%E3%83%86%E3%83%B3%20-%20LIL%20LEAGUE%20from%20EXILE%20TRIBE.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E3%82%BF%E3%83%B3%E3%82%B0%E3%82%B9%E3%83%86%E3%83%B3-20261218/LIL-LEAGUE-from-EXILE-TRIBE-16f380a0.ttml) |
 | 22 | **ブルーバード** | いきものがかり | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%90%E3%83%BC%E3%83%89%20-%20%E3%81%84%E3%81%8D%E3%82%82%E3%81%AE%E3%81%8C%E3%81%8B%E3%82%8A.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E3%83%96%E3%83%AB%E3%83%BC%E3%83%90%E3%83%BC%E3%83%89-faadfc83/lyrics-eced2c71.ttml) |
@@ -87,7 +87,7 @@
 
 ## 贡献者
 
-- <img src="https://github.com/zjbenjamin.png?size=56" alt="@zjbenjamin" width="28" height="28"> **[@zjbenjamin](https://github.com/zjbenjamin)** — 贡献 40 首 · 400 分
+- <img src="https://github.com/zjbenjamin.png?size=56" alt="@zjbenjamin" width="28" height="28"> **[@zjbenjamin](https://github.com/zjbenjamin)** — 贡献 41 首 · 410 分
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里。
 
