@@ -7,9 +7,11 @@
 - 说明改为新样式：标题 + 表格（歌名/歌手/文件/首次发布）+
   下载/预览按钮链接，不露裸长链接，保留原歌词来源链接；
 - 仓库 .ttml 文件名保留原有的歌名/歌手文件名，覆盖时不重命名；
-  下载按钮指向发行版附件直链（releases/download，点开即
-  attachment 直接下载；raw 是 text/plain 只会在浏览器打开文本，
-  邮件里点下载不算直链），与 README 的下载链接同口径；
+  下载按钮指向工具页下载链接（ttml-editor/?download=文件名，
+  打开工具页自动按完整原文件名「歌名 - 歌手.ttml」下载，
+  与工具页歌单「下载文件」同一逻辑；发行版附件实际名是
+  GitHub 净化的安全名、raw 是 text/plain 只显示文本，
+  两者保存名都不对，故不作下载按钮）；
 - 发行说明保留历次「覆盖更新：日期时间」记录，规范化时不抹掉，
   唯首次发布后10分钟内规范化同步误记的覆盖记录清理掉；
 - 覆盖替换后自动补充「最近修改时间」与「内容变动描述表」
@@ -560,16 +562,11 @@ def build_body(title, song, artist, target_file, contributor, sources,
     # 同一模板，改一处须三处同步）：标题+引用+emoji 表格+按钮行，
     # 来源只显示域名不裸露长链接，覆盖记录 ### 🕘 分节
     quoted = urllib.parse.quote(target_file)
-    # 下载直链 = 发行版附件（attachment 直接下载）；raw 链接是
-    # text/plain，邮件/浏览器里点开只显示文本不下载。附件实际名
-    # 恒为安全名（规范化保证），与 browser_download_url 一致。
-    # 无 tag 时（不应发生）才退回 raw，至少能打开文件。
-    if tag_name:
-        download = (f"https://github.com/{REPO}/releases/download/"
-                    f"{urllib.parse.quote(tag_name, safe='')}/"
-                    f"{urllib.parse.quote(safe_asset_name(target_file))}")
-    else:
-        download = f"https://raw.githubusercontent.com/{REPO}/main/{quoted}"
+    # 下载链接 = 工具页下载（?download=文件名）：打开工具页
+    # 自动按完整原文件名下载，与工具页歌单「下载文件」同一
+    # 逻辑；附件实际名是安全名、raw 只显示文本，都不用。
+    # tag_name 参数保留兼容调用方，不再拼附件直链。
+    download = ("https://rock-ttml.github.io/ttml-editor/?download=" + quoted)
     blob = f"https://github.com/{REPO}/blob/main/{quoted}"
     preview = ("https://rock-ttml.github.io/ttml-editor/?preview=" + quoted)
     who = contributor if contributor and contributor != "—" else ""
@@ -621,7 +618,8 @@ def build_body(title, song, artist, target_file, contributor, sources,
         "",
         "---",
         "",
-        "附件即歌词文件，下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。"
+        "点「下载歌词」会打开工具页并按原文件名自动下载，"
+        "下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。"
         "想贡献你的歌词：打开 [TTML 修改]"
         "(https://rock-ttml.github.io/ttml-editor/)，"
         "登录 GitHub 后一键贡献即可。",
