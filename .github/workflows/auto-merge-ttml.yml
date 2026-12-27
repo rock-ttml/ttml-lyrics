@@ -206,7 +206,8 @@ jobs:
           set -euo pipefail
           # 已有人工批准，不再由机器人自批；合并前复查 PR 状态与 head 未变。
           state=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json state,headRefOid --jq '.state + " " + .headRefOid')
-          state=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json state,headRefOid,baseRefName --jq '.state + " " + .headRefOid + " " + .baseRefName')           echo "PR 状态、head 与目标分支: $state"
+          state=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json state,headRefOid,baseRefName --jq '.state + " " + .headRefOid + " " + .baseRefName')
+          echo "PR 状态、head 与目标分支: $state"
           if [ "$state" != "OPEN $HEAD_SHA main" ]; then
             echo "::warning::PR 已关闭/已合并或 head 已变更，跳过自动合并。"
             exit 0
@@ -234,3 +235,6 @@ jobs:
           # GITHUB_TOKEN 合并不会触发 push 工作流，显式补触发发行与 README 更新。
           gh workflow run release-lyrics.yml --repo "$REPO" --ref main -f target="$merge_sha" || echo "::warning::补触发 release-lyrics.yml 失败，请手动触发"
           gh workflow run update-readme.yml --repo "$REPO" --ref main || echo "::warning::补触发 update-readme.yml 失败，请手动触发"
+          # 投稿审核成功通知：评论 @投稿人，GitHub 会发通知邮件
+          author=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json author --jq '.author.login')
+          gh pr comment "$PR_NUMBER" --repo "$REPO" --body "@$author 🎉 投稿审核通过！你的歌词已合并进仓库，发行版正在自动发布：https://github.com/$REPO/releases 。感谢贡献！" || echo "::warning::审核通过通知评论失败"
