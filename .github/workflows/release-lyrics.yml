@@ -511,11 +511,10 @@ jobs:
 
           def notes_for(path, tag_name=""):
               # 与 scripts/fix_asset_labels.py build_body 同模板：
-              # 下载按钮指向发行版附件直链（releases/download，
-              # 点开即 attachment 直接下载）；raw 是 text/plain，
-              # 邮件里点开只显示文本、不算直链。附件实际名恒为
-              # desired_asset_name 的安全名，与 browser_download_url
-              # 一致。无 tag 时（不应发生）才退回 raw。
+              # 下载按钮指向工具页下载链接（?download=文件名，
+              # 打开工具页自动按完整原文件名下载，与工具页歌单
+              # 「下载文件」同一逻辑）；附件实际名是安全名、
+              # raw 只显示文本，都不作下载按钮。
               name = stem_clean(Path(path).stem)
               parts = re.split(r"\s+[-–—]\s+(?![^\[【]*[\]】])", name, maxsplit=1)
               title = parts[0]
@@ -523,13 +522,8 @@ jobs:
               size = Path(path).stat().st_size
               size_text = f"{size / 1024:.1f} KB" if size >= 1024 else f"{size} 字节"
               blob = f"https://github.com/{REPO}/blob/main/{urllib.parse.quote(path)}"
-              if tag_name:
-                  download = (f"https://github.com/{REPO}/releases/download/"
-                              f"{urllib.parse.quote(tag_name, safe='')}/"
-                              f"{urllib.parse.quote(desired_asset_name(path))}")
-              else:
-                  download = (f"https://raw.githubusercontent.com/{REPO}/main/"
-                              f"{urllib.parse.quote(path)}")
+              download = ("https://rock-ttml.github.io/ttml-editor/?download="
+                          + urllib.parse.quote(Path(path).name))
               preview = ("https://rock-ttml.github.io/ttml-editor/?preview="
                          + urllib.parse.quote(Path(path).name))
               _sha, first_who, _when = commit_info()
@@ -556,7 +550,7 @@ jobs:
 
           ---
 
-          附件即歌词文件，下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。想贡献你的歌词：打开 [TTML 修改](https://rock-ttml.github.io/ttml-editor/)，登录 GitHub 后一键贡献即可。
+          点「下载歌词」会打开工具页并按原文件名自动下载，下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。想贡献你的歌词：打开 [TTML 修改](https://rock-ttml.github.io/ttml-editor/)，登录 GitHub 后一键贡献即可。
 
           > 💖 **感谢投稿人**　感谢 {first_who} 首次发布这首歌词。每一份投稿，都让曲库更完整一点，谢谢你们。
           """
