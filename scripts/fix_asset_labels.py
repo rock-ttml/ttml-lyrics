@@ -564,7 +564,17 @@ def build_body(title, song, artist, target_file, contributor, sources,
         size_row = f"| 💾 大小 | {size_text} |\n"
     except OSError:
         pass
+    # 覆盖贡献者（去重、保序），感谢段一并致谢
+    ow_who = []
+    for ln in keep_overwrite:
+        m = re.search(r"覆盖贡献者\s*@([A-Za-z0-9][A-Za-z0-9-]*)", ln)
+        if m and ("@" + m.group(1)) not in ow_who:
+            ow_who.append("@" + m.group(1))
     lines = [
+        '<p align="center"><img src="https://raw.githubusercontent.com/'
+        'rock-ttml/ttml-editor/main/assets/logo-hd.svg" width="72" '
+        'alt="TTML 修改"></p>',
+        "",
         f"## 🎵 {md_escape(title)}",
         "",
         "> TTML 逐字歌词" + (f" · 首次发布歌词 {who}" if who else ""),
@@ -596,11 +606,21 @@ def build_body(title, song, artist, target_file, contributor, sources,
         "---",
         "",
         "附件即歌词文件，下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。"
-        + (f"感谢 {who} 首次发布这首歌词。" if who.startswith("@") else "")
-        + "想贡献你的歌词：打开 [TTML 修改]"
-          "(https://rock-ttml.github.io/ttml-editor/)，"
-          "登录 GitHub 后一键贡献即可。",
+        "想贡献你的歌词：打开 [TTML 修改]"
+        "(https://rock-ttml.github.io/ttml-editor/)，"
+        "登录 GitHub 后一键贡献即可。",
     ]
+    thanks = []
+    if who.startswith("@"):
+        thanks.append(f"感谢 {who} 首次发布这首歌词")
+    others = [w for w in ow_who if w != who]
+    if others:
+        thanks.append("感谢 " + "、".join(others) + " 覆盖更新、完善这首歌词")
+    elif who.startswith("@") and ow_who:
+        thanks.append(f"也感谢 {who} 后续覆盖更新")
+    if thanks:
+        lines += ["", "> 💖 **感谢投稿人**　" + "；".join(thanks)
+                  + "。每一份投稿，都让曲库更完整一点，谢谢你们。"]
     if sources:
         lines += ["", f"**🔗 歌词来源**　{source_links_md(sources)}"]
     if keep_overwrite:
