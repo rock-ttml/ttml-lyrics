@@ -116,7 +116,27 @@ jobs:
                       and (a.get("size") or 0) > 0]
 
 
-          def find_matches(releases, path):
+          STEM_WORDS = r"(?:vocals?|instrumental|inst\.?|accompaniment|backing(?:\s+(?:vocals?|track))?|karaoke|stems?|off[\s-]?vocal|on[\s-]?vocal|人声|伴奏|分轨|纯音乐|消音|主唱轨|和声轨)"
+            def strip_stem(s):
+                # 剥分轨标注：[Vocal]/(伴奏)/- Instrumental/尾随 Vocal 等；其它括号保留
+                s = re.sub(rf"[\[【（(][^\]】）)]*?{STEM_WORDS}[^\]】）)]*[\]】）)]", "", s or "", flags=re.I)
+                s = re.sub(rf"\s+[-–—]\s+{STEM_WORDS}(?:\s*(?:版|version|only))?\s*(?=\s+[-–—]\s+|$)", "", s, flags=re.I)
+                s = re.sub(rf"[\s_]+{STEM_WORDS}(?:\s*(?:版|version|only))?\s*$", "", s, flags=re.I)
+                s = re.sub(rf"\s+{STEM_WORDS}(?:\s*(?:版|version|only))?(?=\s+[-–—]\s+)", "", s, flags=re.I)
+                return re.sub(r"\s+", " ", s).strip(" -–—_")
+            def split_title_artist(s):
+                # 先剥分轨标注，再拆「歌名 - 歌手」，歌手取最后一段
+                parts = re.split(r"\s+[-–—]\s+", strip_stem(stem_clean(s)))
+                if len(parts) < 2:
+                    return parts[0], ""
+                return " - ".join(parts[:-1]), parts[-1]
+            def core_title(s):
+                title, _ = split_title_artist(s)
+                return normalize(re.sub(r"[\[【（(][^\]】）)]*[\]】）)]", "", title))
+            def artist_key(s):
+                _, artist = split_title_artist(s)
+                return normalize(re.sub(r"[\[【（(][^\]】）)]*[\]】）)]", "", artist))
+            def find_matches(releases, path):
               """同歌名 / 同仓库文件名的已有发行版（工具已建的也认）。"""
               base = Path(path).name
               stem = stem_clean(Path(path).stem)
@@ -126,11 +146,15 @@ jobs:
                   body = rel.get("body") or ""
                   labels = [(a.get("label") or "") for a in rel.get("assets") or []]
                   names = [(a.get("name") or "") for a in rel.get("assets") or []]
-                  # 完整「歌名 - 歌手」/原文件名，或核心歌名相同且附件字节数相同（分轨标注/歌手缺失的同歌多版）
-                  if (base in labels or base in names
-                          or f"`{base}`" in body
-                          or (normalize(stem_clean(title))
-                              and normalize(stem_clean(title)) == normalize(stem)) or (normalize(re.split(r"\s+[-–—]\s+", re.sub(r"[\[【（(][^\]】）)]*[\]】）)]", "", stem_clean(title)))[0]) and normalize(re.split(r"\s+[-–—]\s+", re.sub(r"[\[【（(][^\]】）)]*[\]】）)]", "", stem_clean(title)))[0]) == normalize(re.split(r"\s+[-–—]\s+", re.sub(r"[\[【（(][^\]】）)]*[\]】）)]", "", stem))[0]) and Path(path).stat().st_size in {a.get("size") for a in rel.get("assets") or []})):
+                  # 完整「歌名 - 歌手」/原文件名（先剥分轨标注），或核心歌名与歌手均相同且附件字节数相同；
+                    # 歌手缺失或不同时不做模糊匹配，避免同名异歌手误覆盖
+                    if (base in labels or base in names
+                      or f"`{base}`" in body
+                      or (normalize(strip_stem(stem_clean(title)))
+                          and normalize(strip_stem(stem_clean(title))) == normalize(strip_stem(stem)))
+                      or (core_title(title) and core_title(title) == core_title(stem)
+                          and artist_key(title) and artist_key(title) == artist_key(stem)
+                          and Path(path).stat().st_size in {a.get("size") for a in rel.get("assets") or []})):
                       matches.append(rel)
               return matches
 
@@ -218,7 +242,7 @@ jobs:
                   out = subprocess.run(
                       ["git", "log", "-1", "--format=%H%x00%an%x00%cI", sha],
                       capture_output=True, text=True)
-                  parts = out.stdout.strip().split("\0")
+                parts = out.stdout.strip().split("\0")
                   if out.returncode == 0 and len(parts) == 3:
                       sha, _an, iso = parts
                       try:
@@ -282,7 +306,7 @@ jobs:
                   if old == new:
                       return "内容与上一版相同"
                   a, b = _ttml_lines(old), _ttml_lines(new)
-                  parts = []
+                parts = []
                   for tag, label in (("title", "歌名"), ("artist", "歌手")):
                       ov, nv = _meta_field(old, tag), _meta_field(new, tag)
                       if ov != nv and (ov or nv):
