@@ -263,9 +263,13 @@ def overwrite_lines(body, created_at=""):
         if re.match(r"^[-*]?\s*覆盖更新[:：]", ln.strip()):
             line = ln.strip().lstrip("-* ").strip()
             t = _line_time(line)
-            if created and t and datetime.timedelta(0) <= t - created \
+            substantive = any(k in line for k in (
+                "调整时间轴", "修改歌词文字", "翻译", "注音", "歌词行",
+                "背景歌词", "逐字时间点"))
+            if created and t and not substantive and \
+                    datetime.timedelta(0) <= t - created \
                     <= datetime.timedelta(minutes=10):
-                continue
+                continue  # 10分钟内仅格式同步的误记才清理，真改动保留
             if line not in out:
                 out.append(line)
     return out
@@ -421,13 +425,13 @@ def supplement_overwrite(rel, target_file, lines):
             datetime.timezone(datetime.timedelta(hours=8)))
         when = when_dt.strftime("%Y-%m-%d %H:%M:%S")
         created_at = rel.get("created_at") or ""
+        within_guard = False
         if created_at:
             created = datetime.datetime.strptime(
                 created_at, "%Y-%m-%dT%H:%M:%SZ").replace(
                 tzinfo=datetime.timezone.utc)
-            if when_dt.astimezone(datetime.timezone.utc) - created \
-                    <= datetime.timedelta(minutes=10):
-                return lines  # 首次发布10分钟内不记覆盖（定版守卫）
+            within_guard = (when_dt.astimezone(datetime.timezone.utc)
+                            - created <= datetime.timedelta(minutes=10))
         for ln in lines:
             if sha[:7] in ln:
                 return lines
@@ -452,6 +456,10 @@ def supplement_overwrite(rel, target_file, lines):
         except Exception:
             pass
         summary = diff_summary(old.stdout, new_text)
+        if within_guard and not any(k in summary for k in (
+                "调整时间轴", "修改歌词文字", "翻译", "注音", "歌词行",
+                "背景歌词", "逐字时间点")):
+            return lines  # 首次10分钟内仅格式同步不记，真覆盖照记
         line = (f"覆盖更新：{when}（北京时间），由覆盖贡献者{author} "
                 f"覆盖替换歌词文件「{target_file}」（提交 {sha[:7]}）"
                 + (f"。相比上一版：{summary}" if summary else ""))
