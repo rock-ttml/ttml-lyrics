@@ -12,7 +12,7 @@
   <a href="https://github.com/rock-ttml/ttml-lyrics/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/rock-ttml/ttml-lyrics?style=flat&label=Stars&color=fa2c55&labelColor=141a38"></a>
 </p>
 
-<p align="center"><sub>♪ 共 38 首歌词 · 37 个发行版 · 1 位贡献者 · 总贡献值 370 分（每首 10 分）</sub></p>
+<p align="center"><sub>♪ 共 38 首歌词 · 38 个发行版 · 1 位贡献者 · 总贡献值 380 分（每首 10 分）</sub></p>
 
 大家用「[TTML 修改](https://rock-ttml.github.io/ttml-editor/)」做好的逐字歌词都在这里：点「▶ 预览」在歌词板里看逐字注音与翻译，点「⬇ .ttml」直接下载歌词文件。
 
@@ -68,7 +68,7 @@
 | 23 | **レクイエム (安魂曲)** | 柊奈绪 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E3%83%AC%E3%82%AF%E3%82%A4%E3%82%A8%E3%83%A0%20%28%E5%AE%89%E9%AD%82%E6%9B%B2%29%20-%20%E6%9F%8A%E5%A5%88%E7%BB%AA.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E3%83%AC%E3%82%AF%E3%82%A4%E3%82%A8%E3%83%A0-%E5%AE%89%E9%AD%82%E6%9B%B2-bd8045cf/lyrics-2df60d70.ttml) |
 | 24 | **兰亭序** | 周杰伦 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E5%85%B0%E4%BA%AD%E5%BA%8F%20-%20%E5%91%A8%E6%9D%B0%E4%BC%A6.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E5%85%B0%E4%BA%AD%E5%BA%8F-54c22bc9/lyrics-2509c251.ttml) |
 | 25 | **再会** | Vaundy | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E5%86%8D%E4%BC%9A%20-%20Vaundy.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E5%86%8D%E4%BC%9A-20261218/Vaundy-cdf94579.ttml) |
-| 26 | **知我** | 国风堂 &amp; 哦漏 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E5%9B%BD%E9%A3%8E%E5%A0%82%26%E5%93%A6%E6%BC%8F.ttml) | — |
+| 26 | **知我** | 国风堂 &amp; 哦漏 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E5%9B%BD%E9%A3%8E%E5%A0%82%26%E5%93%A6%E6%BC%8F.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E7%9F%A5%E6%88%91-f35eedf2/lyrics-957b269c.ttml) |
 | 27 | **彼女は旅に出る** | 锁那 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E5%BD%BC%E5%A5%B3%E3%81%AF%E6%97%85%E3%81%AB%E5%87%BA%E3%82%8B%20-%20%E9%94%81%E9%82%A3.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E5%BD%BC%E5%A5%B3%E3%81%AF%E6%97%85%E3%81%AB%E5%87%BA%E3%82%8B-805be112/lyrics-10349e6e.ttml) |
 | 28 | **情蛊** | 白翎 &amp; 朱强 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E6%83%85%E8%9B%8A%20%5B%E5%88%86%E8%BD%A8%20-%202%E8%BD%A8%5D.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/qinggu-20261217/lyrics-95651172.ttml) |
 | 29 | **打上花火** | DAOKO &amp; 米津玄師 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E6%89%93%E4%B8%8A%E8%8A%B1%E7%81%AB%20-%20DAOKO%20%26%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E6%89%93%E4%B8%8A%E8%8A%B1%E7%81%AB-20261217/DAOKO-41c54ac7.ttml) |
@@ -84,7 +84,7 @@
 
 ## 贡献者
 
-- <img src="https://github.com/zjbenjamin.png?size=56" alt="@zjbenjamin" width="28" height="28"> **[@zjbenjamin](https://github.com/zjbenjamin)** — 贡献 37 首 · 370 分
+- <img src="https://github.com/zjbenjamin.png?size=56" alt="@zjbenjamin" width="28" height="28"> **[@zjbenjamin](https://github.com/zjbenjamin)** — 贡献 38 首 · 380 分
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里。
 
