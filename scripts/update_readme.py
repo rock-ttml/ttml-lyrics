@@ -618,6 +618,13 @@ def ensure_readme_sections(text):
         ver = hashlib.sha256(svg_path.read_bytes()).hexdigest()[:8]
         text = re.sub(rf'src="assets/{re.escape(name)}\.svg(?:\?v=[^"]*)?"',
                       f'src="assets/{name}.svg?v={ver}"', text)
+
+    # 许可证说明一行（幂等）：仓库脚本与整理内容 AGPL-3.0，歌词版权归原作者
+    if "AGPL-3.0" not in text:
+        text = text.rstrip() + (
+            '\n\n<p align="center"><sub>本仓库以 '
+            '<a href="LICENSE">AGPL-3.0</a> 许可证开源'
+            '（歌词版权归原作者所有）。</sub></p>\n')
     return text
 
 
