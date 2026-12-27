@@ -12,7 +12,7 @@
   <a href="https://github.com/rock-ttml/ttml-lyrics/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/rock-ttml/ttml-lyrics?style=flat&label=Stars&color=fa2c55&labelColor=141a38"></a>
 </p>
 
-<p align="center"><sub>♪ 共 37 首歌词 · 37 个发行版 · 1 位贡献者 · 总贡献值 40 分（每首 10 分）</sub></p>
+<p align="center"><sub>♪ 共 37 首歌词 · 37 个发行版 · 1 位贡献者 · 总贡献值 370 分（每首 10 分）</sub></p>
 
 大家用「[TTML 修改](https://rock-ttml.github.io/ttml-editor/)」做好的逐字歌词都在这里：点「▶ 预览」在歌词板里看逐字注音与翻译，点「⬇ .ttml」直接下载歌词文件。
 
@@ -21,10 +21,10 @@
 | # | 歌曲 | 歌手 | 上架 | 贡献者 |
 | --- | --- | --- | --- | --- |
 | 01 | **情蛊**（替换） | 白翎 &amp; 朱强 | 2026-12-27 | [@zjbenjamin](https://github.com/zjbenjamin) |
-| 02 | **兰亭序** | 周杰伦 | 2026-12-27 | [@rock-ttml](https://github.com/rock-ttml) |
+| 02 | **兰亭序** | 周杰伦 | 2026-12-27 | [@zjbenjamin](https://github.com/zjbenjamin) |
 | 03 | **mabataki** | Vaundy | 2026-12-26 | [@zjbenjamin](https://github.com/zjbenjamin) |
-| 04 | **Reminder (Explicit)** | The Weeknd | 2026-12-26 | [@rock-ttml](https://github.com/rock-ttml) |
-| 05 | **森罗清浄事祓** | 志方あきこ | 2026-12-20 | [@rock-ttml](https://github.com/rock-ttml) |
+| 04 | **Reminder (Explicit)** | The Weeknd | 2026-12-26 | [@zjbenjamin](https://github.com/zjbenjamin) |
+| 05 | **森罗清浄事祓** | 志方あきこ | 2026-12-20 | [@zjbenjamin](https://github.com/zjbenjamin) |
 
 ## 搜索歌词
 
@@ -83,7 +83,7 @@
 
 ## 贡献者
 
-- <img src="https://github.com/zjbenjamin.png?size=56" alt="@zjbenjamin" width="28" height="28"> **[@zjbenjamin](https://github.com/zjbenjamin)** — 贡献 4 首 · 40 分
+- <img src="https://github.com/zjbenjamin.png?size=56" alt="@zjbenjamin" width="28" height="28"> **[@zjbenjamin](https://github.com/zjbenjamin)** — 贡献 37 首 · 370 分
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里。
 
