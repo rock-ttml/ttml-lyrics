@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """更新 TTML 歌词仓库 README（音乐软件样式，纯文字无卡片）。
 
-版式：LOGO + 纯文字标题、曲库数据一行、最近上架、搜索、曲库表格
-（编号 / 歌曲 / 歌手 / 预览 / 下载，像音乐软件歌单）、贡献者、怎么贡献。
+版式：LOGO + 纯文字标题、数据一行、导航一行、最近上架、紧凑歌单
+（编号 / 歌曲·歌手 / 预览 / 下载，像音乐软件歌单）、贡献者、怎么贡献，
+开源说明折叠。无徽章、无 SVG 卡片。
 README 每次整份重新生成，不再引用 banner/stats/头像墙等 SVG 卡片。
 
 数据来源（按可用性自动降级）：
@@ -180,7 +181,7 @@ def split_song(stem):
     if cut < 0:
         return text, ""
     song, artist = text[:cut].strip(), text[cut + 3:].strip()
-    artist = strip_junk_brackets(artist).strip(" []【】()（）")
+    artist = strip_junk_brackets(artist).strip(" []【】")
     if JUNK_RE.search(artist):
         artist = ""
     return song, artist
@@ -290,104 +291,102 @@ def build_readme(files, releases, per_user):
     total_points = sum(per_user.values()) * POINTS_PER_SONG
     recent = recent_uploads(files, releases)
 
+    def track_cell(song, artist, tag=""):
+        name = f"**{cell(song)}**{tag}"
+        return f"{name} · {cell(artist)}" if artist else name
+
     recent_rows = []
     for i, (date, f, user, replaced) in enumerate(recent, 1):
         song, artist = display_song(f, releases)
         tag = "（替换）" if replaced else ""
+        preview_url = TOOL_URL + "?preview=" + quote(f.name)
         recent_rows.append(
-            f"| {i:02d} | **{cell(song)}**{tag} | {cell(artist)} | {date} | "
-            f"[@{user}](https://github.com/{user}) |")
+            f"| {i:02d} | [{track_cell(song, artist, tag)}]({preview_url}) "
+            f"| {date} | [@{user}](https://github.com/{user}) |")
     if not recent_rows:
-        recent_rows = ["| — | 暂无歌词，期待第一首贡献 |  |  |  |"]
+        recent_rows = ["| — | 暂无歌词，期待第一首贡献 |  |  |"]
 
     track_rows = []
     for i, f in enumerate(files, 1):
         song, artist = display_song(f, releases)
-        # 预览歌词：跳工具页 ?preview=<文件名> 自动歌词板预览（只读）
         preview_url = TOOL_URL + "?preview=" + quote(f.name)
-        download = asset_url_for(f, releases)
-        # 尚无发行版时只给预览：raw 直链是 text/plain，手机点开是文本，
-        # 不冒充下载；等自动发行版生成后下次更新会自动补上下载。
-        dl = f"[⬇ .ttml]({download})" if download else "—"
+        # 下载走工具页 ?download=，保存名是完整「歌名 - 歌手.ttml」，
+        # 不用发行版安全名附件（中文名会被 GitHub 改掉）。
+        download_url = TOOL_URL + "?download=" + quote(f.name)
         track_rows.append(
-            f"| {i:02d} | **{cell(song)}** | {cell(artist)} | "
-            f"[▶ 预览]({preview_url}) | {dl} |")
+            f"| {i:02d} | [{track_cell(song, artist)}]({preview_url}) "
+            f"| [▶]({preview_url}) | [⬇]({download_url}) |")
     if not track_rows:
-        track_rows = ["| — | 暂无歌词，期待第一首贡献 |  |  |  |"]
+        track_rows = ["| — | 暂无歌词，期待第一首贡献 |  |  |"]
 
-    contributor_rows = []
-    for user, n in sorted(per_user.items(), key=lambda kv: -kv[1])[:8]:
-        contributor_rows.append(
-            f'- <img src="https://github.com/{user}.png?size=56" '
-            f'alt="@{user}" width="28" height="28"> '
-            f'**[@{user}](https://github.com/{user})**'
-            f' — 贡献 {n} 首 · {n * POINTS_PER_SONG} 分')
-    if not contributor_rows:
-        contributor_rows = ["- 暂无贡献者，期待第一位。"]
+    contributors = "　".join(
+        f'<a href="https://github.com/{user}">'
+        f'<img src="https://github.com/{user}.png?size=48" alt="@{user}" '
+        f'width="24" height="24"></a> **[@{user}](https://github.com/{user})**'
+        f'<sub> {n} 首 · {n * POINTS_PER_SONG} 分</sub>'
+        for user, n in sorted(per_user.items(), key=lambda kv: -kv[1])[:8]
+    ) or "暂无贡献者，期待第一位。"
 
     return f"""<p align="center">
-  <a href="{TOOL_URL}"><img src="{LOGO_URL}" alt="TTML 歌词库" width="128"></a>
+  <a href="{TOOL_URL}"><img src="{LOGO_URL}" alt="TTML 歌词库" width="96"></a>
 </p>
 
 <h1 align="center">TTML 歌词库</h1>
 
-<p align="center">逐字歌词 · 注音 · 翻译 · 时间轴对齐</p>
+<p align="center">逐字歌词 · 注音 · 翻译</p>
+
+<p align="center"><sub>♪ {len(files)} 首歌词 · {len(per_user)} 位贡献者 · 总贡献值 {total_points} 分</sub></p>
 
 <p align="center">
-  <a href="https://github.com/{REPO}/releases"><img alt="歌词发行版" src="https://img.shields.io/github/v/release/{REPO}?style=flat&label=%E6%AD%8C%E8%AF%8D&color=fa2c55&labelColor=141a38"></a>
-  <a href="LICENSE"><img alt="许可证 AGPL-3.0" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-AGPL--3.0-fa2c55?style=flat&labelColor=141a38"></a>
-  <a href="https://github.com/{REPO}/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/{REPO}?style=flat&label=Stars&color=fa2c55&labelColor=141a38"></a>
+  <a href="{TOOL_URL}"><b>🔍 搜索歌词</b></a>　·　
+  <a href="#全部歌词">全部歌词</a>　·　
+  <a href="#最近上架">最近上架</a>　·　
+  <a href="#怎么贡献">怎么贡献</a>
 </p>
 
-<p align="center"><sub>♪ 共 {len(files)} 首歌词 · {len(releases)} 个发行版 · {len(per_user)} 位贡献者 · 总贡献值 {total_points} 分（每首 {POINTS_PER_SONG} 分）</sub></p>
+---
 
-大家用「[TTML 修改]({TOOL_URL})」做好的逐字歌词都在这里：点「▶ 预览」在歌词板里看逐字注音与翻译，点「⬇ .ttml」直接下载歌词文件。
+<a id="最近上架"></a>
 
-## ▶ 最近上架
+## 最近上架
 
-| # | 歌曲 | 歌手 | 上架 | 贡献者 |
-| --- | --- | --- | --- | --- |
+| # | 歌曲 | 上架 | 贡献者 |
+| ---: | --- | --- | --- |
 {chr(10).join(recent_rows)}
 
-## 搜索歌词
+<a id="全部歌词"></a>
 
-不用登录，在工具里搜歌名 / 歌手就能下载、预览。
+## 全部歌词
 
-<p align="center">
-  <a href="{TOOL_URL}"><img alt="搜索歌词" src="https://img.shields.io/badge/搜索歌词-歌名%20%2F%20歌手-fa2c55?style=flat&labelColor=141a38"></a>
-  <a href="#歌词列表"><img alt="歌词列表" src="https://img.shields.io/badge/曲库-全部歌词-56c8ff?style=flat&labelColor=141a38"></a>
-</p>
+<sub>点歌曲名或 ▶ 在歌词板预览逐字注音与翻译，点 ⬇ 按原文件名下载 .ttml。不用登录，也可在[工具里搜索]({TOOL_URL})歌名 / 歌手。</sub>
 
-> 说明：GitHub 发行版附件名不支持中文/日文，资产列表里显示的是英文安全名；在网页内点「⬇ .ttml」或在工具里下载，保存到本地就是正常的「歌名 - 歌手.ttml」。
-
-<a id="歌词列表"></a>
-
-## ♪ 曲库 · 全部歌词
-
-| # | 歌曲 | 歌手 | 歌词板 | 下载 |
-| --- | --- | --- | --- | --- |
+| # | 歌曲 | 预览 | 下载 |
+| ---: | --- | :---: | :---: |
 {chr(10).join(track_rows)}
+
+---
 
 ## 贡献者
 
-{chr(10).join(contributor_rows)}
+{contributors}
 
-感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里。
+<sub>感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 {POINTS_PER_SONG} 分）。</sub>
+
+<a id="怎么贡献"></a>
 
 ## 怎么贡献
 
-1. 打开 [TTML 修改]({TOOL_URL})，补好注音和翻译，登录 GitHub 后点「一键贡献」，页面显示「已提交审核」。
-2. 贡献以 Pull Request 提交，人工审批通过后合并；合并后工作流自动生成发行版、自动填写发行说明的最近修改时间与内容变动表，并注明来源，你的名字会进上面的贡献者名单。
+1. 打开 [TTML 修改]({TOOL_URL})，补好注音和翻译，登录 GitHub 后点「一键贡献」。
+2. 页面显示「已提交审核」后等待人工审批；合并后自动生成发行版，并注明来源。
 
-## 开源
+<details>
+<summary>开源与说明</summary>
 
-仓库脚本与整理内容以 [AGPL-3.0](LICENSE) 开源。
-
-- [贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md)
+- 仓库脚本与整理内容以 [AGPL-3.0](LICENSE) 开源；歌词版权归原作者所有，本仓库只做歌词文本的整理与分享，如有侵权请联系删除。
+- [贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [更新记录](CHANGELOG.md) · [发行版](https://github.com/{REPO}/releases)
 - 报告问题：[Issue](https://github.com/{REPO}/issues/new/choose) · 安全问题见 [SECURITY.md](SECURITY.md)
-- 更新记录：[CHANGELOG.md](CHANGELOG.md) · [发行版](https://github.com/{REPO}/releases)
 
-<p align="center"><sub>歌词版权归原作者所有，本仓库只做歌词文本的整理与分享，如有侵权请联系删除。</sub></p>
+</details>
 """
 
 
