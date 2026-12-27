@@ -251,6 +251,19 @@ jobs:
               song="歌词"
             fi
           fi
+          # 感谢词按歌名拓展：通用词库 + 带歌名/歌手的模板，
+          # 再按歌名关键词（夜/月/梦/季节/雨/海/光/时光等，中英文都认）
+          # 追加对应主题句，随机抽一条，同一首歌每次也可能不一样。
+          song_name="$song"
+          artist=""
+          case "$song" in
+            *" - "*)
+              song_name="${song% - *}"
+              artist="${song##* - }"
+              ;;
+          esac
+          song_name="$(printf '%s' "$song_name" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          artist="$(printf '%s' "$artist" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
           thanks=(
             "每一份投稿，都让曲库更完整一点。"
             "谢谢你把这首歌带到这里。"
@@ -293,5 +306,194 @@ jobs:
             "感谢分享，期待下一首好歌。"
             "辛苦整理，剩下的交给曲库。"
           )
+          if [ -n "$song_name" ] && [ "$song_name" != "歌词" ]; then
+            thanks+=(
+              "《$song_name》以后有人找，就能找到了。"
+              "谢谢你把《$song_name》整理得这么完整。"
+              "《$song_name》的逐字歌词，终于有着落了。"
+              "喜欢《$song_name》的人，这下有福了。"
+              "你把《$song_name》带进了曲库，谢谢你。"
+              "以后有人跟着《$song_name》唱，都有你一份功劳。"
+              "《$song_name》值得被好好保存，谢谢你。"
+              "谢谢你愿意为《$song_name》花这份时间。"
+              "《$song_name》又多了一个被听见的机会。"
+              "有你投稿，《$song_name》离大家更近了一点。"
+              "整理《$song_name》不容易，辛苦了。"
+              "愿《$song_name》陪你，也陪更多人。"
+              "《$song_name》这份心意，收下了。"
+              "谢谢你让《$song_name》更容易被找到。"
+              "曲库里有《$song_name》，又热闹了一点。"
+              "你补上的《$song_name》，会陪很多人一起听歌。"
+              "《$song_name》常听常新，谢谢你的分享。"
+              "为《$song_name》多走这一步，感谢你。"
+              "找《$song_name》歌词的人，省心多了。"
+              "《$song_name》会被好好保存，谢谢你。"
+              "谢谢你把对《$song_name》的喜欢分享出来。"
+              "《$song_name》进曲库了，这份功劳记你一份。"
+              "以后点开《$song_name》，都会想起这份投稿。"
+              "《$song_name》补齐了，曲库离完整又近一步。"
+            )
+            if [ -n "$artist" ] && [ "$artist" != "$song_name" ]; then
+              thanks+=(
+                "喜欢 $artist 的人，这下能好好跟唱了。"
+                "谢谢你为 $artist 的歌词多走了一步。"
+                "$artist 的这首歌，终于有逐字歌词了。"
+                "有你投稿，$artist 的歌又多了一首能找到的。"
+                "整理 $artist 的歌词不容易，辛苦了。"
+                "愿 $artist 的歌声陪更多人，谢谢你。"
+                "谢谢你把 $artist 的这首歌带到这里。"
+                "找 $artist 歌词的人，这下方便了。"
+                "$artist 的粉丝会记得这份好意，谢谢你。"
+                "你让 $artist 的这首歌走得更远了。"
+              )
+            fi
+            lower=" $(printf '%s' "$song_name" | tr '[:upper:]' '[:lower:]') "
+            case "$song_name$lower" in
+              *夜*|*月*|*星*|*" night "*|*" moon "*|*" star "*|*" midnight "*|*" evening "*)
+                thanks+=(
+                  "《$song_name》适合夜里慢慢听，谢谢你把它补齐。"
+                  "愿《$song_name》陪你度过每一个夜晚。"
+                  "夜里点开《$song_name》，歌词都在，谢谢你。"
+                  "谢谢你，让这个夜晚多了一首《$song_name》。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *爱*|*恋*|*" love "*|*" lover "*|*" romance "*)
+                thanks+=(
+                  "《$song_name》里的心意，有你帮忙传得更远了。"
+                  "谢谢你，把《$song_name》的喜欢分享出来。"
+                  "愿听《$song_name》的人，都能被好好爱着。"
+                  "有你投稿，《$song_name》又多了一份温度。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *心*|*" heart "*)
+                thanks+=(
+                  "《$song_name》唱进心里，歌词也终于齐了，谢谢你。"
+                  "谢谢你，用心整理《$song_name》。"
+                  "愿《$song_name》陪你，把心事慢慢唱完。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *梦*|*" dream "*|*" dreams "*)
+                thanks+=(
+                  "愿《$song_name》陪你，做个好梦。"
+                  "谢谢你，把《$song_name》这个梦补完整了。"
+                  "梦里有歌，醒来有《$song_name》的歌词，谢谢你。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *夏*|*" summer "*)
+                thanks+=(
+                  "这个夏天有《$song_name》，谢谢你。"
+                  "《$song_name》一响，夏天就来了，歌词也齐了。"
+                  "谢谢你，让夏天多了一首《$song_name》。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *冬*|*雪*|*" winter "*|*" snow "*)
+                thanks+=(
+                  "冬天听《$song_name》，歌词都在，谢谢你。"
+                  "愿《$song_name》陪你过一个暖一点的冬天。"
+                  "谢谢你，让这个冬天多了一首《$song_name》。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *春*|*" spring "*)
+                thanks+=(
+                  "春天有《$song_name》，谢谢你把它补齐。"
+                  "愿《$song_name》陪你，迎接每一个春天。"
+                  "谢谢你，让春天多了一首《$song_name》。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *秋*|*" autumn "*|*" fall "*)
+                thanks+=(
+                  "秋天听《$song_name》，刚刚好，谢谢你。"
+                  "愿《$song_name》陪你，走过这个秋天。"
+                  "谢谢你，让秋天多了一首《$song_name》。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *花*|*樱*|*" flower "*|*" flowers "*|*" blossom "*|*" sakura "*)
+                thanks+=(
+                  "《$song_name》开花了，歌词也齐了，谢谢你。"
+                  "愿《$song_name》像花一样，被更多人看见。"
+                  "谢谢你，让曲库多开了一朵《$song_name》。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *雨*|*" rain "*)
+                thanks+=(
+                  "下雨天听《$song_name》，歌词都在，谢谢你。"
+                  "愿《$song_name》陪你，等雨停。"
+                  "谢谢你，让雨天多了一首《$song_name》。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *海*|*" sea "*|*" ocean "*)
+                thanks+=(
+                  "《$song_name》的海风吹进曲库了，谢谢你。"
+                  "愿《$song_name》陪你，去看更远的海。"
+                  "谢谢你，让曲库多了一片《$song_name》的海。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *风*|*云*|*" wind "*|*" cloud "*|*" clouds "*)
+                thanks+=(
+                  "《$song_name》随风而来，歌词也齐了，谢谢你。"
+                  "愿《$song_name》陪你，云淡风轻地听歌。"
+                  "谢谢你，把《$song_name》送到了这里。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *光*|*阳*|*" light "*|*" golden "*|*" sun "*|*" sunshine "*)
+                thanks+=(
+                  "《$song_name》有光，歌词也亮了，谢谢你。"
+                  "愿《$song_name》陪你，迎着光听歌。"
+                  "谢谢你，让曲库多了一束《$song_name》的光。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *时光*|*岁月*|*年*|*" time "*|*" hour "*|*" years "*|*" year "*)
+                thanks+=(
+                  "《$song_name》陪过很多时光，歌词终于齐了，谢谢你。"
+                  "愿《$song_name》陪你，走过一年又一年。"
+                  "谢谢你，把《$song_name》留给了以后的人。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *远*|*路*|*家*|*归*|*" road "*|*" home "*|*" journey "*|*" far "*)
+                thanks+=(
+                  "《$song_name》走得再远，歌词都在这里，谢谢你。"
+                  "愿《$song_name》陪你，走好每一段路。"
+                  "谢谢你，让远方的人也能找到《$song_name》。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *泪*|*哭*|*" tears "*|*" cry "*)
+                thanks+=(
+                  "《$song_name》唱到动情处，歌词都在，谢谢你。"
+                  "愿听《$song_name》的人，都能被好好安慰。"
+                  "谢谢你，陪大家把《$song_name》听完。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *笑*|*" smile "*|*" happy "*)
+                thanks+=(
+                  "《$song_name》一响就想笑，歌词也齐了，谢谢你。"
+                  "愿《$song_name》陪你，开开心心听歌。"
+                  "谢谢你，让曲库多了一份《$song_name》的快乐。"
+                ) ;;
+            esac
+            case "$song_name$lower" in
+              *火*|*" fire "*|*" fireworks "*)
+                thanks+=(
+                  "《$song_name》燃起来了，歌词也齐了，谢谢你。"
+                  "愿《$song_name》像烟火一样，被更多人看见。"
+                  "谢谢你，让曲库多了一束《$song_name》的火光。"
+                ) ;;
+            esac
+          fi
           thanks_line="${thanks[$RANDOM % ${#thanks[@]}]}"
           gh pr comment "$PR_NUMBER" --repo "$REPO" --body "@$author 🎉 感谢您投稿的《$song》已审核通过！$thanks_line 发行版正在自动发布：https://github.com/$REPO/releases" || echo "::warning::审核通过通知评论失败"
