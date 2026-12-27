@@ -226,7 +226,7 @@ def build_readme(files, releases, per_user):
 
 ## 搜索歌词
 
-不用登录，在工具里搜歌名 / 歌手就能下载、预览；也可以直接翻下面的[曲库](#歌词列表)。
+不用登录，在工具里搜歌名 / 歌手就能下载、预览。
 
 <p align="center">
   <a href="{TOOL_URL}"><img alt="搜索歌词" src="https://img.shields.io/badge/搜索歌词-歌名%20%2F%20歌手-fa2c55?style=flat&labelColor=141a38"></a>
@@ -254,11 +254,11 @@ def build_readme(files, releases, per_user):
 1. 打开 [TTML 修改]({TOOL_URL})，补好注音和翻译，登录 GitHub 后点「一键贡献」。
 2. 合并后自动生成发行版并注明来源，你的名字会进上面的贡献者名单。
 
-## 开源与贡献
+## 开源
 
-仓库脚本与整理内容以 [AGPL-3.0](LICENSE) 开源（歌词版权归原作者所有）。
+仓库脚本与整理内容以 [AGPL-3.0](LICENSE) 开源。
 
-- 贡献歌词：[贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md)
+- [贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md)
 - 报告问题：[Issue](https://github.com/{REPO}/issues/new/choose) · 安全问题见 [SECURITY.md](SECURITY.md)
 - 更新记录：[CHANGELOG.md](CHANGELOG.md) · [发行版](https://github.com/{REPO}/releases)
 
