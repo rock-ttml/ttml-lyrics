@@ -138,7 +138,7 @@ def parse_title_artist(release):
         parts = re.split(r"\s*[-–—]\s*", title, maxsplit=1)
         if len(parts) == 2:
             title, artist = parts[0], parts[1]
-    artist = strip_junk_brackets(artist.strip()).strip(" []【】()（）\")
+    artist = strip_junk_brackets(artist.strip()).strip(" []【】()（）" + chr(92))
     if JUNK_RE.search(artist):
         artist = ""
     return fold(title), fold(artist)
