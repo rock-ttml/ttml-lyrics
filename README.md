@@ -23,11 +23,11 @@
 <img src="assets/head-live.svg?v=f0e036e9" alt="实时贡献" height="36">
 
 <p align="center">
-  <img src="assets/stats.svg?v=c5376411" alt="实时贡献统计" width="900">
+  <img src="assets/stats.svg?v=02002d93" alt="实时贡献统计" width="900">
 </p>
 
 <p align="center">
-  <img src="assets/contributors-v2.svg?v=5fafd1b1" alt="贡献者头像墙" width="900">
+  <img src="assets/contributors-v2.svg?v=84da1bb5" alt="贡献者头像墙" width="900">
 </p>
 
 <p align="center">
