@@ -1,11 +1,11 @@
 name: PR 校验与人工审核后自动合并（仅 TTML）
 
 # 规则：
-# - 目标分支为 main、非草稿，且全部变更都是 .ttml、没有删除文件时，
+# - 目标分支为 main、非草稿，且全部变更都是 .ttml（允许覆盖型：删除旧 .ttml 的同时新增/修改 .ttml）时，
 #   先查重与 TTML 格式校验，但不再仅凭校验通过就自动 approve / 合并。
 # - 必须人工审核通过当前 head 提交（OWNER / MEMBER / COLLABORATOR 的最新有效
 #   APPROVED，且无未解决的 CHANGES_REQUESTED）后，才自动合并。
-# - 只要含非 .ttml 变更或删除文件，就不自动合并，转人工处理。
+# - 只要含非 .ttml 变更，或只有删除 .ttml 而无新增/修改 .ttml（纯删除），就不自动合并，转人工处理。覆盖型删除仍须人工批准后才合并。
 # - 查重允许同名覆盖：覆盖已有同路径文件时检出树中只有一个文件，查重自然通过；
 #   不同路径的同文件名 / 同歌名-艺人 / 内容相同等重名（及关键词）检测只作警告，
 #   未经人工批准时不合并，人工审核通过后仍自动合并覆盖，不被警告阻断。
@@ -42,7 +42,7 @@ jobs:
       (github.event_name != 'pull_request_review' || github.event.review.state == 'approved')
     runs-on: ubuntu-latest
     steps:
-      - name: 判断是否符合自动合并条件（全部为 .ttml 且无删除）
+      - name: 判断是否符合自动合并条件（全部为 .ttml；覆盖型删除须有新增/修改顶替）
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
@@ -69,10 +69,9 @@ jobs:
               page, idx = decoder.raw_decode(out, idx)
               files.extend(page)
           changed = [f["filename"] for f in files]
-          eligible = bool(files) and all(
-              f["filename"].endswith(".ttml") and f["status"] in ("added", "modified", "changed", "renamed", "copied")
-              and (f["status"] not in ("renamed", "copied") or (f.get("previous_filename") or "").endswith(".ttml")) for f in files               for f in files
-          )
+          # 覆盖型 PR：删除旧 .ttml 的同时必须有新增/修改的 .ttml 顶替；纯删除不放行，仍须人工批准。
+          has_replacement = any(f["filename"].endswith(".ttml") and f["status"] in ("added", "modified", "changed", "renamed", "copied") for f in files)
+          eligible = bool(files) and has_replacement and all(f["filename"].endswith(".ttml") and f["status"] in ("added", "modified", "changed", "renamed", "copied", "removed") and (f["status"] not in ("renamed", "copied") or (f.get("previous_filename") or "").endswith(".ttml")) for f in files)
           print("变更文件：")
           for name in changed:
               print("-", name)
@@ -86,7 +85,7 @@ jobs:
                   fh.write(
                       "\n仅 .ttml 变更，继续校验；人工审核通过后自动合并。\n"
                       if eligible
-                      else "\n含非 .ttml 或删除变更，不自动合并，转人工审核。\n"
+                      else "\n含非 .ttml 变更，或纯删除 .ttml 而无新增/修改顶替，不自动合并，转人工审核。\n"
                   )
           PY
 
@@ -114,7 +113,7 @@ jobs:
           pr = os.environ["PR_NUMBER"]
           repo = os.environ["REPO"]
           out = subprocess.check_output(
-              ["gh", "api", f"repos/{repo}/pulls/{pr}/files?per_page=100", "--paginate", "--jq", ".[].filename"],
+              ["gh", "api", f"repos/{repo}/pulls/{pr}/files?per_page=100", "--paginate", "--jq", ".[] | select(.status != \"removed\") | .filename"],
               text=True,
           )
           changed = [line.strip() for line in out.splitlines() if line.strip()]
