@@ -115,18 +115,115 @@ def recent_uploads(files, releases, limit=5):
             import datetime
             ts = int(f.stat().st_mtime)
             date = datetime.date.fromtimestamp(ts).isoformat()
-        user = (next((u for name, u in rel_user.items()
-                      if f.stem in name or f.stem.split("（")[0].strip() in name), None)
+        rel = release_for_file(f, releases)
+        user = ((rel_user.get(rel.get("name") or "") if rel else None)
+                or next((u for name, u in rel_user.items()
+                         if f.stem in name
+                         or strip_junk_brackets(f.stem) in name), None)
                 or authors.get(f.name) or REPO.split("/")[0])
-        rows.append((ts, date, f.stem, user))
-    rows.sort(key=lambda r: (r[0], r[2]), reverse=True)
-    return [(date, stem, user) for _ts, date, stem, user in rows[:limit]]
+        rows.append((ts, date, f, user))
+    rows.sort(key=lambda r: (r[0], r[2].stem), reverse=True)
+    return [(date, f, user, is_replacement(f, date, releases))
+            for _ts, date, f, user in rows[:limit]]
+
+
+JUNK_RE = re.compile(
+    r"分轨|内嵌|副本|copy|已处理|伴奏轨|人声轨|^\d+\s*轨$|轨\s*\d*$", re.I)
+
+
+def strip_junk_brackets(text):
+    """剥掉含分轨/内嵌/副本等杂项的括号段，(Live) 等版本后缀保留。
+
+    「情蛊 [分轨 - 2轨]」→「情蛊」，括号里的「 - 」绝不能当歌手分隔。
+    """
+    def repl(m):
+        return "" if JUNK_RE.search(m.group(1)) else m.group(0)
+    out = re.sub(r"\s*[\[【（(]([^\]】）)]*)[\]】）)]", repl, text or "")
+    # 未闭合的杂项括号尾（如说明表拆坏的「情蛊 [分轨」）一并砍掉
+    out = re.sub(r"\s*[\[【（(][^\]】）)]*$", "", out)
+    return out.strip()
 
 
 def split_song(stem):
-    """「歌名 - 歌手」拆分；无分隔时歌手留空。"""
-    song, sep, artist = stem.rpartition(" - ")
-    return (song, artist) if sep else (stem, "")
+    """「歌名 - 歌手」拆分；只认括号外的「 - 」，杂项括号先剥。
+
+    无分隔或歌手是分轨等杂项时歌手留空，绝不把「2轨]」当歌手。
+    """
+    text = strip_junk_brackets(stem)
+    depth, cut = 0, -1
+    for i, ch in enumerate(text):
+        if ch in "[【（(":
+            depth += 1
+        elif ch in "]】）)":
+            depth = max(0, depth - 1)
+        elif depth == 0 and text.startswith(" - ", i):
+            cut = i
+    if cut < 0:
+        return text, ""
+    song, artist = text[:cut].strip(), text[cut + 3:].strip()
+    artist = strip_junk_brackets(artist).strip(" []【】()（）")
+    if JUNK_RE.search(artist):
+        artist = ""
+    return song, artist
+
+
+def release_for_file(f, releases):
+    """按文件名/label/核心歌名找这首歌对应的发行版，找不到返回 None。"""
+    core, _ = split_song(f.stem)
+    for r in releases:
+        body = r.get("body") or ""
+        labels = [(a.get("label") or "") for a in r.get("assets") or []]
+        if f.name in body or f.name in labels:
+            return r
+    for r in releases:
+        r_song, _ = split_song(r.get("name") or "")
+        if core and r_song == core:
+            return r
+    return None
+
+
+def display_song(f, releases):
+    """展示用 (歌名, 歌手)：文件名缺歌手/带杂项时用发行版标题补真歌手。"""
+    song, artist = split_song(f.stem)
+    rel = release_for_file(f, releases)
+    if rel:
+        r_song, r_artist = split_song(rel.get("name") or "")
+        if r_song and (not song or r_song == song):
+            song = r_song
+            if not artist:
+                artist = r_artist
+    return song, artist
+
+
+def is_replacement(f, date, releases):
+    """这首最近上架是不是替换旧版：发行版早于本次上架且说明有覆盖记录，
+    或本次新增文件的提交同时删了另一份 .ttml（覆盖替换删旧文件）。"""
+    rel = release_for_file(f, releases)
+    if rel:
+        published = (rel.get("published_at") or "")[:10]
+        body = rel.get("body") or ""
+        if published and date and published < date:
+            # 说明已记覆盖，或发行版比本次上架早 2 天以上（非同步延迟）
+            import datetime
+            gap = (datetime.date.fromisoformat(date)
+                   - datetime.date.fromisoformat(published)).days
+            if gap > 2 or "覆盖" in body or "最近修改" in body or "替换" in body:
+                return True
+    try:
+        commit = subprocess.check_output(
+            ["git", "log", "--diff-filter=A", "--format=%H", "--",
+             str(f.relative_to(ROOT))],
+            cwd=ROOT, text=True, timeout=15).strip().splitlines()[-1]
+        deleted = subprocess.check_output(
+            ["git", "show", "--diff-filter=D", "--name-only",
+             "--format=", commit],
+            cwd=ROOT, text=True, timeout=15)
+        if any(line.strip().lower().endswith(".ttml")
+               for line in deleted.splitlines()):
+            return True
+    except Exception:
+        pass
+    return False
 
 
 def cell(text):
@@ -167,17 +264,18 @@ def build_readme(files, releases, per_user):
     recent = recent_uploads(files, releases)
 
     recent_rows = []
-    for i, (date, stem, user) in enumerate(recent, 1):
-        song, artist = split_song(stem)
+    for i, (date, f, user, replaced) in enumerate(recent, 1):
+        song, artist = display_song(f, releases)
+        tag = "（替换）" if replaced else ""
         recent_rows.append(
-            f"| {i:02d} | **{cell(song)}** | {cell(artist)} | {date} | "
+            f"| {i:02d} | **{cell(song)}**{tag} | {cell(artist)} | {date} | "
             f"[@{user}](https://github.com/{user}) |")
     if not recent_rows:
         recent_rows = ["| — | 暂无歌词，期待第一首贡献 |  |  |  |"]
 
     track_rows = []
     for i, f in enumerate(files, 1):
-        song, artist = split_song(f.stem)
+        song, artist = display_song(f, releases)
         # 预览歌词：跳工具页 ?preview=<文件名> 自动歌词板预览（只读）
         preview_url = TOOL_URL + "?preview=" + quote(f.name)
         download = asset_url_for(f, releases)
