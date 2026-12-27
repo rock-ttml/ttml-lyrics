@@ -84,4 +84,10 @@
 
 <p align="center"><sub>歌词版权归原作者所有，本仓库只做歌词文本的整理与分享，如有侵权请联系删除。</sub></p>
 
-<p align="center"><sub>本仓库以 <a href="LICENSE">AGPL-3.0</a> 许可证开源（歌词版权归原作者所有）。</sub></p>
+## 开源与贡献
+
+仓库脚本与整理内容以 [AGPL-3.0](LICENSE) 开源（歌词版权归原作者所有）。
+
+- 贡献歌词：[贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md)
+- 报告问题：[Issue](https://github.com/rock-ttml/ttml-lyrics/issues/new/choose) · 安全问题见 [SECURITY.md](SECURITY.md)
+- 更新记录：[CHANGELOG.md](CHANGELOG.md) · [发行版](https://github.com/rock-ttml/ttml-lyrics/releases)
