@@ -8,7 +8,11 @@
   下载/预览按钮链接，不露裸长链接，保留原歌词来源链接；
 - 仓库 .ttml 文件名保留原有的歌名/歌手文件名，覆盖时不重命名；
   下载按钮指向 raw 文件，保存名即原文件名；
-- 发行说明保留历次「覆盖更新：日期时间」记录，规范化时不抹掉，唯首次发布后10分钟内规范化同步误记的覆盖记录清理掉；
+- 发行说明保留历次「覆盖更新：日期时间」记录，规范化时不抹掉，
+  唯首次发布后10分钟内规范化同步误记的覆盖记录清理掉；
+- 覆盖替换后自动补充「最近修改时间」与「内容变动描述表」
+  （时间轴/翻译/注音等逐项，与上一版真实 diff）；工具或
+  release-lyrics 漏记时，本脚本按仓库文件最近提交补记；
 - 附件 label 一律是完整原文件名「歌名 - 歌手.ttml」；实际名
   用可读 ASCII 安全名（slug+哈希）。实测 GitHub 上传与 PATCH
   都会净化实际名：空格变点、非 ASCII 直接剥掉，原名 PATCH
@@ -23,8 +27,11 @@
 开头先自动删除多余的重复发行版（cleanup_duplicate_releases），
 同一首歌只留一个正版，再做下面的规范化，避免给重复版白干活。
 """
-import datetime; import json
+import datetime
+import html
+import json
 import os
+import subprocess
 import re
 import sys
 import urllib.parse
@@ -232,14 +239,262 @@ def parse_first_contributor(body):
     return ""
 
 
+def _line_time(line):
+    m = re.search(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})", line or "")
+    if not m:
+        return None
+    try:
+        return datetime.datetime.strptime(m.group(1), "%Y-%m-%d %H:%M:%S")
+    except ValueError:
+        return None
+
+
 def overwrite_lines(body, created_at=""):
-    out = []; _mis = lambda line: bool(created_at) and bool(re.search(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})", line)) and datetime.timedelta(0) <= datetime.datetime.strptime(re.search(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})", line).group(1), "%Y-%m-%d %H:%M:%S") - datetime.datetime.strptime(created_at, "%Y-%m-%dT%H:%M:%SZ") - datetime.timedelta(hours=8) <= datetime.timedelta(minutes=10)
+    """历次覆盖记录；首次发布后10分钟内的为竞态同步误记，清理。"""
+    created = None
+    if created_at:
+        try:
+            created = datetime.datetime.strptime(
+                created_at, "%Y-%m-%dT%H:%M:%SZ") + datetime.timedelta(hours=8)
+        except ValueError:
+            created = None
+    out = []
     for ln in (body or "").splitlines():
         if re.match(r"^[-*]?\s*覆盖更新[:：]", ln.strip()):
             line = ln.strip().lstrip("-* ").strip()
-            if line not in out and not _mis(line):  # 首次发布后10分钟内为规范化同步误记，清理
+            t = _line_time(line)
+            if created and t and datetime.timedelta(0) <= t - created \
+                    <= datetime.timedelta(minutes=10):
+                continue
+            if line not in out:
                 out.append(line)
     return out
+
+
+def _strip_tags(t):
+    return re.sub(r"\s+", " ",
+                  html.unescape(re.sub(r"<[^>]*>", "", t or ""))).strip()
+
+
+def _ttml_lines(text):
+    lines = []
+    for attrs, inner in re.findall(r"<p\b([^>]*)>([\s\S]*?)</p>", text or ""):
+        def role(r):
+            vals = re.findall(
+                r'<span\b[^>]*ttm:role\s*=\s*["\']' + r +
+                r'["\'][^>]*>([\s\S]*?)</span>', inner)
+            return " ".join(_strip_tags(v) for v in vals).strip()
+        main = re.sub(
+            r'<span\b[^>]*ttm:role\s*=\s*["\']x-(?:translation|roman|romanization|bg)["\'][^>]*>[\s\S]*?</span>',
+            "", inner)
+        lines.append({
+            "text": _strip_tags(main),
+            "begin": (re.search(r'\bbegin\s*=\s*["\']([^"\']*)', attrs) or [None, ""])[1],
+            "end": (re.search(r'\bend\s*=\s*["\']([^"\']*)', attrs) or [None, ""])[1],
+            "translation": role("x-translation"),
+            "roman": role("x-roman") or role("x-romanization"),
+            "bg": role("x-bg"),
+            "timed": len(re.findall(r"<span\b[^>]*\bbegin\s*=", inner)),
+        })
+    return lines
+
+
+def _meta_field(text, tag):
+    m = re.search(r"<ttm:" + tag + r"\b[^>]*>([\s\S]*?)</ttm:" + tag + ">",
+                  text or "")
+    return _strip_tags(m.group(1)) if m else ""
+
+
+def _trunc(t, n):
+    return t[:n] + "…" if len(t) > n else t
+
+
+def diff_summary(old_text, new_text):
+    """与 release-lyrics 工作流、工具 ghDiffSummary 同口径。"""
+    try:
+        old = (old_text or "").replace("\r\n", "\n")
+        new = (new_text or "").replace("\r\n", "\n")
+        if not old:
+            return ""
+        if old == new:
+            return "内容与上一版相同"
+        a, b = _ttml_lines(old), _ttml_lines(new)
+        parts = []
+        for tag, label in (("title", "歌名"), ("artist", "歌手")):
+            ov, nv = _meta_field(old, tag), _meta_field(new, tag)
+            if ov != nv and (ov or nv):
+                parts.append(f"{label}「{_trunc(ov or '（无）', 20)}」"
+                             f"→「{_trunc(nv or '（无）', 20)}」")
+        if len(a) != len(b):
+            delta = (f"新增 {len(b) - len(a)}" if len(b) > len(a)
+                     else f"删除 {len(a) - len(b)}")
+            parts.append(f"歌词行 {len(a)}→{len(b)} 行（{delta} 行）")
+        n, m = len(a), len(b)
+        dp = [[0] * (m + 1) for _ in range(n + 1)]
+        for i in range(n - 1, -1, -1):
+            for j in range(m - 1, -1, -1):
+                dp[i][j] = (dp[i + 1][j + 1] + 1
+                            if a[i]["text"] == b[j]["text"]
+                            else max(dp[i + 1][j], dp[i][j + 1]))
+        changed, added, removed = [], 0, 0
+        timing = tr_changed = roman_changed = 0
+        i = j = 0
+        while i < n or j < m:
+            if i < n and j < m and a[i]["text"] == b[j]["text"]:
+                timing += (a[i]["begin"] != b[j]["begin"]
+                           or a[i]["end"] != b[j]["end"])
+                tr_changed += a[i]["translation"] != b[j]["translation"]
+                roman_changed += a[i]["roman"] != b[j]["roman"]
+                i += 1; j += 1
+            else:
+                old_seg, new_seg = [], []
+                while i < n or j < m:
+                    if i < n and j < m and a[i]["text"] == b[j]["text"]:
+                        break
+                    if j < m and (i >= n or dp[i][j + 1] >= dp[i + 1][j]):
+                        new_seg.append(b[j]); j += 1
+                    elif i < n:
+                        old_seg.append(a[i]); i += 1
+                    else:
+                        break
+                pair = min(len(old_seg), len(new_seg))
+                for k in range(pair):
+                    changed.append((old_seg[k]["text"], new_seg[k]["text"]))
+                    timing += (old_seg[k]["begin"] != new_seg[k]["begin"]
+                               or old_seg[k]["end"] != new_seg[k]["end"])
+                    tr_changed += (old_seg[k]["translation"]
+                                   != new_seg[k]["translation"])
+                    roman_changed += (old_seg[k]["roman"]
+                                      != new_seg[k]["roman"])
+                removed += len(old_seg) - pair
+                added += len(new_seg) - pair
+        if changed:
+            ex = "、".join(f"「{_trunc(c[0], 24)}」→「{_trunc(c[1], 24)}」"
+                           for c in changed[:2])
+            parts.append(f"修改歌词文字 {len(changed)} 行（如 {ex}）")
+        if len(a) == len(b) and (added or removed):
+            parts.append(f"增删歌词行 {added + removed} 行")
+        if timing:
+            parts.append(f"调整时间轴 {timing} 行")
+        for key, label, ch in (("translation", "翻译", tr_changed),
+                               ("roman", "注音", roman_changed)):
+            ca = sum(1 for l in a if l[key])
+            cb = sum(1 for l in b if l[key])
+            if ca != cb:
+                parts.append(f"{label} {ca}→{cb} 行")
+            elif ch:
+                parts.append(f"修改{label} {ch} 行")
+        bg_a = sum(1 for l in a if l["bg"])
+        bg_b = sum(1 for l in b if l["bg"])
+        if bg_a != bg_b:
+            parts.append(f"背景歌词 {bg_a}→{bg_b} 行")
+        timed_a = sum(l["timed"] for l in a)
+        timed_b = sum(l["timed"] for l in b)
+        if not timing and timed_a != timed_b:
+            parts.append(f"逐字时间点 {timed_a}→{timed_b} 个")
+        if not parts:
+            parts.append("仅格式/元数据变化（歌词文字与时间轴未变）")
+        parts.append(f"文件 {len(old.encode())}→{len(new.encode())} 字节")
+        summary = "；".join(parts)
+        return summary[:317] + "…" if len(summary) > 320 else summary
+    except Exception:
+        return ""
+
+
+def supplement_overwrite(rel, target_file, lines):
+    """工具/release-lyrics 漏记覆盖时，按仓库文件最近提交补记。
+
+    只补最近一次真覆盖：文件在父提交已存在且内容变了、提交在
+    发行版创建10分钟后、且无同提交/同时间记录。幂等。"""
+    try:
+        if not target_file or not (ROOT / target_file).exists():
+            return lines
+        out = subprocess.run(
+            ["git", "-C", str(ROOT), "log", "-1",
+             "--format=%H%x00%cI", "--", target_file],
+            capture_output=True, text=True, timeout=30)
+        parts = out.stdout.strip().split("\0")
+        if out.returncode != 0 or len(parts) != 2:
+            return lines
+        sha, iso = parts
+        when_dt = datetime.datetime.fromisoformat(iso).astimezone(
+            datetime.timezone(datetime.timedelta(hours=8)))
+        when = when_dt.strftime("%Y-%m-%d %H:%M:%S")
+        created_at = rel.get("created_at") or ""
+        if created_at:
+            created = datetime.datetime.strptime(
+                created_at, "%Y-%m-%dT%H:%M:%SZ").replace(
+                tzinfo=datetime.timezone.utc)
+            if when_dt.astimezone(datetime.timezone.utc) - created \
+                    <= datetime.timedelta(minutes=10):
+                return lines  # 首次发布10分钟内不记覆盖（定版守卫）
+        for ln in lines:
+            if sha[:7] in ln:
+                return lines
+            t = _line_time(ln)
+            if t and abs((t - when_dt.replace(tzinfo=None)).total_seconds()) <= 180:
+                return lines  # 工具已记同一时刻的覆盖，不重复
+        old = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"{sha}^:{target_file}"],
+            capture_output=True, text=True, timeout=30)
+        if old.returncode != 0 or not old.stdout:
+            return lines  # 首次新增，不是覆盖
+        new_text = (ROOT / target_file).read_text(
+            encoding="utf-8", errors="replace")
+        if old.stdout.replace("\r\n", "\n") == new_text.replace("\r\n", "\n"):
+            return lines
+        author = ""
+        try:
+            c = api(f"/repos/{REPO}/commits/{sha}")
+            login = ((c.get("author") or {}).get("login") or "")
+            if login and "[bot]" not in login:
+                author = " @" + login
+        except Exception:
+            pass
+        summary = diff_summary(old.stdout, new_text)
+        line = (f"覆盖更新：{when}（北京时间），由覆盖贡献者{author} "
+                f"覆盖替换歌词文件「{target_file}」（提交 {sha[:7]}）"
+                + (f"。相比上一版：{summary}" if summary else ""))
+        print(f"补记覆盖记录：{target_file} {when}")
+        return lines + [line]
+    except Exception as e:
+        print(f"补记覆盖记录失败（下次触发重试）：{e}")
+        return lines
+
+
+def change_table_md(lines):
+    """最近一次覆盖的内容变动描述表，逐项列时间轴/翻译/注音等。"""
+    if not lines:
+        return []
+    latest = max(lines, key=lambda ln: _line_time(ln) or datetime.datetime.min)
+    m = re.search(r"相比上一版[:：](.+)$", latest)
+    summary = (m.group(1).strip().rstrip("。") if m else "")
+    cats = [("歌名/歌手", ("歌名", "歌手")),
+            ("歌词行增删", ("歌词行", "增删歌词行")),
+            ("原文文字", ("修改歌词文字",)),
+            ("歌词时间轴", ("调整时间轴", "逐字时间点")),
+            ("翻译内容", ("翻译", "修改翻译")),
+            ("注音内容", ("注音", "修改注音")),
+            ("背景歌词", ("背景歌词",)),
+            ("文件大小", ("文件 ",))]
+    found = {}
+    for part in [x.strip() for x in summary.split("；") if x.strip()]:
+        for label, keys in cats:
+            if any(part.startswith(k) for k in keys):
+                found.setdefault(label, []).append(part)
+                break
+        else:
+            found.setdefault("其他", []).append(part)
+    rows = ["", "**📋 内容变动描述表**（最近一次覆盖，相比上一版）", "",
+            "| 项目 | 变动 |", "| --- | --- |"]
+    for label, _keys in cats + [("其他", ())]:
+        if label in found:
+            rows.append(f"| {label} | {md_escape('；'.join(found[label]))} |")
+        elif label in ("歌词时间轴", "翻译内容", "注音内容"):
+            rows.append(f"| {label} | 无变化 |")
+    if not summary:
+        rows.append("| 全部 | 内容与上一版相同或无 diff 记录 |")
+    return rows
 
 
 def build_body(title, song, artist, target_file, contributor, sources,
@@ -277,6 +532,11 @@ def build_body(title, song, artist, target_file, contributor, sources,
         lines.append(size_row.rstrip("\n"))
     if who:
         lines.append(f"| 🙌 首次发布 | {who} |")
+    _times = [t for t in (_line_time(ln) for ln in keep_overwrite) if t]
+    if _times:
+        lines.append("| 🕘 最近修改 | "
+                     + max(_times).strftime("%Y-%m-%d %H:%M:%S")
+                     + "（北京时间） |")
     lines += [
         "| 🛠️ 来源 | [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/) 一键贡献 |",
         "",
@@ -295,7 +555,7 @@ def build_body(title, song, artist, target_file, contributor, sources,
         lines += ["", f"**🔗 歌词来源**　{source_links_md(sources)}"]
     if keep_overwrite:
         lines += ["", "---", "", "### 🕘 覆盖记录", ""] + \
-            [f"- {ln}" for ln in keep_overwrite]
+            [f"- {ln}" for ln in keep_overwrite] + change_table_md(keep_overwrite)
     return "\n".join(lines) + "\n"
 
 def main():
@@ -351,9 +611,11 @@ def main():
             login = (rel.get("author") or {}).get("login", "")
             contributor = (f"@{login}" if login and "[bot]" not in login
                            and login != "github-actions" else "")
+        ow_lines = supplement_overwrite(
+            rel, target_file,
+            overwrite_lines(body, rel.get("created_at") or ""))
         new_body = build_body(title, song, strip_tail_paren(artist), target_file,
-                              contributor, extract_sources(body),
-                              overwrite_lines(body, rel.get("created_at", "")))
+                              contributor, extract_sources(body), ow_lines)
         if old_title != title or body.strip() != new_body.strip():
             # 与 release-lyrics/工具并发时，PATCH 前重读最新说明，
             # 合并期间新增的覆盖记录与首次发布者，不把它们刷掉
@@ -361,11 +623,13 @@ def main():
                 fresh = api(f"/repos/{REPO}/releases/{rel['id']}")
                 fresh_body = (fresh or {}).get("body") or ""
                 if fresh_body and fresh_body != body:
-                    merged = overwrite_lines(fresh_body, (fresh or rel).get("created_at", ""))
-                    for ln in overwrite_lines(body, rel.get("created_at", "")):
+                    merged = overwrite_lines(
+                        fresh_body, rel.get("created_at") or "")
+                    for ln in ow_lines:
                         if ln not in merged:
                             merged.append(ln)
                     fresh_who = parse_first_contributor(fresh_body)
+                    merged = supplement_overwrite(rel, target_file, merged)
                     new_body = build_body(
                         title, song, strip_tail_paren(artist), target_file,
                         fresh_who or contributor,
