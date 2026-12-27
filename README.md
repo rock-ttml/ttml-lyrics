@@ -12,7 +12,7 @@
   <a href="https://github.com/rock-ttml/ttml-lyrics/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/rock-ttml/ttml-lyrics?style=flat&label=Stars&color=fa2c55&labelColor=141a38"></a>
 </p>
 
-<p align="center"><sub>♪ 共 37 首歌词 · 37 个发行版 · 1 位贡献者 · 总贡献值 30 分（每首 10 分）</sub></p>
+<p align="center"><sub>♪ 共 37 首歌词 · 37 个发行版 · 1 位贡献者 · 总贡献值 40 分（每首 10 分）</sub></p>
 
 大家用「[TTML 修改](https://rock-ttml.github.io/ttml-editor/)」做好的逐字歌词都在这里：点「▶ 预览」在歌词板里看逐字注音与翻译，点「⬇ .ttml」直接下载歌词文件。
 
@@ -69,7 +69,7 @@
 | 24 | **兰亭序** | 周杰伦 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E5%85%B0%E4%BA%AD%E5%BA%8F%20-%20%E5%91%A8%E6%9D%B0%E4%BC%A6.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E5%85%B0%E4%BA%AD%E5%BA%8F-54c22bc9/lyrics-2509c251.ttml) |
 | 25 | **再会** | Vaundy | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E5%86%8D%E4%BC%9A%20-%20Vaundy.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E5%86%8D%E4%BC%9A-20261218/Vaundy-cdf94579.ttml) |
 | 26 | **彼女は旅に出る** | 锁那 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E5%BD%BC%E5%A5%B3%E3%81%AF%E6%97%85%E3%81%AB%E5%87%BA%E3%82%8B%20-%20%E9%94%81%E9%82%A3.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E5%BD%BC%E5%A5%B3%E3%81%AF%E6%97%85%E3%81%AB%E5%87%BA%E3%82%8B-805be112/lyrics-10349e6e.ttml) |
-| 27 | **情蛊 [分轨** | 2轨] | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E6%83%85%E8%9B%8A%20%5B%E5%88%86%E8%BD%A8%20-%202%E8%BD%A8%5D.ttml) | — |
+| 27 | **情蛊 [分轨** | 2轨] | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E6%83%85%E8%9B%8A%20%5B%E5%88%86%E8%BD%A8%20-%202%E8%BD%A8%5D.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/qinggu-20261217/lyrics-95651172.ttml) |
 | 28 | **打上花火** | DAOKO &amp; 米津玄師 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E6%89%93%E4%B8%8A%E8%8A%B1%E7%81%AB%20-%20DAOKO%20%26%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E6%89%93%E4%B8%8A%E8%8A%B1%E7%81%AB-20261217/DAOKO-41c54ac7.ttml) |
 | 29 | **春が灯り - When Spring Glows** | 米津玄師 | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E6%98%A5%E3%81%8C%E7%81%AF%E3%82%8A%20-%20When%20Spring%20Glows%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E6%98%A5%E3%81%8C%E7%81%AF%E3%82%8A-20261218/When-Spring-Glows-a4bd7b26.ttml) |
 | 30 | **极楽浄土** | GARNiDELiA | [▶ 预览](https://rock-ttml.github.io/ttml-editor/?preview=%E6%9E%81%E6%A5%BD%E6%B5%84%E5%9C%9F%20-%20GARNiDELiA.ttml) | [⬇ .ttml](https://github.com/rock-ttml/ttml-lyrics/releases/download/%E6%9E%81%E6%A5%BD%E6%B5%84%E5%9C%9F-b3ae3e60/GARNiDELiA-4cfb8968.ttml) |
@@ -83,7 +83,7 @@
 
 ## 贡献者
 
-- <img src="https://github.com/zjbenjamin.png?size=56" alt="@zjbenjamin" width="28" height="28"> **[@zjbenjamin](https://github.com/zjbenjamin)** — 贡献 3 首 · 30 分
+- <img src="https://github.com/zjbenjamin.png?size=56" alt="@zjbenjamin" width="28" height="28"> **[@zjbenjamin](https://github.com/zjbenjamin)** — 贡献 4 首 · 40 分
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里。
 
