@@ -35,6 +35,9 @@ def song_artist(stem):
     """从文件名解析 (歌名, 艺人) 归一化键；解析不出艺人时艺人为空。"""
     # 只剥副本类后缀（内嵌TTML/已处理/副本/copy/(1)），(Live) 等版本后缀保留
     name = stem.strip()
+    # 剥掉「[分轨 - 2轨]」等杂项括号段，避免误解析成歌手（(Live) 保留）
+    name = re.sub(r"\s*[\[【（(](?:[^\]】）)]*(?:分轨|内嵌|副本|copy|已处理)[^\]】）)]*)[\]】）)]",
+                  "", name, flags=re.I).strip()
     for _ in range(4):
         new = re.sub(r"\s*[（(\[【]\s*(?:\d{1,2}|副本|copy|内嵌[^）)\]】]*|已处理)\s*[）)\]】]\s*$",
                      "", name, flags=re.I)

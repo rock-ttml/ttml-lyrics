@@ -10,7 +10,10 @@
 1. .ttml 附件 digest（sha256）相同且大小相同；
 2. 标题归一化相同（简繁/全半角/大小写/标点/括号尾缀折叠，
    尾随序号如「CHROMANCE 2」也折掉）且附件大小或 label 相同；
-3. 说明「文件」字段 / 附件 label 归一化相同且标题歌名相同。
+3. 说明「文件」字段 / 附件 label 归一化相同且标题歌名相同；
+4. 核心歌名相同（剥掉「[分轨 - 2轨]」「（内嵌TTML）」等括号杂项，
+   如「情蛊 [分轨 - 2轨]」与「情蛊 - 白翎 & 朱强」核心歌名都是情蛊）
+   且附件字节数完全相同，且歌手一方缺失/为分轨等杂项或歌手相近。
 同歌名但歌手明确不同不算同组（判定 2/3 都带歌手或文件证据）。
 
 正版选择：已发布 > 草稿；有完整 .ttml 附件 > 无附件；
@@ -107,6 +110,44 @@ def song_key(release):
     return fold(re.split(r"\s*[-–—]\s*", title, maxsplit=1)[0])
 
 
+JUNK_RE = re.compile(r"分轨|内嵌|副本|copy|已处理|伴奏轨|人声轨|^\d+\s*轨$|轨\s*\d*$", re.I)
+
+
+def strip_junk_brackets(text):
+    """剥掉含分轨/内嵌/副本等杂项的括号段，(Live) 等版本后缀保留。"""
+    def repl(m):
+        return "" if JUNK_RE.search(m.group(1)) else m.group(0)
+    return re.sub(r"\s*[\[【（(]([^\]】）)]*)[\]】）)]", repl, text or "").strip()
+
+
+def body_field(release, label):
+    body = release.get("body") or ""
+    m = re.search(r"^\|[^|]*" + label + r"\s*\|\s*`?([^|`]+?)`?\s*\|\s*$",
+                  body, re.M)
+    return re.sub(r"\\([\[\]])", r"\1", m.group(1)).strip() if m else ""
+
+
+def parse_title_artist(release):
+    """(核心歌名, 歌手)：优先说明表歌名/歌手，杂项歌手视为空。"""
+    title = body_field(release, "歌名") or (release.get("name") or "")
+    artist = body_field(release, "歌手")
+    title = strip_junk_brackets(strip_tail_paren(title.strip()))
+    # 说明表里歌名可能被「-」拆坏成「情蛊 [分轨」：砍掉未闭合的杂项括号尾
+    title = re.sub(r"\s*[\[【（(][^\]】）)]*$", "", title).strip()
+    if not artist:
+        parts = re.split(r"\s*[-–—]\s*", title, maxsplit=1)
+        if len(parts) == 2:
+            title, artist = parts[0], parts[1]
+    artist = strip_junk_brackets(artist.strip()).strip(" []【】()（）")
+    if JUNK_RE.search(artist):
+        artist = ""
+    return fold(title), fold(artist)
+
+
+def core_song_key(release):
+    return parse_title_artist(release)[0]
+
+
 def ttml_assets(release):
     return [a for a in release.get("assets") or []
             if (a.get("name") or "").lower().endswith(".ttml")
@@ -150,6 +191,13 @@ def same_song(a, b):
     labels_b = asset_labels(b) | ({fb} if fb else set())
     if labels_a & labels_b and song_key(a) and song_key(a) == song_key(b):
         return True
+    # 核心歌名相同 + 附件字节数完全相同 + 歌手不冲突（缺失/杂项/相近）
+    ca, cb = core_song_key(a), core_song_key(b)
+    if ca and ca == cb and asset_sizes(a) & asset_sizes(b):
+        _, aa = parse_title_artist(a)
+        _, ab = parse_title_artist(b)
+        if not aa or not ab or aa == ab or aa in ab or ab in aa:
+            return True
     return False
 
 
@@ -194,6 +242,12 @@ def keeper_score(release):
     if any(re.search(r"\s+\d{1,2}\.ttml$", a.get("label") or "", re.I)
            for a in ttml_assets(release)):
         score -= 2
+    # 标题/歌手带分轨等杂项的不是正版；有真歌手的优先
+    _, artist = parse_title_artist(release)
+    if artist:
+        score += 3
+    if JUNK_RE.search(title) or JUNK_RE.search(release.get("tag_name") or ""):
+        score -= 5
     return score
 
 
