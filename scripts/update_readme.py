@@ -491,7 +491,13 @@ def replace_between(text, start, end, body):
 # README 顶部简介（脚本托管，防回退）：一句话说清仓库是什么、能干什么。
 INTRO_MD = """<p align="center"><strong>大家用「TTML 修改」做好的逐字歌词</strong> —— 带注音、带翻译、时间轴对齐。</p>
 
-<p align="center"><sub>// 直接下载 .ttml · 在线预览歌词板 · 一键贡献自动发行版</sub></p>"""
+<p align="center"><sub>// 直接下载 .ttml · 在线预览歌词板 · 一键贡献自动发行版</sub></p>
+
+<p align="center">
+  <a href="https://github.com/rock-ttml/ttml-lyrics/releases"><img alt="歌词发行版" src="https://img.shields.io/github/v/release/rock-ttml/ttml-lyrics?style=flat&label=%E6%AD%8C%E8%AF%8D&color=fa2c55&labelColor=141a38"></a>
+  <a href="LICENSE"><img alt="许可证 AGPL-3.0" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-AGPL--3.0-fa2c55?style=flat&labelColor=141a38"></a>
+  <a href="https://github.com/rock-ttml/ttml-lyrics/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/rock-ttml/ttml-lyrics?style=flat&label=Stars&color=fa2c55&labelColor=141a38"></a>
+</p>"""
 _SEARCH_BUTTONS = (
     '<p align="center">\n'
     '  <a href="https://rock-ttml.github.io/ttml-editor/">'
