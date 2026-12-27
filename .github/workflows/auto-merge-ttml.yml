@@ -70,8 +70,8 @@ jobs:
               files.extend(page)
           changed = [f["filename"] for f in files]
           eligible = bool(files) and all(
-              f["filename"].lower().endswith(".ttml") and f["status"] != "removed"
-              for f in files
+              f["filename"].endswith(".ttml") and f["status"] in ("added", "modified", "changed", "renamed", "copied")
+              and (f["status"] not in ("renamed", "copied") or (f.get("previous_filename") or "").endswith(".ttml")) for f in files               for f in files
           )
           print("变更文件：")
           for name in changed:
