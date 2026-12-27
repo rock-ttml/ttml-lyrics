@@ -37,7 +37,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-REPO = os.environ.get("GITHUB_REPOSITORY", "zjbenjamin/ttml-lyrics")
+REPO = os.environ.get("GITHUB_REPOSITORY", "rock-ttml/ttml-lyrics")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 GRACE_SECONDS = 30
 

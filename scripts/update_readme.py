@@ -27,7 +27,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = os.environ.get("GITHUB_REPOSITORY", "zjbenjamin/ttml-lyrics")
+REPO = os.environ.get("GITHUB_REPOSITORY", "rock-ttml/ttml-lyrics")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 POINTS_PER_SONG = 10
 
@@ -494,7 +494,7 @@ INTRO_MD = """<p align="center"><strong>大家用「TTML 修改」做好的逐�
 <p align="center"><sub>// 直接下载 .ttml · 在线预览歌词板 · 一键贡献自动发行版</sub></p>"""
 _SEARCH_BUTTONS = (
     '<p align="center">\n'
-    '  <a href="https://zjbenjamin.github.io/ttml-xiu-gai/">'
+    '  <a href="https://rock-ttml.github.io/ttml-editor/">'
     '<img alt="搜索歌词" src="https://img.shields.io/badge/'
     '搜索歌词-歌名%20%2F%20歌手-fa2c55?style=flat&labelColor=141a38"></a>\n'
     '  <a href="#歌词列表"><img alt="歌词列表" '
@@ -531,7 +531,7 @@ def ensure_readme_sections(text):
 
     # 旧版顶部重复的「一键贡献」徽章删掉（搜索区已有入口），防回退
     text = re.sub(
-        r'<p align="center">\s*<a href="https://zjbenjamin\.github\.io/ttml-xiu-gai/">'
+        r'<p align="center">\s*<a href="https://(?:zjbenjamin\.github\.io/ttml-xiu-gai|rock-ttml\.github\.io/ttml-editor)/">'
         r'<img alt="一键贡献歌词"[^>]*></a>\s*</p>\n?', "", text)
     # 长简介（无托管标记的旧生成版）整段升级为精简版
     if "<!-- INTRO:START -->" not in text and "这里收集的是社区贡献" in text:
@@ -587,7 +587,7 @@ def ensure_readme_sections(text):
             r'<img src="assets/head-contribute\.svg(?:\?v=[^"]*)?"[^>]*>.*?'
             r'(?=<img src="assets/head-thanks\.svg|<p align="center"><sub>歌词版权|\Z)',
             '<img src="assets/head-contribute.svg" alt="怎么贡献" height="36">\n\n'
-            '1. 打开 [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/)，'
+            '1. 打开 [TTML 修改](https://rock-ttml.github.io/ttml-editor/)，'
             '补好注音和翻译，登录 GitHub 后点「一键贡献」。\n'
             '2. 合并后自动生成发行版并注明来源，你的名字会进上面的头像墙。\n\n',
             text, count=1, flags=re.S)
@@ -675,7 +675,7 @@ def main():
         # 尚无发行版时只给预览：raw 直链是 text/plain，手机点开是文本，
         # 不冒充下载；等自动发行版生成后下次更新会自动补上下载按钮。
         # 预览歌词：跳工具页 ?preview=<文件名> 自动歌词板预览（只读）
-        preview_url = ("https://zjbenjamin.github.io/ttml-xiu-gai/?preview="
+        preview_url = ("https://rock-ttml.github.io/ttml-editor/?preview="
                        + quote(f.name))
         preview_btn = (
             f'<a href="{escape(preview_url, quote=True)}"><img alt="预览歌词" '

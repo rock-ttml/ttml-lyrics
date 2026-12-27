@@ -39,7 +39,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = os.environ.get("GITHUB_REPOSITORY", "zjbenjamin/ttml-lyrics")
+REPO = os.environ.get("GITHUB_REPOSITORY", "rock-ttml/ttml-lyrics")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 
 
@@ -198,7 +198,7 @@ def extract_sources(body):
     for url in re.findall(r"https?://[^\s)>\]]+", body or ""):
         url = url.rstrip(".,，。)）】>")
         if re.search(r"github\.com/|raw\.githubusercontent\.com/"
-                     r"|zjbenjamin\.github\.io/", url):
+                     r"|(?:zjbenjamin|rock-ttml)\.github\.io/", url):
             continue
         if url not in urls:
             urls.append(url)
@@ -513,7 +513,7 @@ def build_body(title, song, artist, target_file, contributor, sources,
     quoted = urllib.parse.quote(target_file)
     raw = f"https://raw.githubusercontent.com/{REPO}/main/{quoted}"
     blob = f"https://github.com/{REPO}/blob/main/{quoted}"
-    preview = ("https://zjbenjamin.github.io/ttml-xiu-gai/?preview=" + quoted)
+    preview = ("https://rock-ttml.github.io/ttml-editor/?preview=" + quoted)
     who = contributor if contributor and contributor != "—" else ""
     size_row = ""
     try:
@@ -546,7 +546,7 @@ def build_body(title, song, artist, target_file, contributor, sources,
                      + max(_times).strftime("%Y-%m-%d %H:%M:%S")
                      + "（北京时间） |")
     lines += [
-        "| 🛠️ 来源 | [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/) 一键贡献 |",
+        "| 🛠️ 来源 | [TTML 修改](https://rock-ttml.github.io/ttml-editor/) 一键贡献 |",
         "",
         f"[⬇️ **下载歌词**]({raw})　[▶️ **预览歌词**]({preview})　"
         f"[📂 **仓库文件**]({blob})",
@@ -556,7 +556,7 @@ def build_body(title, song, artist, target_file, contributor, sources,
         "附件即歌词文件，下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。"
         + (f"感谢 {who} 首次发布这首歌词。" if who.startswith("@") else "")
         + "想贡献你的歌词：打开 [TTML 修改]"
-          "(https://zjbenjamin.github.io/ttml-xiu-gai/)，"
+          "(https://rock-ttml.github.io/ttml-editor/)，"
           "登录 GitHub 后一键贡献即可。",
     ]
     if sources:
