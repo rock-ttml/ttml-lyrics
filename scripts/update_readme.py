@@ -62,6 +62,18 @@ def git_authors(files):
         m = re.search(r"(?:\d+\+)?([A-Za-z0-9-]+)@users\.noreply\.github\.com", email)
         if m:
             out[f.name] = m.group(1)
+        elif TOKEN:
+            # 提交邮箱不是 noreply（如工具一键贡献）时用 API 查作者 login，
+            # 绝不兜底成组织名 rock-ttml
+            try:
+                rel = quote(str(f.relative_to(ROOT)), safe="/")
+                commits = api(f"/commits?path={rel}&per_page=1")
+                login = ((commits[0].get("author") or {}).get("login")
+                         if commits else None)
+                if login and not login.endswith("[bot]"):
+                    out[f.name] = login
+            except Exception:
+                pass
     return out
 
 
@@ -188,9 +200,34 @@ def release_for_file(f, releases):
     return None
 
 
+def ttml_meta(f):
+    """读 TTML 头部 amll:meta 的 musicName/artists（文件名不全时兜底）。"""
+    try:
+        head = f.read_text(encoding="utf-8", errors="ignore")[:8192]
+    except Exception:
+        return "", []
+    name = ""
+    artists = []
+    for key, val in re.findall(
+            r'<[^>]*meta[^>]*key="(musicName|artists)"[^>]*value="([^"]*)"', head):
+        if key == "musicName" and val.strip():
+            name = val.strip()
+        elif key == "artists" and val.strip() and val.strip() not in artists:
+            artists.append(val.strip())
+    return name, artists
+
+
 def display_song(f, releases):
-    """展示用 (歌名, 歌手)：文件名缺歌手/带杂项时用发行版标题补真歌手。"""
+    """展示用 (歌名, 歌手)：文件名缺歌手/带杂项时用发行版标题补真歌手；
+    文件名只有歌手（如「国风堂&哦漏.ttml」）时用 TTML 元数据补歌名。"""
     song, artist = split_song(f.stem)
+    if not artist:
+        meta_name, meta_artists = ttml_meta(f)
+        if meta_name and meta_name != song:
+            # 歌手按文件名出现顺序排（元数据顺序可能相反）
+            ordered = sorted(meta_artists, key=lambda a: f.stem.find(a)
+                             if a in f.stem else 999)
+            song, artist = meta_name, " & ".join(ordered)
     rel = release_for_file(f, releases)
     if rel:
         r_song, r_artist = split_song(rel.get("name") or "")
