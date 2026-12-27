@@ -494,7 +494,7 @@ jobs:
               size_text = f"{size / 1024:.1f} KB" if size >= 1024 else f"{size} 字节"
               blob = f"https://github.com/{REPO}/blob/main/{urllib.parse.quote(path)}"
               raw = f"https://raw.githubusercontent.com/{REPO}/main/{urllib.parse.quote(path)}"
-              preview = ("https://zjbenjamin.github.io/ttml-xiu-gai/?preview="
+              preview = ("https://rock-ttml.github.io/ttml-editor/?preview="
                          + urllib.parse.quote(Path(path).name))
               _sha, first_who, _when = commit_info()
               rows = [f"| 🎤 歌名 | {md_escape(title)} |"]
@@ -504,7 +504,7 @@ jobs:
                   f"| 📄 文件 | `{Path(path).name}` |",
                   f"| 💾 大小 | {size_text} |",
                   f"| 🙌 首次发布 | {first_who} |",
-                  "| 🛠️ 来源 | [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/) 一键贡献 |",
+                  "| 🛠️ 来源 | [TTML 修改](https://rock-ttml.github.io/ttml-editor/) 一键贡献 |",
               ]
               return f"""## 🎵 {md_escape(name)}
 
@@ -518,7 +518,7 @@ jobs:
 
           ---
 
-          附件即歌词文件，下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。感谢 {first_who} 首次发布这首歌词。想贡献你的歌词：打开 [TTML 修改](https://zjbenjamin.github.io/ttml-xiu-gai/)，登录 GitHub 后一键贡献即可，合并后自动发布发行版并注明来源。
+          附件即歌词文件，下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。感谢 {first_who} 首次发布这首歌词。想贡献你的歌词：打开 [TTML 修改](https://rock-ttml.github.io/ttml-editor/)，登录 GitHub 后一键贡献即可，合并后自动发布发行版并注明来源。
           """
 
 
