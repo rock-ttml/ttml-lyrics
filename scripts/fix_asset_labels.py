@@ -7,7 +7,9 @@
 - 说明改为新样式：标题 + 表格（歌名/歌手/文件/首次发布）+
   下载/预览按钮链接，不露裸长链接，保留原歌词来源链接；
 - 仓库 .ttml 文件名保留原有的歌名/歌手文件名，覆盖时不重命名；
-  下载按钮指向 raw 文件，保存名即原文件名；
+  下载按钮指向发行版附件直链（releases/download，点开即
+  attachment 直接下载；raw 是 text/plain 只会在浏览器打开文本，
+  邮件里点下载不算直链），与 README 的下载链接同口径；
 - 发行说明保留历次「覆盖更新：日期时间」记录，规范化时不抹掉，
   唯首次发布后10分钟内规范化同步误记的覆盖记录清理掉；
 - 覆盖替换后自动补充「最近修改时间」与「内容变动描述表」
@@ -18,7 +20,8 @@
   都会净化实际名：空格变点、非 ASCII 直接剥掉，原名 PATCH
   会变成「-.Vaundy.ttml」「-.ttml」这类乱名且永远改不回去，
   每轮规范化还重复 PATCH、计数却为 0。故绝不把原名写进
-  实际名，只写安全名，label 与下载按钮保存名保持原文件名；
+  实际名，只写安全名，label 保持原文件名，下载直链指向
+  安全名附件（保存名即安全名，GitHub 附件名限制所致）；
 - 无 .ttml 附件的发行版补传附件（原文件名 + 完整 label）；
 - 仓库里已有 .ttml 却没有对应发行版时自动补建发行版
   （网友/本人贡献合并后都一样进仓库、进发行版；发行版
@@ -548,12 +551,21 @@ def change_table_md(lines):
 
 
 def build_body(title, song, artist, target_file, contributor, sources,
-               keep_overwrite=()):
+               keep_overwrite=(), tag_name=""):
     # 发行说明美化标准（与网页端 ghReleaseBody、工作流 notes_for
     # 同一模板，改一处须三处同步）：标题+引用+emoji 表格+按钮行，
     # 来源只显示域名不裸露长链接，覆盖记录 ### 🕘 分节
     quoted = urllib.parse.quote(target_file)
-    raw = f"https://raw.githubusercontent.com/{REPO}/main/{quoted}"
+    # 下载直链 = 发行版附件（attachment 直接下载）；raw 链接是
+    # text/plain，邮件/浏览器里点开只显示文本不下载。附件实际名
+    # 恒为安全名（规范化保证），与 browser_download_url 一致。
+    # 无 tag 时（不应发生）才退回 raw，至少能打开文件。
+    if tag_name:
+        download = (f"https://github.com/{REPO}/releases/download/"
+                    f"{urllib.parse.quote(tag_name, safe='')}/"
+                    f"{urllib.parse.quote(safe_asset_name(target_file))}")
+    else:
+        download = f"https://raw.githubusercontent.com/{REPO}/main/{quoted}"
     blob = f"https://github.com/{REPO}/blob/main/{quoted}"
     preview = ("https://rock-ttml.github.io/ttml-editor/?preview=" + quoted)
     who = contributor if contributor and contributor != "—" else ""
@@ -600,7 +612,7 @@ def build_body(title, song, artist, target_file, contributor, sources,
     lines += [
         "| 🛠️ 来源 | [TTML 修改](https://rock-ttml.github.io/ttml-editor/) 一键贡献 |",
         "",
-        f"[⬇️ **下载歌词**]({raw})　[▶️ **预览歌词**]({preview})　"
+        f"[⬇️ **下载歌词**]({download})　[▶️ **预览歌词**]({preview})　"
         f"[📂 **仓库文件**]({blob})",
         "",
         "---",
@@ -744,13 +756,15 @@ def create_missing_releases(releases, repo_files, matched_files):
                    for r in releases):
                 continue
             contributor = _file_contributor(filename)
-            body = build_body(title, song, artist, filename,
-                              contributor, [], ())
             base_tag = _slugify_tag(song, filename[:-5])
             release = None
             for i in range(1, 6):
                 tag = base_tag if i == 1 else f"{base_tag}-{i}"
                 try:
+                    # 说明按实际 tag 建，下载按钮才是附件直链
+                    # （发布邮件里点下载直接下文件）
+                    body = build_body(title, song, artist, filename,
+                                      contributor, [], (), tag_name=tag)
                     release = api(f"/repos/{REPO}/releases", method="POST",
                                   payload={"tag_name": tag, "name": title,
                                             "body": body, "draft": True})
@@ -858,7 +872,8 @@ def main():
             rel, target_file,
             overwrite_lines(body, rel.get("created_at") or ""))
         new_body = build_body(title, song, strip_tail_paren(artist), target_file,
-                              contributor, extract_sources(body), ow_lines)
+                              contributor, extract_sources(body), ow_lines,
+                              tag_name=rel.get("tag_name") or "")
         if old_title != title or body.strip() != new_body.strip():
             # 与 release-lyrics/工具并发时，PATCH 前重读最新说明，
             # 合并期间新增的覆盖记录与首次发布者，不把它们刷掉
@@ -877,7 +892,7 @@ def main():
                         title, song, strip_tail_paren(artist), target_file,
                         fresh_who or contributor,
                         extract_sources(fresh_body) or extract_sources(body),
-                        merged)
+                        merged, tag_name=rel.get("tag_name") or "")
                     body = fresh_body
             except Exception:
                 pass
