@@ -619,12 +619,22 @@ def ensure_readme_sections(text):
         text = re.sub(rf'src="assets/{re.escape(name)}\.svg(?:\?v=[^"]*)?"',
                       f'src="assets/{name}.svg?v={ver}"', text)
 
-    # 许可证说明一行（幂等）：仓库脚本与整理内容 AGPL-3.0，歌词版权归原作者
-    if "AGPL-3.0" not in text:
+    # 开源与贡献入口（幂等）：贡献指南/行为准则/安全/更新日志/许可证
+    if "开源与贡献" not in text:
+        text = re.sub(r'\n*<p align="center"><sub>本仓库以 '
+                      r'<a href="LICENSE">AGPL-3\.0</a> 许可证开源'
+                      r'（歌词版权归原作者所有）。</sub></p>\n*', "\n", text)
         text = text.rstrip() + (
-            '\n\n<p align="center"><sub>本仓库以 '
-            '<a href="LICENSE">AGPL-3.0</a> 许可证开源'
-            '（歌词版权归原作者所有）。</sub></p>\n')
+            '\n\n## 开源与贡献\n\n'
+            '仓库脚本与整理内容以 [AGPL-3.0](LICENSE) 开源'
+            '（歌词版权归原作者所有）。\n\n'
+            '- 贡献歌词：[贡献指南](CONTRIBUTING.md) · '
+            '[行为准则](CODE_OF_CONDUCT.md)\n'
+            '- 报告问题：[Issue]'
+            '(https://github.com/rock-ttml/ttml-lyrics/issues/new/choose)'
+            ' · 安全问题见 [SECURITY.md](SECURITY.md)\n'
+            '- 更新记录：[CHANGELOG.md](CHANGELOG.md) · '
+            '[发行版](https://github.com/rock-ttml/ttml-lyrics/releases)\n')
     return text
 
 
