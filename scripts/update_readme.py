@@ -315,7 +315,7 @@ def build_readme(files, releases, per_user):
         download_url = TOOL_URL + "?download=" + quote(f.name)
         track_rows.append(
             f"| {i:02d} | [{track_cell(song, artist)}]({preview_url}) "
-            f"| [▶]({preview_url}) | [⬇]({download_url}) |")
+            f"| [▶]({preview_url}) | [下载文件]({download_url}) |")
     if not track_rows:
         track_rows = ["| — | 暂无歌词，期待第一首贡献 |  |  |"]
 
@@ -358,9 +358,9 @@ def build_readme(files, releases, per_user):
 
 ## 全部歌词
 
-<sub>点歌曲名或 ▶ 在歌词板预览逐字注音与翻译，点 ⬇ 按原文件名下载 .ttml。不用登录，也可在[工具里搜索]({TOOL_URL})歌名 / 歌手。</sub>
+<sub>点歌曲名或 ▶ 在歌词板预览逐字注音与翻译，点「下载文件」按原文件名下载 .ttml。不用登录，也可在[工具里搜索]({TOOL_URL})歌名 / 歌手。</sub>
 
-| # | 歌曲 | 预览 | 下载 |
+| # | 歌曲 | 预览 | 下载文件 |
 | ---: | --- | :---: | :---: |
 {chr(10).join(track_rows)}
 
