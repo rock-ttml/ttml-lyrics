@@ -23,4 +23,29 @@ jobs:
           REPO: ${{ github.repository }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
-          gh pr comment "$PR_NUMBER" --repo "$REPO" --body "@$AUTHOR 🎉 投稿审核通过！你的歌词已合并进仓库，发行版正在自动发布：https://github.com/$REPO/releases 。感谢贡献！"
+          # 歌名-歌手优先取 PR 标题（去掉「贡献歌词：」前缀），
+          # 标题不规范时退到变更的 .ttml 文件名，再不行用「歌词」兜底。
+          title=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json title --jq '.title')
+          song="${title#贡献歌词：}"
+          song="${song#贡献歌词:}"
+          song="$(printf '%s' "$song" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          if [ -z "$song" ] || [ "$song" = "$title" ]; then
+            file=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json files --jq '[.files[].path | select(endswith(".ttml"))][0] // empty')
+            if [ -n "$file" ]; then
+              song="$(basename "$file" .ttml)"
+            elif [ -z "$song" ]; then
+              song="歌词"
+            fi
+          fi
+          thanks=(
+            "每一份投稿，都让曲库更完整一点。"
+            "谢谢你把这首歌带到这里。"
+            "有你的投稿，曲库又多了一首好歌。"
+            "感谢你的用心整理与分享。"
+            "这份歌词会陪更多人一起听歌。"
+            "谢谢你为曲库添上这一笔。"
+            "你的投稿让这首歌更容易被找到。"
+            "辛苦啦，这份心意已经收好。"
+          )
+          thanks_line="${thanks[$RANDOM % ${#thanks[@]}]}"
+          gh pr comment "$PR_NUMBER" --repo "$REPO" --body "@$AUTHOR 🎉 感谢您投稿的《$song》已审核通过！$thanks_line 发行版正在自动发布：https://github.com/$REPO/releases"
