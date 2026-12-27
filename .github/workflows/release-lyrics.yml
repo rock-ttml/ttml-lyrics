@@ -126,11 +126,11 @@ jobs:
                   body = rel.get("body") or ""
                   labels = [(a.get("label") or "") for a in rel.get("assets") or []]
                   names = [(a.get("name") or "") for a in rel.get("assets") or []]
-                  # 只认完整「歌名 - 歌手」/原文件名，同歌名不同歌手不算同歌
+                  # 完整「歌名 - 歌手」/原文件名，或核心歌名相同且附件字节数相同（分轨标注/歌手缺失的同歌多版）
                   if (base in labels or base in names
                           or f"`{base}`" in body
                           or (normalize(stem_clean(title))
-                              and normalize(stem_clean(title)) == normalize(stem))):
+                              and normalize(stem_clean(title)) == normalize(stem)) or (normalize(re.split(r"\s+[-–—]\s+", re.sub(r"[\[【（(][^\]】）)]*[\]】）)]", "", stem_clean(title)))[0]) and normalize(re.split(r"\s+[-–—]\s+", re.sub(r"[\[【（(][^\]】）)]*[\]】）)]", "", stem_clean(title)))[0]) == normalize(re.split(r"\s+[-–—]\s+", re.sub(r"[\[【（(][^\]】）)]*[\]】）)]", "", stem))[0]) and Path(path).stat().st_size in {a.get("size") for a in rel.get("assets") or []})):
                       matches.append(rel)
               return matches
 
@@ -487,7 +487,7 @@ jobs:
 
           def notes_for(path):
               name = stem_clean(Path(path).stem)
-              parts = re.split(r"\s+[-–—]\s+", name, maxsplit=1)
+              parts = re.split(r"\s+[-–—]\s+(?![^\[【]*[\]】])", name, maxsplit=1)
               title = parts[0]
               artist = parts[1] if len(parts) > 1 else ""
               size = Path(path).stat().st_size
