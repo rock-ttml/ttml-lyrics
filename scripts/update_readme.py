@@ -302,7 +302,12 @@ def build_readme(files, releases, per_user):
             song, artist = display_song(f, releases)
             tag = "（替换）" if replaced else ""
             preview_url = TOOL_URL + "?preview=" + quote(f.name)
-            items.append(f"[{track_cell(song, artist, tag)}]({preview_url})")
+            # 这一行是 HTML 块，里面不能用 Markdown 链接（GitHub App
+            # 不解析，会把原始 [歌名](链接) 整段露出来），用 HTML 链接。
+            label = f"<b>{escape(song)}</b>{tag}"
+            if artist:
+                label += f" · {escape(artist)}"
+            items.append(f'<a href="{preview_url}">{label}</a>')
         recent_line = ("<p align=\"center\"><sub>最近上架　"
                        + "　·　".join(items) + "</sub></p>\n")
 
