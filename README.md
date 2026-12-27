@@ -12,7 +12,7 @@
   <a href="https://github.com/rock-ttml/ttml-lyrics/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/rock-ttml/ttml-lyrics?style=flat&label=Stars&color=fa2c55&labelColor=141a38"></a>
 </p>
 
-<p align="center"><sub>♪ 共 39 首歌词 · 40 个发行版 · 1 位贡献者 · 总贡献值 400 分（每首 10 分）</sub></p>
+<p align="center"><sub>♪ 共 39 首歌词 · 39 个发行版 · 1 位贡献者 · 总贡献值 390 分（每首 10 分）</sub></p>
 
 大家用「[TTML 修改](https://rock-ttml.github.io/ttml-editor/)」做好的逐字歌词都在这里：点「▶ 预览」在歌词板里看逐字注音与翻译，点「⬇ .ttml」直接下载歌词文件。
 
@@ -85,7 +85,7 @@
 
 ## 贡献者
 
-- <img src="https://github.com/zjbenjamin.png?size=56" alt="@zjbenjamin" width="28" height="28"> **[@zjbenjamin](https://github.com/zjbenjamin)** — 贡献 40 首 · 400 分
+- <img src="https://github.com/zjbenjamin.png?size=56" alt="@zjbenjamin" width="28" height="28"> **[@zjbenjamin](https://github.com/zjbenjamin)** — 贡献 39 首 · 390 分
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里。
 
