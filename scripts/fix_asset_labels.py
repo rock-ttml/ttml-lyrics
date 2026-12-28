@@ -512,6 +512,72 @@ def _parent_duplicate_old(sha, target_file):
     return None
 
 
+
+def _deleted_duplicate_old(target_file):
+    """历史里被删的同歌名+歌手旧文件内容。fork 分支基线可能
+    早于旧文件合入，新增提交的父提交里查不到旧文件；重复
+    合并删掉旧文件后，从删除提交的父提交取旧版做 diff。"""
+    try:
+        song, artist, _t = song_artist_for_file(target_file)
+        if not song or not artist:
+            return None
+        want = (normalize_key(song), normalize_key(artist))
+        meta_name, meta_artists = _ttml_meta(target_file)
+        meta_want = None
+        if meta_name and meta_artists:
+            meta_want = (normalize_key(meta_name),
+                         normalize_key("".join(sorted(meta_artists))))
+        out = subprocess.run(
+            ["git", "-c", "core.quotepath=false", "-C", str(ROOT),
+             "log", "-30", "--diff-filter=D", "--name-only",
+             "--format=%H", "--", "*.ttml"],
+            capture_output=True, text=True, timeout=60)
+        commit = ""
+        for ln in out.stdout.splitlines():
+            ln = ln.strip()
+            if re.fullmatch(r"[0-9a-f]{40}", ln):
+                commit = ln
+                continue
+            if not commit or not ln.lower().endswith(".ttml") \
+                    or ln == target_file:
+                continue
+            cand = subprocess.run(
+                ["git", "-C", str(ROOT), "show", f"{commit}^:{ln}"],
+                capture_output=True, text=True, timeout=30)
+            if cand.returncode != 0 or not cand.stdout:
+                continue
+            head = cand.stdout[:8192]
+            m_name, m_artists = "", []
+            for key, val in re.findall(
+                    r'<[^>]*meta[^>]*key="(musicName|artists)"'
+                    r'[^>]*value="([^"]*)"', head):
+                if key == "musicName" and val.strip():
+                    m_name = val.strip()
+                elif key == "artists" and val.strip() \
+                        and val.strip() not in m_artists:
+                    m_artists.append(val.strip())
+            stem = _strip_junk_brackets(ln[:-5])
+            f_song, f_artist = stem, ""
+            if " - " in stem:
+                f_song, f_artist = (x.strip()
+                                    for x in stem.rsplit(" - ", 1))
+            if not f_artist and m_name and m_name != f_song:
+                ordered = sorted(m_artists,
+                                 key=lambda a: stem.find(a)
+                                 if a in stem else 999)
+                f_song, f_artist = m_name, " & ".join(ordered)
+            if f_song and f_artist and \
+                    (normalize_key(f_song), normalize_key(f_artist)) == want:
+                return cand
+            if meta_want and m_name and m_artists and \
+                    (normalize_key(m_name),
+                     normalize_key("".join(sorted(m_artists)))) == meta_want:
+                return cand
+    except Exception:
+        pass
+    return None
+
+
 def supplement_overwrite(rel, target_file, lines):
     """工具/release-lyrics 漏记覆盖时，按仓库文件最近提交补记。
 
@@ -568,7 +634,8 @@ def supplement_overwrite(rel, target_file, lines):
                 # 新增文件与父提交里已有文件歌名+歌手对上
                 # （旧文件名只有歌手、新文件齐全等）：是覆盖
                 # 替换不是首次发布，按旧文件内容补记 diff。
-                found = _parent_duplicate_old(sha, target_file)
+                found = _parent_duplicate_old(sha, target_file) \
+                    or _deleted_duplicate_old(target_file)
             if not found:
                 return lines  # 首次新增，不是覆盖
             old = found
