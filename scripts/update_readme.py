@@ -338,9 +338,11 @@ def cell(text):
 def build_readme(files, releases, per_user):
     recent = recent_uploads(files, releases, limit=3)
 
-    def track_cell(song, artist, tag=""):
-        name = f"**{cell(song)}**{tag}"
-        return f"{name} · {cell(artist)}" if artist else name
+    def track_cell(song, artist, preview_url):
+        # 歌名一行带预览链接，歌手小字第二行不带链接：
+        # 手机端下划线只压歌名，整行不再密密麻麻，行高也整齐。
+        name = f"[**{cell(song)}**]({preview_url})"
+        return f"{name}<br><sub>{cell(artist)}</sub>" if artist else name
 
     # 最近上架只留一行小字，不再单独一张表与全部歌词重复
     recent_line = ""
@@ -355,9 +357,13 @@ def build_readme(files, releases, per_user):
             label = f"<b>{escape(song)}</b>{tag}"
             if artist:
                 label += f" · {escape(artist)}"
+            # 项内空格换不换行空格：手机折行时整项一起走，
+            # 不再出现「刚好遇见你（替换）· 李 / 玉刚」这种断行。
+            label = label.replace(" ", "&nbsp;")
             items.append(f'<a href="{preview_url}">{label}</a>')
-        recent_line = ("<p align=\"center\"><sub>最近上架　"
-                       + "　·　".join(items) + "</sub></p>\n")
+        recent_line = ("<p align=\"center\"><sub>最近上架&nbsp;&nbsp;"
+                       + "&nbsp;&nbsp;·&nbsp;&nbsp;".join(items)
+                       + "</sub></p>\n")
 
     tracks = sorted((display_song(f, releases) + (f,) for f in files),
                     key=lambda t: track_sort_key(t[0], t[1]))
@@ -368,9 +374,10 @@ def build_readme(files, releases, per_user):
         # 不用发行版安全名附件（中文名会被 GitHub 改掉）。
         # 点歌名即预览，不再单设 ▶ 预览列与编号列。
         download_url = TOOL_URL + "?download=" + quote(f.name)
+        # 下载列只写短词「⬇ 下载」：列窄也不折成两行，每行一个词整齐。
         track_rows.append(
-            f"| [{track_cell(song, artist)}]({preview_url}) "
-            f"| [下载文件]({download_url}) |")
+            f"| {track_cell(song, artist, preview_url)} "
+            f"| [⬇&nbsp;下载]({download_url}) |")
     if not track_rows:
         track_rows = ["| 暂无歌词，期待第一首贡献 |  |"]
 
@@ -387,13 +394,11 @@ def build_readme(files, releases, per_user):
   <a href="{TOOL_URL}"><img src="{LOGO_URL}" alt="TTML 歌词库" width="72"></a>
 </p>
 
-<h1 align="center">TTML 歌词库</h1>
+<h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>{len(files)} 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
-
-<p align="center"><a href="{TOOL_URL}"><b>🔍 搜索歌词</b></a></p>
+<p align="center"><sub>{len(files)} 首逐字歌词 · 点歌名预览注音与翻译</sub><br><a href="{TOOL_URL}"><b>🔍 搜索歌词</b></a></p>
 {recent_line}
-| 歌曲 | 下载文件 |
+| 歌曲 | 下载 |
 | --- | :---: |
 {chr(10).join(track_rows)}
 
