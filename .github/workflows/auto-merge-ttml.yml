@@ -17,13 +17,14 @@ name: PR 校验与人工审核后自动合并（仅 TTML）
 # 批准后自动把 PR 的 .ttml 覆盖到最新 main 并推送、关闭 PR，发行/感谢照常。
 # 仓库主自己的 PR 不能自批（GitHub 禁止作者批准自己的 PR），冲突时绿色「合并」
 # 按钮也点不了：仓库主/成员在 PR 里评论「批准」（或手动触发本工作流填 PR 号）
-# 即视为人工批准，走同一条校验+解冲突合并。
+# 即视为人工批准，走同一条校验+解冲突合并。给 PR 加「批准合并」标签（须写权限）
+# 同样视为人工批准，手机 App 里点标签即可，不依赖评论触发。
 # 注意：GITHUB_TOKEN 合并产生的 push 不会触发其他工作流，
 # 故合并后显式 workflow_dispatch 补触发发行与 README 统计更新。
 
 on:
   pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     branches: [main]
   pull_request_review:
     types: [submitted]
@@ -51,6 +52,7 @@ jobs:
     name: 校验与人工审核后自动合并
     if: >-
       (github.event_name != 'pull_request_review' || github.event.review.state == 'approved') &&
+      (github.event.action != 'labeled' || github.event.label.name == '批准合并') &&
       (github.event_name != 'issue_comment' || (github.event.issue.pull_request &&
       github.event.comment.user.type != 'Bot' &&
       (github.event.comment.author_association == 'OWNER' || github.event.comment.author_association == 'MEMBER' || github.event.comment.author_association == 'COLLABORATOR') &&
@@ -62,6 +64,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
           PR_FROM_EVENT: ${{ github.event.pull_request.number }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           INPUT_PR: ${{ github.event.inputs.pr_number }}
@@ -72,6 +75,7 @@ jobs:
           signal=none
           if [ "$EVENT_NAME" = "issue_comment" ]; then pr="$ISSUE_NUMBER"; signal=comment; fi
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then pr="$INPUT_PR"; signal=dispatch; fi
+          if [ "$EVENT_ACTION" = "labeled" ]; then signal=label; fi
           json=$(gh api "repos/$REPO/pulls/$pr")
           skip=false
           state=$(printf '%s' "$json" | jq -r '.state')
@@ -250,7 +254,7 @@ jobs:
               elif review.get("state") == "CHANGES_REQUESTED":
                   blocking_by.append(login)
           signal = os.environ.get("APPROVED_SIGNAL", "none")
-          approved = (bool(approved_by) or signal in {"comment", "dispatch"}) and not blocking_by
+          approved = (bool(approved_by) or signal in {"comment", "dispatch", "label"}) and not blocking_by
           print(f"当前提交人工批准：{approved_by or '无'}；批准信号：{signal}；未解决的修改要求：{blocking_by or '无'}")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"approved={str(approved).lower()}\n")
