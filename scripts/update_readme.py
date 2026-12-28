@@ -94,8 +94,14 @@ def collect():
                 page += 1
         except Exception as e:
             print(f"发行版读取失败，跳过：{e}", file=sys.stderr)
-    # 发行版说明解析贡献者（每发行版记 1 首）
+    # 发行版说明解析贡献者（每首记 1 次；同歌重复发行版不重复计分）
+    seen_songs = set()
     for rel in releases:
+        song, artist = split_song(rel.get("name") or "")
+        key = (normalize_key(song), normalize_key(artist))
+        if key in seen_songs:
+            continue
+        seen_songs.add(key)
         m = re.search(r"(?:首次发布(?:歌词)?|贡献者)[:：]?\s*@([A-Za-z0-9-]+)", rel.get("body") or "")
         if m:
             per_user[m.group(1)] += 1
@@ -113,7 +119,6 @@ def recent_uploads(files, releases, limit=5):
     贡献者优先发行版说明「贡献者：@xxx」，其次 git 提交作者，最后仓库主。
     本地无 git 历史时用文件修改时间兜底。按时间倒序取前 limit 首。
     """
-    authors = git_authors(files)
     rel_user = {}
     for rel in releases:
         m = re.search(r"(?:首次发布(?:歌词)?|贡献者)[:：]?\s*@([A-Za-z0-9-]+)", rel.get("body") or "")
@@ -136,16 +141,21 @@ def recent_uploads(files, releases, limit=5):
             import datetime
             ts = int(f.stat().st_mtime)
             date = datetime.date.fromtimestamp(ts).isoformat()
+        rows.append((ts, date, f))
+    rows.sort(key=lambda r: (r[0], r[2].stem), reverse=True)
+    rows = rows[:limit]
+    # 作者只查要展示的这几首，曲库再大也不逐首跑 git/API
+    authors = git_authors([f for _ts, _date, f in rows])
+    out = []
+    for _ts, date, f in rows:
         rel = release_for_file(f, releases)
         user = ((rel_user.get(rel.get("name") or "") if rel else None)
                 or next((u for name, u in rel_user.items()
                          if f.stem in name
                          or strip_junk_brackets(f.stem) in name), None)
                 or authors.get(f.name) or REPO.split("/")[0])
-        rows.append((ts, date, f, user))
-    rows.sort(key=lambda r: (r[0], r[2].stem), reverse=True)
-    return [(date, f, user, is_replacement(f, date, releases))
-            for _ts, date, f, user in rows[:limit]]
+        out.append((date, f, user, is_replacement(f, date, releases)))
+    return out
 
 
 JUNK_RE = re.compile(
@@ -216,11 +226,18 @@ def release_for_file(f, releases):
     return None
 
 
+_META_CACHE = {}
+
+
 def ttml_meta(f):
     """读 TTML 头部 amll:meta 的 musicName/artists（文件名不全时兜底）。"""
+    cached = _META_CACHE.get(str(f))
+    if cached is not None:
+        return cached
     try:
         head = f.read_text(encoding="utf-8", errors="ignore")[:8192]
     except Exception:
+        _META_CACHE[str(f)] = ("", [])
         return "", []
     name = ""
     artists = []
@@ -230,7 +247,36 @@ def ttml_meta(f):
             name = val.strip()
         elif key == "artists" and val.strip() and val.strip() not in artists:
             artists.append(val.strip())
+    _META_CACHE[str(f)] = (name, artists)
     return name, artists
+
+
+def tidy_artist(artist):
+    """歌手分隔统一成「 & 」：分号混写、空格不齐都收干净。"""
+    a = re.sub(r"\s*[;；]\s*", " & ", artist or "")
+    a = re.sub(r"\s*&\s*", " & ", a)
+    return re.sub(r"\s+", " ", a).strip(" &")
+
+
+def track_sort_key(song, artist):
+    """歌单排序：拉丁字母不分大小写混排（golden hour 不再沉到 Zoo 后面），
+    数字按数值，假名/汉字/谚文随后各自成段，同名再按歌手。"""
+    text = unicodedata.normalize("NFKC", song or "").casefold()
+    text = text.lstrip(" \t\"\'“”‘’([{【（《〈·・-—_")
+    first = text[:1]
+    if first.isascii() and (first.isalnum()):
+        group = 0
+    elif "\u3040" <= first <= "\u30ff":
+        group = 1
+    elif "\u4e00" <= first <= "\u9fff":
+        group = 2
+    elif "\uac00" <= first <= "\ud7a3":
+        group = 3
+    else:
+        group = 4
+    parts = tuple((0, int(t)) if t.isdigit() else (1, t)
+                  for t in re.split(r"(\d+)", text) if t)
+    return (group, parts, unicodedata.normalize("NFKC", artist or "").casefold())
 
 
 def display_song(f, releases):
@@ -252,7 +298,7 @@ def display_song(f, releases):
             song = r_song
             if not artist or normalize_key(artist) == normalize_key(r_artist):
                 artist = r_artist or artist
-    return song, artist
+    return song, tidy_artist(artist)
 
 
 def is_replacement(f, date, releases):
@@ -263,11 +309,7 @@ def is_replacement(f, date, releases):
         published = (rel.get("published_at") or "")[:10]
         body = rel.get("body") or ""
         if published and date and published < date:
-            # 说明已记覆盖，或发行版比本次上架早 2 天以上（非同步延迟）
-            import datetime
-            gap = (datetime.date.fromisoformat(date)
-                   - datetime.date.fromisoformat(published)).days
-            if "覆盖更新" in body:
+            if "覆盖更新" in body or "替换更新" in body:
                 return True
     try:
         commit = subprocess.check_output(
@@ -288,19 +330,9 @@ def is_replacement(f, date, releases):
 
 def cell(text):
     """表格单元格转义：竖线与尖括号不破坏 Markdown 表格。"""
-    return escape(text).replace("|", "\\|")
-
-
-def asset_url_for(f, releases):
-    """只用歌名+歌手对上的发行版附件，绝不按子串串到同名另一首。"""
-    r = release_for_file(f, releases)
-    if not r:
-        return None
-    assets = [a for a in r.get("assets") or [] if (a.get("name") or "").lower().endswith(".ttml")]
-    pick = next((a for a in assets if (a.get("label") or "") == f.name), None) or (assets[0] if len(assets) == 1 else None)
-    if not pick:
-        return None
-    return pick.get("browser_download_url") or f"https://github.com/{REPO}/releases/download/{quote(r.get('tag_name') or '')}/{quote(pick['name'])}"
+    return (escape(text).replace("|", "\\|")
+            .replace("[", "\\[").replace("]", "\\]")
+            .replace("`", "\\`"))
 
 
 def build_readme(files, releases, per_user):
@@ -327,9 +359,10 @@ def build_readme(files, releases, per_user):
         recent_line = ("<p align=\"center\"><sub>最近上架　"
                        + "　·　".join(items) + "</sub></p>\n")
 
+    tracks = sorted((display_song(f, releases) + (f,) for f in files),
+                    key=lambda t: track_sort_key(t[0], t[1]))
     track_rows = []
-    for f in files:
-        song, artist = display_song(f, releases)
+    for song, artist, f in tracks:
         preview_url = TOOL_URL + "?preview=" + quote(f.name)
         # 下载走工具页 ?download=，保存名是完整「歌名 - 歌手.ttml」，
         # 不用发行版安全名附件（中文名会被 GitHub 改掉）。
@@ -346,7 +379,8 @@ def build_readme(files, releases, per_user):
         f'<img src="https://github.com/{user}.png?size=48" alt="@{user}" '
         f'width="24" height="24"></a> **[@{user}](https://github.com/{user})**'
         f'<sub> {n} 首 · {n * POINTS_PER_SONG} 分</sub>'
-        for user, n in sorted(per_user.items(), key=lambda kv: -kv[1])[:8]
+        for user, n in sorted(per_user.items(),
+                              key=lambda kv: (-kv[1], kv[0].casefold()))
     ) or "暂无贡献者，期待第一位。"
 
     return f"""<p align="center">
