@@ -7,7 +7,7 @@
 <p align="center"><sub>42 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><b>🔍 搜索歌词</b></a></p>
-<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%9F%A5%E6%88%91%20-%20%E5%9B%BD%E9%A3%8E%E5%A0%82%20%E5%93%A6%E6%BC%8F.ttml"><b>知我</b> · 国风堂 &amp; 哦漏</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=golden%20hour%20-%20JVKE.ttml"><b>golden hour</b> · JVKE</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=this%20is%20what%20winter%20feels%20like%20-%20JVKE.ttml"><b>this is what winter feels like</b> · JVKE</a></sub></p>
+<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%9F%A5%E6%88%91%20-%20%E5%9B%BD%E9%A3%8E%E5%A0%82%20%E5%93%A6%E6%BC%8F.ttml"><b>知我</b>（替换） · 国风堂 &amp; 哦漏</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=golden%20hour%20-%20JVKE.ttml"><b>golden hour</b> · JVKE</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=this%20is%20what%20winter%20feels%20like%20-%20JVKE.ttml"><b>this is what winter feels like</b> · JVKE</a></sub></p>
 
 | 歌曲 | 下载文件 |
 | --- | :---: |
