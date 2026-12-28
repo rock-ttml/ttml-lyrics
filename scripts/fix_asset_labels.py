@@ -584,8 +584,9 @@ def build_body(title, song, artist, target_file, contributor, sources,
         if m and ("@" + m.group(1)) not in ow_who:
             ow_who.append("@" + m.group(1))
     lines = [
-        '<p align="center"><img src="https://raw.githubusercontent.com/'
-        'rock-ttml/ttml-editor/main/assets/logo-hd.svg" width="72" '
+        # 新 logo（蓝底 TTML Editor）即组织头像，换头像此处自动跟随
+        '<p align="center"><img src="https://avatars.githubusercontent.com/'
+        'u/374151305?v=4&s=256" width="72" '
         'alt="TTML 修改"></p>',
         "",
         f"## 🎵 {md_escape(title)}",
