@@ -33,8 +33,8 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "rock-ttml/ttml-lyrics")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 POINTS_PER_SONG = 10
 TOOL_URL = "https://rock-ttml.github.io/ttml-editor/"
-# 新 logo（蓝底 TTML Editor）四周圆角版，仓库内 assets/logo-rounded.svg
-LOGO_URL = "https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/logo-rounded.svg"
+# 新 logo（蓝底 TTML Editor）四周圆角版，仓库内 assets/logo-rounded.svg?v=2
+LOGO_URL = "https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/logo-rounded.svg?v=2"
 
 
 def api(path):
