@@ -15,6 +15,9 @@ name: PR 校验与人工审核后自动合并（仅 TTML）
 # 合并时用 --match-head-commit 锁定已检查、已批准的提交，避免批准后又被推送新内容。
 # 覆盖已有歌词的 add/add 冲突（fork 新增同名文件、主仓已有）gh pr merge 合不了：
 # 批准后自动把 PR 的 .ttml 覆盖到最新 main 并推送、关闭 PR，发行/感谢照常。
+# 仓库主自己的 PR 不能自批（GitHub 禁止作者批准自己的 PR），冲突时绿色「合并」
+# 按钮也点不了：仓库主/成员在 PR 里评论「批准」（或手动触发本工作流填 PR 号）
+# 即视为人工批准，走同一条校验+解冲突合并。
 # 注意：GITHUB_TOKEN 合并产生的 push 不会触发其他工作流，
 # 故合并后显式 workflow_dispatch 补触发发行与 README 统计更新。
 
@@ -24,6 +27,14 @@ on:
     branches: [main]
   pull_request_review:
     types: [submitted]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 要批准合并的 PR 号（手动触发即人工批准，仅仓库写权限者可触发）
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -32,24 +43,56 @@ permissions:
   actions: write
 
 concurrency:
-  group: auto-merge-ttml-${{ github.event.pull_request.number }}
+  group: auto-merge-ttml-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}
   cancel-in-progress: false
 
 jobs:
   auto-merge:
     name: 校验与人工审核后自动合并
     if: >-
-      github.event.pull_request.draft == false &&
-      github.event.pull_request.state == 'open' &&
-      github.event.pull_request.base.ref == 'main' &&
-      (github.event_name != 'pull_request_review' || github.event.review.state == 'approved')
+      (github.event_name != 'pull_request_review' || github.event.review.state == 'approved') &&
+      (github.event_name != 'issue_comment' || (github.event.issue.pull_request &&
+      github.event.comment.user.type != 'Bot' &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+      (contains(github.event.comment.body, '批准') || contains(github.event.comment.body, '/approve'))))
     runs-on: ubuntu-latest
     steps:
-      - name: 判断是否符合自动合并条件（全部为 .ttml；覆盖型删除须有新增/修改顶替）
-        id: check
+      - name: 解析 PR（评论批准/手动触发也走同一条）
+        id: pr
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_FROM_EVENT: ${{ github.event.pull_request.number }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          INPUT_PR: ${{ inputs.pr_number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          pr="${PR_FROM_EVENT:-}"
+          signal=none
+          if [ "$EVENT_NAME" = "issue_comment" ]; then pr="$ISSUE_NUMBER"; signal=comment; fi
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then pr="$INPUT_PR"; signal=dispatch; fi
+          json=$(gh api "repos/$REPO/pulls/$pr")
+          skip=false
+          state=$(printf '%s' "$json" | jq -r '.state')
+          draft=$(printf '%s' "$json" | jq -r '.draft')
+          base=$(printf '%s' "$json" | jq -r '.base.ref')
+          if [ "$state" != "open" ] || [ "$draft" = "true" ] || [ "$base" != "main" ]; then skip=true; fi
+          {
+            echo "pr_number=$pr"
+            echo "head_sha=$(printf '%s' "$json" | jq -r '.head.sha')"
+            echo "head_repo=$(printf '%s' "$json" | jq -r '.head.repo.full_name')"
+            echo "signal=$signal"
+            echo "skip=$skip"
+          } >> "$GITHUB_OUTPUT"
+          echo "PR #$pr signal=$signal skip=$skip state=$state draft=$draft base=$base"
+
+      - name: 判断是否符合自动合并条件（全部为 .ttml；覆盖型删除须有新增/修改顶替）
+        id: check
+        if: steps.pr.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.pr.outputs.pr_number }}
           REPO: ${{ github.repository }}
         run: |
           python3 - <<'PY'
@@ -96,8 +139,8 @@ jobs:
         if: steps.check.outputs.eligible == 'true'
         uses: actions/checkout@v4
         with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.event.pull_request.head.sha }}
+          repository: ${{ steps.pr.outputs.head_repo }}
+          ref: ${{ steps.pr.outputs.head_sha }}
           allow-unsafe-pr-checkout: true
           persist-credentials: false
 
@@ -105,7 +148,7 @@ jobs:
         if: steps.check.outputs.eligible == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ steps.pr.outputs.pr_number }}
           REPO: ${{ github.repository }}
         run: |
           # 重名/关键词检测只警告不阻断：人工审核通过后仍自动合并覆盖。
@@ -158,7 +201,7 @@ jobs:
         if: steps.check.outputs.eligible == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ steps.pr.outputs.pr_number }}
           REPO: ${{ github.repository }}
         run: |
           # 任意语言都打「语言：X」，另有逐字/注音/翻译/多语言翻译/歌词提交/歌词补正；
@@ -173,9 +216,10 @@ jobs:
         id: approval
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ steps.pr.outputs.pr_number }}
           REPO: ${{ github.repository }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_SHA: ${{ steps.pr.outputs.head_sha }}
+          APPROVED_SIGNAL: ${{ steps.pr.outputs.signal }}
         run: |
           gh api "repos/$REPO/pulls/$PR_NUMBER/reviews?per_page=100" --paginate --jq '.[]' > /tmp/reviews.ndjson
           python3 - <<'PY'
@@ -205,8 +249,9 @@ jobs:
                   approved_by.append(login)
               elif review.get("state") == "CHANGES_REQUESTED":
                   blocking_by.append(login)
-          approved = bool(approved_by) and not blocking_by
-          print(f"当前提交人工批准：{approved_by or '无'}；未解决的修改要求：{blocking_by or '无'}")
+          signal = os.environ.get("APPROVED_SIGNAL", "none")
+          approved = (bool(approved_by) or signal in {"comment", "dispatch"}) and not blocking_by
+          print(f"当前提交人工批准：{approved_by or '无'}；批准信号：{signal}；未解决的修改要求：{blocking_by or '无'}")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"approved={str(approved).lower()}\n")
           summary = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -221,15 +266,15 @@ jobs:
       - name: 等待人工审核（仅校验，不合并）
         if: steps.check.outputs.eligible == 'true' && steps.approval.outputs.approved != 'true'
         run: |
-          echo "::notice::校验完成，等待人工审核通过当前提交后再自动合并；重名/关键词警告经人工批准后不阻断合并覆盖。"
+          echo "::notice::校验完成，等待人工审核通过当前提交后再自动合并（仓库主自己的 PR 在评论区发「批准」即可）；重名/关键词警告经人工批准后不阻断合并覆盖。"
 
       - name: 人工审核通过后自动合并
         if: steps.check.outputs.eligible == 'true' && steps.approval.outputs.approved == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ steps.pr.outputs.pr_number }}
           REPO: ${{ github.repository }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_SHA: ${{ steps.pr.outputs.head_sha }}
         run: |
           set -euo pipefail
           # 已有人工批准，不再由机器人自批；合并前复查 PR 状态与 head 未变。
