@@ -4,10 +4,10 @@
 
 <h1 align="center">TTML 歌词库</h1>
 
-<p align="center"><sub>49 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>50 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><b>🔍 搜索歌词</b></a></p>
-<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%98%A5%E9%A3%8E%E5%8D%81%E9%87%8C%E6%8A%A5%E6%96%B0%E5%B9%B4%20-%20%E6%8E%A5%E4%B8%AA%E5%90%BB%EF%BC%8C%E5%BC%80%E4%B8%80%E6%9E%AA%20%E7%81%AB%E9%B8%A1%20%E5%90%95%E5%8F%A3%E5%8F%A3%20Lambert%E5%87%8C%E6%9D%B0%20%E6%9D%A8%E8%83%96%E9%9B%A8.ttml"><b>春风十里报新年</b> · 接个吻，开一枪 火鸡 吕口口 Lambert凌杰 杨胖雨</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=Numb%20Little%20Bug%20-%20Em%20Beihold.ttml"><b>Numb Little Bug</b> · Em Beihold</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E4%B8%8D%E6%BD%AE%E4%B8%8D%E7%94%A8%E8%8A%B1%E9%92%B1%20-%20%E6%9E%97%E4%BF%8A%E6%9D%B0.ttml"><b>不潮不用花钱</b> · 林俊杰</a></sub></p>
+<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%BA%A2%E8%8E%B2%E5%8D%8E%20-%20LiSA.ttml"><b>红莲华</b>（替换） · LiSA</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E8%B5%A4%E3%81%A8%E9%9D%92%20-%20ROTH%20BART%20BARON.ttml"><b>赤と青</b> · ROTH BART BARON</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%98%A5%E9%A3%8E%E5%8D%81%E9%87%8C%E6%8A%A5%E6%96%B0%E5%B9%B4%20-%20%E6%8E%A5%E4%B8%AA%E5%90%BB%EF%BC%8C%E5%BC%80%E4%B8%80%E6%9E%AA%20%E7%81%AB%E9%B8%A1%20%E5%90%95%E5%8F%A3%E5%8F%A3%20Lambert%E5%87%8C%E6%9D%B0%20%E6%9D%A8%E8%83%96%E9%9B%A8.ttml"><b>春风十里报新年</b> · 接个吻，开一枪 火鸡 吕口口 Lambert凌杰 杨胖雨</a></sub></p>
 
 | 歌曲 | 下载文件 |
 | --- | :---: |
@@ -59,12 +59,13 @@
 | [**红莲华** · LiSA](https://rock-ttml.github.io/ttml-editor/?preview=%E7%BA%A2%E8%8E%B2%E5%8D%8E%20-%20LiSA.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E7%BA%A2%E8%8E%B2%E5%8D%8E%20-%20LiSA.ttml) |
 | [**花昙り (樱花朦胧)** · 佐藤千亜妃](https://rock-ttml.github.io/ttml-editor/?preview=%E8%8A%B1%E6%98%99%E3%82%8A%20%28%E6%A8%B1%E8%8A%B1%E6%9C%A6%E8%83%A7%29%20-%20%E4%BD%90%E8%97%A4%E5%8D%83%E4%BA%9C%E5%A6%83.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E8%8A%B1%E6%98%99%E3%82%8A%20%28%E6%A8%B1%E8%8A%B1%E6%9C%A6%E8%83%A7%29%20-%20%E4%BD%90%E8%97%A4%E5%8D%83%E4%BA%9C%E5%A6%83.ttml) |
 | [**茶花开了** · 王睿卓](https://rock-ttml.github.io/ttml-editor/?preview=%E8%8C%B6%E8%8A%B1%E5%BC%80%E4%BA%86%20-%20%E7%8E%8B%E7%9D%BF%E5%8D%93%EF%BC%88%E5%86%85%E5%B5%8C%E5%90%8C%E6%AD%A5%E6%AD%8C%E8%AF%8D%EF%BC%89.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E8%8C%B6%E8%8A%B1%E5%BC%80%E4%BA%86%20-%20%E7%8E%8B%E7%9D%BF%E5%8D%93%EF%BC%88%E5%86%85%E5%B5%8C%E5%90%8C%E6%AD%A5%E6%AD%8C%E8%AF%8D%EF%BC%89.ttml) |
+| [**赤と青** · ROTH BART BARON](https://rock-ttml.github.io/ttml-editor/?preview=%E8%B5%A4%E3%81%A8%E9%9D%92%20-%20ROTH%20BART%20BARON.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E8%B5%A4%E3%81%A8%E9%9D%92%20-%20ROTH%20BART%20BARON.ttml) |
 | [**踊り子** · Vaundy](https://rock-ttml.github.io/ttml-editor/?preview=%E8%B8%8A%E3%82%8A%E5%AD%90%20-%20Vaundy.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E8%B8%8A%E3%82%8A%E5%AD%90%20-%20Vaundy.ttml) |
 
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 49 首 · 490 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 50 首 · 500 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
