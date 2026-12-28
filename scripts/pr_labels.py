@@ -402,7 +402,11 @@ def apply(repo, pr, labels, token):
                                      else ("0e8a9c", "注音语言（TTML Editor 多语言注音）"))
         code, _ = api("POST", f"{base}/labels", token,
                       {"name": name, "color": color, "description": desc})
-        if code not in (201, 422):  # 422 = 已存在
+        if code == 422:  # 已存在：校正颜色/说明到定义值（手动建的可能不对）
+            quoted = urllib.parse.quote(name, safe="")
+            api("PATCH", f"{base}/labels/{quoted}", token,
+                {"new_name": name, "color": color, "description": desc})
+        elif code != 201:
             print(f"建标签 {name} 返回 {code}", file=sys.stderr)
     code, issue = api("GET", f"{base}/issues/{pr}", token)
     current = [l["name"] for l in issue.get("labels", [])] if code == 200 else []
