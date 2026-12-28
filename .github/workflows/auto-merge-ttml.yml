@@ -535,7 +535,7 @@ jobs:
           fi
           thanks_line="${thanks[$RANDOM % ${#thanks[@]}]}"
           if [ "$is_replace" = "true" ]; then
-            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg" width="640" alt="感谢投稿"></a></p><br><br>@$author 🔄 感谢您投稿的《$song》已审核通过，并已替换更新原歌词！$thanks_line 发行版已同步更新：https://github.com/$REPO/releases" || echo "::warning::审核通过通知评论失败"
+            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg?v=2" width="640" alt="感谢投稿"></a></p><br><br>@$author 🔄 感谢您投稿的《$song》已审核通过，并已替换更新原歌词！$thanks_line 发行版已同步更新：https://github.com/$REPO/releases" || echo "::warning::审核通过通知评论失败"
           else
-            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg" width="640" alt="感谢投稿"></a></p><br><br>@$author 🎉 感谢您投稿的《$song》已审核通过！$thanks_line 发行版正在自动发布：https://github.com/$REPO/releases" || echo "::warning::审核通过通知评论失败"
+            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg?v=2" width="640" alt="感谢投稿"></a></p><br><br>@$author 🎉 感谢您投稿的《$song》已审核通过！$thanks_line 发行版正在自动发布：https://github.com/$REPO/releases" || echo "::warning::审核通过通知评论失败"
           fi
