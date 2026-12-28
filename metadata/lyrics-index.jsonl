@@ -44,6 +44,7 @@
 {"song": "晚夜微雨问海棠", "artist": "镜予歌 陈亦洺 喧笑", "file": "晚夜微雨问海棠 - 镜予歌 陈亦洺 喧笑.ttml", "languages": ["汉语"], "roman_languages": [], "translation_languages": ["zh-hans"], "word_timed": true, "has_roman": false, "size": 20987}
 {"song": "极楽浄土", "artist": "GARNiDELiA", "file": "极楽浄土 - GARNiDELiA.ttml", "languages": ["日语"], "roman_languages": ["日语"], "translation_languages": ["zh-hans"], "word_timed": true, "has_roman": true, "size": 45315}
 {"song": "森罗清浄事祓", "artist": "志方あきこ", "file": "森罗清浄事祓 - 志方あきこ.ttml", "languages": ["日语", "英语"], "roman_languages": ["日语"], "translation_languages": ["zh-hans"], "word_timed": true, "has_roman": true, "size": 52720}
+{"song": "海阔天空", "artist": "G.E.M. 邓紫棋", "file": "海阔天空 - G.E.M. 邓紫棋.ttml", "languages": ["粤语"], "roman_languages": ["粤语"], "translation_languages": [], "word_timed": true, "has_roman": true, "size": 34400}
 {"song": "生きていたんだよな", "artist": "あいみょん", "file": "生きていたんだよな - あいみょん.ttml", "languages": ["日语"], "roman_languages": ["日语"], "translation_languages": [], "word_timed": true, "has_roman": true, "size": 86352}
 {"song": "盗墓笔记·十年人间", "artist": "李常超 (Lao乾妈)", "file": "盗墓笔记·十年人间 - 李常超 (Lao乾妈).ttml", "languages": ["汉语"], "roman_languages": [], "translation_languages": [], "word_timed": true, "has_roman": false, "size": 26284}
 {"song": "知我", "artist": "国风堂 哦漏", "file": "知我 - 国风堂 哦漏.ttml", "languages": ["汉语"], "roman_languages": [], "translation_languages": [], "word_timed": true, "has_roman": false, "size": 24070}
