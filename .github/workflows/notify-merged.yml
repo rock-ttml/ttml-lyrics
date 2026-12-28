@@ -20,6 +20,7 @@ jobs:
   notify:
     if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: 评论通知投稿人审核通过
         env:
@@ -301,8 +302,13 @@ jobs:
             fi
           fi
           thanks_line="${thanks[$RANDOM % ${#thanks[@]}]}"
-          if [ "$is_replace" = "true" ]; then
-            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg?v=2" width="640" alt="感谢投稿"></a></p><br><br>@$AUTHOR 🔄 感谢您投稿的《$song》已审核通过，并已替换更新原歌词！$thanks_line 发行版已同步更新：https://github.com/$REPO/releases"
+          # 幂等：重跑/双路径都只感谢一次（标记与 auto-merge 共用）
+          existing_thanks=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments?per_page=100" --paginate --jq '.[] | select(.user.login == "github-actions[bot]") | .body' 2>/dev/null || true)
+          case "$existing_thanks" in *ttml-thanks*) already_thanked=true;; *) already_thanked=false;; esac
+          if [ "$already_thanked" = "true" ]; then
+            echo "已发过感谢评论，跳过重复通知。"
+          elif [ "$is_replace" = "true" ]; then
+            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align='center'><a href='https://rock-ttml.github.io/ttml-editor/'><img src='https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg?v=2' width='640' alt='感谢投稿'></a></p><br><br>@$AUTHOR 🔄 感谢您投稿的《$song》已审核通过，并已替换更新原歌词！$thanks_line 发行版已同步更新：https://github.com/$REPO/releases <!-- ttml-thanks -->"
           else
-            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg?v=2" width="640" alt="感谢投稿"></a></p><br><br>@$AUTHOR 🎉 感谢您投稿的《$song》已审核通过！$thanks_line 发行版正在自动发布：https://github.com/$REPO/releases"
+            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align='center'><a href='https://rock-ttml.github.io/ttml-editor/'><img src='https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg?v=2' width='640' alt='感谢投稿'></a></p><br><br>@$AUTHOR 🎉 感谢您投稿的《$song》已审核通过！$thanks_line 发行版正在自动发布：https://github.com/$REPO/releases <!-- ttml-thanks -->"
           fi

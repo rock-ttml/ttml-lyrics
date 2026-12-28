@@ -11,7 +11,7 @@ name: 歌词自动发行版
 on:
   push:
     branches: [main]
-    paths: ['**.ttml']
+    paths: ['*.ttml', '**.ttml']
   workflow_dispatch:
     inputs:
       target:
@@ -30,6 +30,7 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,6 +50,7 @@ jobs:
           import re
           import subprocess
           import sys
+          import time
           import unicodedata
           from datetime import datetime, timedelta, timezone
           import urllib.error
@@ -62,19 +64,30 @@ jobs:
 
 
           def api(path, method="GET", payload=None, data=None, host="api.github.com"):
-              req = urllib.request.Request(
-                  f"https://{host}{path}",
-                  method=method,
-                  data=data if data is not None else (
-                      json.dumps(payload).encode() if payload is not None else None),
-                  headers={"Accept": "application/vnd.github+json",
-                           "Authorization": f"Bearer {TOKEN}",
-                           "Content-Type": "application/octet-stream" if data is not None
-                           else "application/json"},
-              )
-              with urllib.request.urlopen(req, timeout=60) as r:
-                  body = r.read()
-                  return json.loads(body) if body else {}
+              # 只对 GET 重试（5xx/限流/网络抖动）；写请求重试可能重复建版/传附件
+              attempts = 3 if method == "GET" else 1
+              for attempt in range(attempts):
+                  req = urllib.request.Request(
+                      f"https://{host}{path}",
+                      method=method,
+                      data=data if data is not None else (
+                          json.dumps(payload).encode() if payload is not None else None),
+                      headers={"Accept": "application/vnd.github+json",
+                               "Authorization": f"Bearer {TOKEN}",
+                               "Content-Type": "application/octet-stream" if data is not None
+                               else "application/json"},
+                  )
+                  try:
+                      with urllib.request.urlopen(req, timeout=60) as r:
+                          body = r.read()
+                          return json.loads(body) if body else {}
+                  except urllib.error.HTTPError as e:
+                      if attempt + 1 >= attempts or e.code not in (403, 429, 500, 502, 503, 504):
+                          raise
+                  except (urllib.error.URLError, TimeoutError):
+                      if attempt + 1 >= attempts:
+                          raise
+                  time.sleep(5 * (attempt + 1))
 
 
           def normalize(s):
@@ -432,8 +445,29 @@ jobs:
               附件对不上只是竞态补齐，静默替换、不误记覆盖。"""
               assets = ttml_assets(release)
               digest = local_digest(path)
-              if any((a.get("digest") or "") == digest for a in assets):
-                  print(f"已有发行版 {release['tag_name']} 附件与仓库一致，跳过")
+              matching = [a for a in assets if (a.get("digest") or "") == digest]
+              if matching:
+                  # 附件已一致也要收尾：草稿补发布（建版后发布失败会卡草稿）、
+                  # 上次中断留下的重复/-new 附件清掉并改回安全名
+                  keep = matching[0]
+                  for extra in assets:
+                      if extra["id"] != keep["id"]:
+                          api(f"/repos/{REPO}/releases/assets/{extra['id']}",
+                              method="DELETE")
+                  if keep.get("name") != desired_asset_name(path):
+                      try:
+                          api(f"/repos/{REPO}/releases/assets/{keep['id']}",
+                              method="PATCH",
+                              payload={"name": desired_asset_name(path),
+                                       "label": Path(path).name})
+                      except Exception as e:
+                          print(f"附件改名失败（label 已是原文件名）：{e}")
+                  if release.get("draft"):
+                      api(f"/repos/{REPO}/releases/{release['id']}",
+                          method="PATCH", payload={"draft": False})
+                      print(f"草稿发行版 {release['tag_name']} 附件已一致，补发布")
+                  else:
+                      print(f"已有发行版 {release['tag_name']} 附件与仓库一致，跳过")
                   return
               # 先传新附件（临时名防与旧附件同名冲突）、校验，再删旧附件，
               # 最后改成安全名（label 原文件名）；任一步失败旧附件都还在
@@ -677,6 +711,10 @@ jobs:
                   return 0
               failed = []
               for status, f in files:
+                  if not Path(f).is_file():
+                      # 补跑旧提交时文件已被改名/删除：跳过，不让整轮失败
+                      print(f"文件已不存在（改名/删除），跳过：{f}")
+                      continue
                   try:
                       process(f, status)
                   except Exception as e:

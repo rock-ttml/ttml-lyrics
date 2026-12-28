@@ -17,9 +17,14 @@ name: PR 校验与人工审核后自动合并（仅 TTML）
 # 批准后自动把 PR 的 .ttml 覆盖到最新 main 并推送、关闭 PR，发行/感谢照常。
 # 推送前必须 gh auth setup-git 配凭据，否则 git push 无鉴权必失败（PR #31）。
 # 仓库主自己的 PR 不能自批（GitHub 禁止作者批准自己的 PR），冲突时绿色「合并」
-# 按钮也点不了：仓库主/成员在 PR 里评论「批准」（或手动触发本工作流填 PR 号）
+# 按钮也点不了：仓库主/成员在 PR 里单独评论「批准」（或手动触发本工作流填 PR 号）
 # 即视为人工批准，走同一条校验+解冲突合并。给 PR 加「批准合并」标签（须写权限）
 # 同样视为人工批准，手机 App 里点标签即可，不依赖评论触发。
+# 注意：2026-12-28 实测本仓库 Actions 策略拦截 issue_comment 事件（run 直接
+# startup_failure，注解 Event 'issue_comment' is not allowed），评论批准在
+# Settings > Actions > Policies 放行本文件 issue_comment 前不会生效，
+# 先用「批准合并」标签；workflow_dispatch 本仓库其他工作流已实测可触发，
+# 本文件手动触发与 pull_request_review 尚无运行记录，首次用时留意。
 # 注意：GITHUB_TOKEN 合并产生的 push 不会触发其他工作流，
 # 故合并后显式 workflow_dispatch 补触发发行与 README 统计更新。
 
@@ -53,12 +58,13 @@ jobs:
     name: 校验与人工审核后自动合并
     if: >-
       (github.event_name != 'pull_request_review' || github.event.review.state == 'approved') &&
-      (github.event.action != 'labeled' || github.event.label.name == '批准合并') &&
+      (github.event.action != 'labeled' || (github.event.label.name == '批准合并' && github.event.sender.type != 'Bot')) &&
       (github.event_name != 'issue_comment' || (github.event.issue.pull_request &&
       github.event.comment.user.type != 'Bot' &&
       (github.event.comment.author_association == 'OWNER' || github.event.comment.author_association == 'MEMBER' || github.event.comment.author_association == 'COLLABORATOR') &&
       (contains(github.event.comment.body, '批准') || contains(github.event.comment.body, '/approve'))))
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: 解析 PR（评论批准/手动触发也走同一条）
         id: pr
@@ -69,6 +75,7 @@ jobs:
           PR_FROM_EVENT: ${{ github.event.pull_request.number }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           INPUT_PR: ${{ github.event.inputs.pr_number }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
@@ -77,16 +84,31 @@ jobs:
           if [ "$EVENT_NAME" = "issue_comment" ]; then pr="$ISSUE_NUMBER"; signal=comment; fi
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then pr="$INPUT_PR"; signal=dispatch; fi
           if [ "$EVENT_ACTION" = "labeled" ]; then signal=label; fi
+          case "$pr" in ''|*[!0-9]*) echo "::error::PR 号不合法：$pr"; exit 1;; esac
+          # 评论批准必须整条就是批准词：「不批准」「未批准」含「批准」二字，
+          # job if 的 contains 只负责放行进门，这里精确匹配才算批准信号。
+          if [ "$signal" = "comment" ]; then
+            body="$(printf '%s' "$COMMENT_BODY" | sed 's/^[[:space:]]*//;s/[[:space:]。！!]*$//')"
+            case "$body" in
+              批准|批准合并|/approve) ;;
+              *) echo "::notice::评论不是单独的批准词，不算批准信号。"; signal=none;;
+            esac
+          fi
           json=$(gh api "repos/$REPO/pulls/$pr")
           skip=false
           state=$(printf '%s' "$json" | jq -r '.state')
           draft=$(printf '%s' "$json" | jq -r '.draft')
           base=$(printf '%s' "$json" | jq -r '.base.ref')
+          head_repo=$(printf '%s' "$json" | jq -r '.head.repo.full_name // ""')
           if [ "$state" != "open" ] || [ "$draft" = "true" ] || [ "$base" != "main" ]; then skip=true; fi
+          if [ -z "$head_repo" ]; then
+            echo "::warning::PR head 仓库已删除，无法检出校验，转人工处理。"
+            skip=true
+          fi
           {
             echo "pr_number=$pr"
             echo "head_sha=$(printf '%s' "$json" | jq -r '.head.sha')"
-            echo "head_repo=$(printf '%s' "$json" | jq -r '.head.repo.full_name')"
+            echo "head_repo=$head_repo"
             echo "signal=$signal"
             echo "skip=$skip"
           } >> "$GITHUB_OUTPUT"
@@ -149,6 +171,21 @@ jobs:
           allow-unsafe-pr-checkout: true
           persist-credentials: false
 
+      # 校验/打标签脚本只从 main 稀疏检出，不执行 fork 里的代码：
+      # fork 基线落后时 PR 树里的脚本是旧版，查重口径会过期。
+      - name: 检出校验与打标签脚本（main）
+        if: steps.check.outputs.eligible == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: .base-labels
+          sparse-checkout: |
+            scripts/pr_labels.py
+            scripts/dedupe_check.py
+            scripts/cleanup_duplicate_releases.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
       - name: 查重（仅警告）与 TTML 格式校验
         if: steps.check.outputs.eligible == 'true'
         env:
@@ -156,6 +193,8 @@ jobs:
           PR_NUMBER: ${{ steps.pr.outputs.pr_number }}
           REPO: ${{ github.repository }}
         run: |
+          # 用 main 版查重脚本覆盖 PR 树里的旧版（只改运行器副本，不进 PR）。
+          cp .base-labels/scripts/dedupe_check.py .base-labels/scripts/cleanup_duplicate_releases.py scripts/
           # 重名/关键词检测只警告不阻断：人工审核通过后仍自动合并覆盖。
           python3 scripts/dedupe_check.py || echo "::warning::检测到重名/重复问题：未经人工批准不合并；人工审核通过后仍自动合并覆盖。"
           python3 - <<'PY'
@@ -190,17 +229,6 @@ jobs:
               with open(summary, "a", encoding="utf-8") as fh:
                   fh.write(f"\nTTML 格式校验通过：{len(changed)} 个文件。\n")
           PY
-
-      # 打标签脚本只从 main 稀疏检出，不执行 fork 里的代码，也不带入歌词文件污染查重
-      - name: 检出打标签脚本（main）
-        if: steps.check.outputs.eligible == 'true'
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          path: .base-labels
-          sparse-checkout: scripts/pr_labels.py
-          sparse-checkout-cone-mode: false
-          persist-credentials: false
 
       - name: 自动打标签（语言/逐字/注音/翻译）
         if: steps.check.outputs.eligible == 'true'
@@ -294,12 +322,15 @@ jobs:
           fi
           merged=false
           merge_sha=""
+          conflict=false
           # 覆盖已有歌词的 PR 常是 add/add 冲突（fork 新增同名文件、主仓已有），
           # gh pr merge 永远合不了。先看 mergeable，冲突就直接走覆盖解冲突，
-          # 不再空重试 6 次。
+          # 不再空重试 6 次。只有真冲突才走覆盖直推：合并因分支保护/必需检查
+          # 失败时不许绕过保护直推 main，报错转人工。
           mergeable=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json mergeable --jq '.mergeable' || echo UNKNOWN)
           echo "mergeable: $mergeable"
-          if [ "$mergeable" != "CONFLICTING" ]; then
+          if [ "$mergeable" = "CONFLICTING" ]; then conflict=true; fi
+          if [ "$conflict" != "true" ]; then
             for attempt in $(seq 1 6); do
               echo "合并尝试 $attempt/6"
               if gh pr merge "$PR_NUMBER" --repo "$REPO" --squash --match-head-commit "$HEAD_SHA"; then
@@ -311,9 +342,23 @@ jobs:
                 merged=true
                 break
               fi
-              case "$state" in *CONFLICTING*) echo "检测到合并冲突，转覆盖解冲突。"; break;; esac
+              case "$state" in *CONFLICTING*) echo "检测到合并冲突，转覆盖解冲突。"; conflict=true; break;; esac
               sleep 10
             done
+          fi
+          if [ "$merged" != "true" ] && [ "$conflict" != "true" ]; then
+            # mergeable 还在计算（UNKNOWN）时再等几轮确认是否真冲突
+            for attempt in $(seq 1 6); do
+              mergeable=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json mergeable --jq '.mergeable' || echo UNKNOWN)
+              echo "复查 mergeable: $mergeable"
+              if [ "$mergeable" = "CONFLICTING" ]; then conflict=true; break; fi
+              if [ "$mergeable" = "MERGEABLE" ]; then break; fi
+              sleep 10
+            done
+          fi
+          if [ "$merged" != "true" ] && [ "$conflict" != "true" ]; then
+            echo "::error::自动合并失败且非合并冲突（可能分支保护/必需检查未过），不直推 main，请人工处理。"
+            exit 1
           fi
           if [ "$merged" != "true" ]; then
             # 覆盖解冲突（已人工批准、已校验全部为 .ttml）：把 PR 的 .ttml
@@ -351,6 +396,10 @@ jobs:
               git("checkout", "--quiet", "-B", "main", "origin/main")
               for f in files:
                   name, st = f["filename"], f["status"]
+                  prev = f.get("previous_filename") or ""
+                  if st in ("renamed", "copied") and prev and prev != name:
+                      # 改名覆盖必须删旧路径，否则新旧两份歌词并存
+                      subprocess.run(["git", "-C", work, "rm", "-q", "--ignore-unmatch", "--", prev], check=True)
                   if st == "removed":
                       subprocess.run(["git", "-C", work, "rm", "-q", "--ignore-unmatch", "--", name], check=True)
                   else:
@@ -382,11 +431,21 @@ jobs:
             exit 1
           fi
           if [ -z "$merge_sha" ]; then
-            merge_sha=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json mergeCommit --jq '.mergeCommit.oid')
+            # squash 合并后 mergeCommit 可能短暂为 null，轮询到真 SHA 再补触发，
+            # 拿 "null" 当 target 会让发行工作流处理错提交。
+            for attempt in $(seq 1 6); do
+              merge_sha=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json mergeCommit --jq '.mergeCommit.oid // empty' || true)
+              [ -n "$merge_sha" ] && break
+              sleep 5
+            done
           fi
           echo "合并提交: $merge_sha"
           # GITHUB_TOKEN 合并不会触发 push 工作流，显式补触发发行与 README 更新。
-          gh workflow run release-lyrics.yml --repo "$REPO" --ref main -f target="$merge_sha" || echo "::warning::补触发 release-lyrics.yml 失败，请手动触发"
+          if [ -n "$merge_sha" ]; then
+            gh workflow run release-lyrics.yml --repo "$REPO" --ref main -f target="$merge_sha" || echo "::warning::补触发 release-lyrics.yml 失败，请手动触发"
+          else
+            gh workflow run release-lyrics.yml --repo "$REPO" --ref main || echo "::warning::补触发 release-lyrics.yml 失败，请手动触发"
+          fi
           gh workflow run update-readme.yml --repo "$REPO" --ref main || echo "::warning::补触发 update-readme.yml 失败，请手动触发"
           # 投稿审核成功通知：评论 @投稿人，GitHub 会发通知邮件
           author=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json author --jq '.author.login')
@@ -661,8 +720,13 @@ jobs:
             fi
           fi
           thanks_line="${thanks[$RANDOM % ${#thanks[@]}]}"
-          if [ "$is_replace" = "true" ]; then
-            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg?v=2" width="640" alt="感谢投稿"></a></p><br><br>@$author 🔄 感谢您投稿的《$song》已审核通过，并已替换更新原歌词！$thanks_line 发行版已同步更新：https://github.com/$REPO/releases" || echo "::warning::审核通过通知评论失败"
+          # 幂等：重跑/双路径都只感谢一次（标记与 notify-merged 共用）
+          existing_thanks=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments?per_page=100" --paginate --jq '.[] | select(.user.login == "github-actions[bot]") | .body' 2>/dev/null || true)
+          case "$existing_thanks" in *ttml-thanks*) already_thanked=true;; *) already_thanked=false;; esac
+          if [ "$already_thanked" = "true" ]; then
+            echo "已发过感谢评论，跳过重复通知。"
+          elif [ "$is_replace" = "true" ]; then
+            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align='center'><a href='https://rock-ttml.github.io/ttml-editor/'><img src='https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg?v=2' width='640' alt='感谢投稿'></a></p><br><br>@$author 🔄 感谢您投稿的《$song》已审核通过，并已替换更新原歌词！$thanks_line 发行版已同步更新：https://github.com/$REPO/releases <!-- ttml-thanks -->" || echo "::warning::审核通过通知评论失败"
           else
-            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg?v=2" width="640" alt="感谢投稿"></a></p><br><br>@$author 🎉 感谢您投稿的《$song》已审核通过！$thanks_line 发行版正在自动发布：https://github.com/$REPO/releases" || echo "::warning::审核通过通知评论失败"
+            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align='center'><a href='https://rock-ttml.github.io/ttml-editor/'><img src='https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg?v=2' width='640' alt='感谢投稿'></a></p><br><br>@$author 🎉 感谢您投稿的《$song》已审核通过！$thanks_line 发行版正在自动发布：https://github.com/$REPO/releases <!-- ttml-thanks -->" || echo "::warning::审核通过通知评论失败"
           fi

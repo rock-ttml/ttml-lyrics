@@ -2,29 +2,43 @@ name: PR 自动标签
 
 on:
   pull_request_target:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
   issues: write
   pull-requests: write
 
+concurrency:
+  # 同一 PR 只跑最新一次打标签，避免与旧运行竞态互相覆盖标签
+  group: pr-labels-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   label:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
+      # 脚本取 main 最新版，不取 PR base.sha：旧 PR 的 base 可能还没有
+      # pr_labels.py 或口径过期。只稀疏检出脚本，不检出 PR 代码执行。
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: main
+          sparse-checkout: scripts/pr_labels.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
 
       - name: 按歌词内容打标签
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
-          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
+          # 预建「批准合并」标签（已存在返回 422 忽略）：手机 App 里
+          # 只能选已有标签，标签被删后批准路径不能断。
+          gh api "repos/${GITHUB_REPOSITORY}/labels" -X POST \
+            -f name='批准合并' -f color='1a7f37' \
+            -f description='人工批准：自动解冲突合并' >/dev/null 2>&1 || true
           mkdir -p /tmp/pr-ttml
           status=""
           i=0
@@ -33,12 +47,16 @@ jobs:
           | while IFS=$'\t' read -r st url; do
               [ "$st" = "removed" ] && continue
               i=$((i+1))
-              curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" "$url" \
-                -o "/tmp/pr-ttml/${i}.ttml" || true
-              echo "$st" > "/tmp/pr-ttml/${i}.status"
+              if curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" "$url" \
+                  -o "/tmp/pr-ttml/${i}.ttml"; then
+                echo "$st" > "/tmp/pr-ttml/${i}.status"
+              else
+                echo "::warning::下载 PR 歌词文件失败，跳过该文件打标签"
+                rm -f "/tmp/pr-ttml/${i}.ttml"
+              fi
             done
           ls /tmp/pr-ttml/*.ttml >/dev/null 2>&1 || { echo "无 .ttml 文件，跳过"; exit 0; }
-          if grep -qx added /tmp/pr-ttml/*.status; then status=added;
-          elif grep -qx modified /tmp/pr-ttml/*.status; then status=modified; fi
+          if grep -qx added /tmp/pr-ttml/*.status 2>/dev/null; then status=added;
+          elif grep -qxE 'modified|renamed|changed|copied' /tmp/pr-ttml/*.status 2>/dev/null; then status=modified; fi
           python3 scripts/pr_labels.py --apply --repo "${GITHUB_REPOSITORY}" \
             --pr "${PR}" ${status:+--status "$status"} /tmp/pr-ttml/*.ttml

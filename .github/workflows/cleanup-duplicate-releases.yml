@@ -28,10 +28,12 @@ concurrency:
 jobs:
   cleanup:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+          persist-credentials: false
       - name: 删除多余的重复发行版
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

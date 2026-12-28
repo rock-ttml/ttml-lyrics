@@ -1,16 +1,41 @@
 name: 歌词查重
 on:
   push:
-    paths: ['**.ttml']
+    paths: ['*.ttml', '**.ttml']
   pull_request:
-    paths: ['**.ttml']
+    paths: ['*.ttml', '**.ttml']
   workflow_dispatch:
 permissions:
   contents: read
+
+concurrency:
+  group: dedupe-check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   dedupe:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # PR 时查重脚本取 base 版覆盖：不执行 fork 改过的脚本，
+      # 也不用 fork 落后基线里的旧口径。push/dispatch 时脚本即 main 版。
+      - name: 检出 base 版查重脚本
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .base-scripts
+          sparse-checkout: |
+            scripts/dedupe_check.py
+            scripts/cleanup_duplicate_releases.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - name: 查重（同文件名 / 同歌名+艺人 / 内容相同）
-        run: python3 scripts/dedupe_check.py
+        run: |
+          if [ -f .base-scripts/scripts/dedupe_check.py ]; then
+            cp .base-scripts/scripts/dedupe_check.py .base-scripts/scripts/cleanup_duplicate_releases.py scripts/
+          fi
+          python3 scripts/dedupe_check.py

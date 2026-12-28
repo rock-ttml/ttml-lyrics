@@ -3,7 +3,7 @@ name: 更新 README 贡献统计
 on:
   push:
     branches: [main]
-    paths: ['**.ttml', 'scripts/update_readme.py', 'scripts/build_index.py', 'scripts/pr_labels.py', '.github/workflows/update-readme.yml']
+    paths: ['*.ttml', '**.ttml', 'scripts/update_readme.py', 'scripts/build_index.py', 'scripts/pr_labels.py', '.github/workflows/update-readme.yml']
   release:
     types: [published]
   workflow_dispatch:
@@ -18,6 +18,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,22 +26,31 @@ jobs:
           # 必须显式切到 main 才能把统计提交推回 main
           ref: main
           fetch-depth: 0
-      - name: 统计贡献并更新 README 与 SVG 卡片
+      - name: 统计贡献并更新 README、SVG 卡片与发行版附件 label
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/update_readme.py
-      - name: 给发行版附件补原文件名 label
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/fix_asset_labels.py
-      - name: 提交更新
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/*.svg metadata/lyrics-index.jsonl
-          if git diff --cached --quiet; then
-            echo "统计无变化，不提交"
-          else
+          # 与 auto-merge 覆盖直推、人工推送竞态时 push 会 non-fast-forward：
+          # 拉最新 main 后重新生成再推，最多 3 次，不拿旧统计覆盖新 main。
+          for attempt in 1 2 3; do
+            python3 scripts/update_readme.py
+            python3 scripts/fix_asset_labels.py
+            git add -A README.md 'assets/*.svg' metadata/lyrics-index.jsonl
+            if git diff --cached --quiet; then
+              echo "统计无变化，不提交"
+              exit 0
+            fi
             git commit -m "更新贡献统计与鸣谢卡片"
-            git push origin HEAD:main
-          fi
+            if git push origin HEAD:main; then
+              echo "统计已提交（第 $attempt 次尝试）"
+              exit 0
+            fi
+            echo "::warning::推送被拒（main 已前进），拉最新后重新生成（$attempt/3）"
+            git fetch origin main
+            git reset --hard origin/main
+          done
+          echo "::error::统计推送 3 次均失败，请手动触发本工作流补跑。"
+          exit 1
