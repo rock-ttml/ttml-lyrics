@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tt xmlns="http://www.w3.org/ns/ttml" xmlns:ttm="http://www.w3.org/ns/ttml#metadata" xmlns:itunes="http://music.apple.com/lyric-ttml-internal" xml:lang="zh-Hans" itunes:timing="Word">
+  <head>
+    <metadata>
+      <ttm:agent xml:id="v1" type="person"/>
+      <ttm:agent xml:id="v2" type="person"/>
+    </metadata>
+    <metadata>
+      <iTunesMetadata xmlns="http://music.apple.com/lyric-ttml-internal">
+        
+        <songwriters>
+          <songwriter>高进</songwriter>
+        </songwriters>
+      </iTunesMetadata>
+    </metadata>
+  </head>
+  <body dur="3:21.538">
+    <div itunes:song-part="Verse" begin="00:00:12.576" end="00:00:37.046">
+      <p begin="00:00:12.576" end="00:00:17.824" itunes:key="L1" ttm:agent="v1" xml:lang="zh"><span begin="00:00:12.576" end="00:00:13.743">我们哭</span><span begin="00:00:13.743" end="00:00:14.600">了</span> <span begin="00:00:15.586" end="00:00:16.814">我们笑</span><span begin="00:00:16.814" end="00:00:17.824">着</span></p>
+      <p begin="00:00:18.716" end="00:00:21.707" itunes:key="L2" ttm:agent="v1" xml:lang="zh"><span begin="00:00:18.716" end="00:00:21.024">我们抬头望天</span><span begin="00:00:21.024" end="00:00:21.707">空</span></p>
+      <p begin="00:00:21.751" end="00:00:24.726" itunes:key="L3" ttm:agent="v1" xml:lang="zh"><span begin="00:00:21.751" end="00:00:24.106">星星还亮着几</span><span begin="00:00:24.106" end="00:00:24.726">颗</span></p>
+      <p begin="00:00:24.869" end="00:00:30.141" itunes:key="L4" ttm:agent="v1" xml:lang="zh"><span begin="00:00:24.869" end="00:00:26.031">我们唱</span><span begin="00:00:26.031" end="00:00:26.878">着</span> <span begin="00:00:27.925" end="00:00:28.335">时</span><span begin="00:00:28.335" end="00:00:28.945">间</span><span begin="00:00:28.945" end="00:00:29.125">的</span><span begin="00:00:29.125" end="00:00:30.141">歌</span></p>
+      <p begin="00:00:30.977" end="00:00:33.901" itunes:key="L5" ttm:agent="v1" xml:lang="zh"><span begin="00:00:30.977" end="00:00:33.314">才懂得相互拥</span><span begin="00:00:33.314" end="00:00:33.901">抱</span></p>
+      <p begin="00:00:34.112" end="00:00:37.046" itunes:key="L6" ttm:agent="v1" xml:lang="zh"><span begin="00:00:34.112" end="00:00:36.398">到底是为了什</span><span begin="00:00:36.398" end="00:00:37.046">么</span></p>
+    </div>
+    <div itunes:song-part="Chorus" begin="00:00:37.196" end="00:00:49.737">
+      <p begin="00:00:37.196" end="00:00:40.532" itunes:key="L7" ttm:agent="v1" xml:lang="zh"><span begin="00:00:37.196" end="00:00:39.869">因为我刚好遇见</span><span begin="00:00:39.869" end="00:00:40.532">你</span></p>
+      <p begin="00:00:40.612" end="00:00:43.529" itunes:key="L8" ttm:agent="v1" xml:lang="zh"><span begin="00:00:40.612" end="00:00:42.947">留下足迹才美</span><span begin="00:00:42.947" end="00:00:43.529">丽</span></p>
+      <p begin="00:00:43.697" end="00:00:46.625" itunes:key="L9" ttm:agent="v1" xml:lang="zh"><span begin="00:00:43.697" end="00:00:46.022">风吹花落泪如</span><span begin="00:00:46.022" end="00:00:46.625">雨</span></p>
+      <p begin="00:00:46.787" end="00:00:49.737" itunes:key="L10" ttm:agent="v1" xml:lang="zh"><span begin="00:00:46.787" end="00:00:47.197">因</span><span begin="00:00:47.197" end="00:00:47.707">为</span> <span begin="00:00:47.977" end="00:00:49.126">不想分</span><span begin="00:00:49.126" end="00:00:49.737">离</span></p>
+    </div>
+    <div itunes:song-part="Chorus" begin="00:00:49.899" end="00:01:02.832">
+      <p begin="00:00:49.899" end="00:00:52.819" itunes:key="L11" ttm:agent="v1" xml:lang="zh"><span begin="00:00:49.899" end="00:00:52.177">因为刚好遇见</span><span begin="00:00:52.177" end="00:00:52.819">你</span></p>
+      <p begin="00:00:52.983" end="00:00:55.844" itunes:key="L12" ttm:agent="v1" xml:lang="zh"><span begin="00:00:52.983" end="00:00:55.251">留下十年的期</span><span begin="00:00:55.251" end="00:00:55.844">许</span></p>
+      <p begin="00:00:55.984" end="00:00:58.914" itunes:key="L13" ttm:agent="v1" xml:lang="zh"><span begin="00:00:55.984" end="00:00:57.165">如果再</span><span begin="00:00:57.165" end="00:00:57.444">相</span><span begin="00:00:57.444" end="00:00:58.914">遇</span></p>
+      <p begin="00:00:59.126" end="00:01:02.832" itunes:key="L14" ttm:agent="v1" xml:lang="zh"><span begin="00:00:59.126" end="00:01:00.271">我想我</span><span begin="00:01:00.271" end="00:01:00.480">会</span><span begin="00:01:00.480" end="00:01:01.032">记</span><span begin="00:01:01.032" end="00:01:01.283">得</span><span begin="00:01:01.283" end="00:01:02.832">你</span></p>
+    </div>
+    <div itunes:song-part="Verse" begin="00:01:14.138" end="00:01:38.593">
+      <p begin="00:01:14.138" end="00:01:19.386" itunes:key="L15" ttm:agent="v1" xml:lang="zh"><span begin="00:01:14.138" end="00:01:15.305">我们哭</span><span begin="00:01:15.305" end="00:01:16.162">了</span> <span begin="00:01:17.148" end="00:01:18.340">我们笑</span><span begin="00:01:18.340" end="00:01:19.386">着</span></p>
+      <p begin="00:01:20.232" end="00:01:23.223" itunes:key="L16" ttm:agent="v1" xml:lang="zh"><span begin="00:01:20.232" end="00:01:22.540">我们抬头望天</span><span begin="00:01:22.540" end="00:01:23.223">空</span></p>
+      <p begin="00:01:23.344" end="00:01:26.217" itunes:key="L17" ttm:agent="v1" xml:lang="zh"><span begin="00:01:23.344" end="00:01:25.699">星星还亮着几</span><span begin="00:01:25.699" end="00:01:26.217">颗</span></p>
+      <p begin="00:01:26.424" end="00:01:31.703" itunes:key="L18" ttm:agent="v1" xml:lang="zh"><span begin="00:01:26.424" end="00:01:27.586">我们唱</span><span begin="00:01:27.586" end="00:01:28.433">着</span> <span begin="00:01:29.445" end="00:01:29.873">时</span><span begin="00:01:29.873" end="00:01:30.445">间</span><span begin="00:01:30.445" end="00:01:30.675">的</span><span begin="00:01:30.675" end="00:01:31.703">歌</span></p>
+      <p begin="00:01:32.571" end="00:01:35.495" itunes:key="L19" ttm:agent="v1" xml:lang="zh"><span begin="00:01:32.571" end="00:01:34.908">才懂得相互拥</span><span begin="00:01:34.908" end="00:01:35.495">抱</span></p>
+      <p begin="00:01:35.659" end="00:01:38.593" itunes:key="L20" ttm:agent="v1" xml:lang="zh"><span begin="00:01:35.659" end="00:01:37.945">到底是为了什</span><span begin="00:01:37.945" end="00:01:38.593">么</span></p>
+    </div>
+    <div itunes:song-part="Chorus" begin="00:01:38.729" end="00:01:51.234">
+      <p begin="00:01:38.729" end="00:01:42.065" itunes:key="L21" ttm:agent="v1" xml:lang="zh"><span begin="00:01:38.729" end="00:01:41.402">因为我刚好遇见</span><span begin="00:01:41.402" end="00:01:42.065">你</span></p>
+      <p begin="00:01:42.163" end="00:01:45.080" itunes:key="L22" ttm:agent="v1" xml:lang="zh"><span begin="00:01:42.163" end="00:01:44.498">留下足迹才美</span><span begin="00:01:44.498" end="00:01:45.080">丽</span></p>
+      <p begin="00:01:45.246" end="00:01:48.174" itunes:key="L23" ttm:agent="v1" xml:lang="zh"><span begin="00:01:45.246" end="00:01:47.571">风吹花落泪如</span><span begin="00:01:47.571" end="00:01:48.174">雨</span></p>
+      <p begin="00:01:48.284" end="00:01:51.234" itunes:key="L24" ttm:agent="v1" xml:lang="zh"><span begin="00:01:48.284" end="00:01:48.694">因</span><span begin="00:01:48.694" end="00:01:49.204">为</span> <span begin="00:01:49.474" end="00:01:50.623">不想分</span><span begin="00:01:50.623" end="00:01:51.234">离</span></p>
+    </div>
+    <div itunes:song-part="Chorus" begin="00:01:51.417" end="00:02:03.767">
+      <p begin="00:01:51.417" end="00:01:54.337" itunes:key="L25" ttm:agent="v1" xml:lang="zh"><span begin="00:01:51.417" end="00:01:53.695">因为刚好遇见</span><span begin="00:01:53.695" end="00:01:54.337">你</span></p>
+      <p begin="00:01:54.504" end="00:01:57.365" itunes:key="L26" ttm:agent="v1" xml:lang="zh"><span begin="00:01:54.504" end="00:01:56.772">留下十年的期</span><span begin="00:01:56.772" end="00:01:57.365">许</span></p>
+      <p begin="00:01:57.584" end="00:02:00.137" itunes:key="L27" ttm:agent="v1" xml:lang="zh"><span begin="00:01:57.584" end="00:01:58.712">如果再</span><span begin="00:01:58.712" end="00:01:58.942">相</span><span begin="00:01:58.942" end="00:02:00.137">遇</span></p>
+      <p begin="00:01:59.534" end="00:02:01.451" itunes:key="L28" ttm:agent="v2" xml:lang="zh"><span begin="00:01:59.534" end="00:01:59.892">如果</span><span begin="00:01:59.892" end="00:02:00.212">再</span><span begin="00:02:00.212" end="00:02:00.452">相</span><span begin="00:02:00.452" end="00:02:01.451">遇</span></p>
+      <p begin="00:02:00.605" end="00:02:03.767" itunes:key="L29" ttm:agent="v1" xml:lang="zh"><span begin="00:02:00.605" end="00:02:01.800">我想我</span><span begin="00:02:01.800" end="00:02:02.010">会</span><span begin="00:02:02.010" end="00:02:02.560">记</span><span begin="00:02:02.560" end="00:02:02.810">得</span><span begin="00:02:02.810" end="00:02:03.767">你</span></p>
+    </div>
+    <div itunes:song-part="Chorus" begin="00:02:03.778" end="00:02:15.945">
+      <p begin="00:02:03.778" end="00:02:06.561" itunes:key="L30" ttm:agent="v1" xml:lang="zh"><span begin="00:02:03.778" end="00:02:06.056">因为刚好遇见</span><span begin="00:02:06.056" end="00:02:06.561">你</span></p>
+      <p begin="00:02:06.762" end="00:02:09.704" itunes:key="L31" ttm:agent="v1" xml:lang="zh"><span begin="00:02:06.762" end="00:02:09.112">留下足迹才美</span><span begin="00:02:09.112" end="00:02:09.704">丽</span></p>
+      <p begin="00:02:09.843" end="00:02:12.771" itunes:key="L32" ttm:agent="v1" xml:lang="zh"><span begin="00:02:09.843" end="00:02:12.168">风吹花落泪如</span><span begin="00:02:12.168" end="00:02:12.771">雨</span></p>
+      <p begin="00:02:12.924" end="00:02:15.945" itunes:key="L33" ttm:agent="v1" xml:lang="zh"><span begin="00:02:12.924" end="00:02:13.316">因</span><span begin="00:02:13.316" end="00:02:13.843">为</span><span begin="00:02:14.078" end="00:02:14.408">不</span><span begin="00:02:14.408" end="00:02:14.838">想</span><span begin="00:02:14.838" end="00:02:15.217">分</span><span begin="00:02:15.217" end="00:02:15.945">离</span></p>
+    </div>
+    <div itunes:song-part="Chorus" begin="00:02:16.042" end="00:02:28.979">
+      <p begin="00:02:16.042" end="00:02:18.962" itunes:key="L34" ttm:agent="v1" xml:lang="zh"><span begin="00:02:16.042" end="00:02:18.320">因为刚好遇见</span><span begin="00:02:18.320" end="00:02:18.962">你</span></p>
+      <p begin="00:02:19.068" end="00:02:21.929" itunes:key="L35" ttm:agent="v1" xml:lang="zh"><span begin="00:02:19.068" end="00:02:21.336">留下十年的期</span><span begin="00:02:21.336" end="00:02:21.929">许</span></p>
+      <p begin="00:02:22.166" end="00:02:24.694" itunes:key="L36" ttm:agent="v1" xml:lang="zh"><span begin="00:02:22.166" end="00:02:23.347">如果再</span><span begin="00:02:23.347" end="00:02:23.626">相</span><span begin="00:02:23.626" end="00:02:24.694">遇</span></p>
+      <p begin="00:02:25.185" end="00:02:28.979" itunes:key="L37" ttm:agent="v1" xml:lang="zh"><span begin="00:02:25.185" end="00:02:26.397">我想我</span><span begin="00:02:26.397" end="00:02:26.616">会</span><span begin="00:02:26.616" end="00:02:27.218">记</span><span begin="00:02:27.218" end="00:02:27.437">得</span><span begin="00:02:27.437" end="00:02:28.979">你</span></p>
+    </div>
+    <div itunes:song-part="Chorus" begin="00:02:30.980" end="00:02:43.585">
+      <p begin="00:02:30.980" end="00:02:34.316" itunes:key="L38" ttm:agent="v1" xml:lang="zh"><span begin="00:02:30.980" end="00:02:33.716">因为我刚好遇见</span><span begin="00:02:33.716" end="00:02:34.316">你</span></p>
+      <p begin="00:02:34.440" end="00:02:37.357" itunes:key="L39" ttm:agent="v1" xml:lang="zh"><span begin="00:02:34.440" end="00:02:36.775">留下足迹才美</span><span begin="00:02:36.775" end="00:02:37.357">丽</span></p>
+      <p begin="00:02:37.532" end="00:02:40.460" itunes:key="L40" ttm:agent="v1" xml:lang="zh"><span begin="00:02:37.532" end="00:02:39.857">风吹花落泪如</span><span begin="00:02:39.857" end="00:02:40.460">雨</span></p>
+      <p begin="00:02:40.635" end="00:02:43.585" itunes:key="L41" ttm:agent="v1" xml:lang="zh"><span begin="00:02:40.635" end="00:02:41.045">因</span><span begin="00:02:41.045" end="00:02:41.555">为</span> <span begin="00:02:41.825" end="00:02:42.974">不想分</span><span begin="00:02:42.974" end="00:02:43.585">离</span></p>
+    </div>
+    <div itunes:song-part="Chorus" begin="00:02:43.746" end="00:02:56.889">
+      <p begin="00:02:43.746" end="00:02:46.666" itunes:key="L42" ttm:agent="v1" xml:lang="zh"><span begin="00:02:43.746" end="00:02:46.024">因为刚好遇见</span><span begin="00:02:46.024" end="00:02:46.666">你</span></p>
+      <p begin="00:02:46.781" end="00:02:49.642" itunes:key="L43" ttm:agent="v1" xml:lang="zh"><span begin="00:02:46.781" end="00:02:49.049">留下十年的期</span><span begin="00:02:49.049" end="00:02:49.642">许</span></p>
+      <p begin="00:02:49.890" end="00:02:52.455" itunes:key="L44" ttm:agent="v1" xml:lang="zh"><span begin="00:02:49.890" end="00:02:50.973">如果再</span><span begin="00:02:50.973" end="00:02:51.253">相</span><span begin="00:02:51.253" end="00:02:52.455">遇</span></p>
+      <p begin="00:02:51.837" end="00:02:53.618" itunes:key="L45" ttm:agent="v2" xml:lang="zh"><span begin="00:02:51.837" end="00:02:52.205">如果</span><span begin="00:02:52.205" end="00:02:52.527">再</span><span begin="00:02:52.527" end="00:02:52.755">相</span><span begin="00:02:52.755" end="00:02:53.618">遇</span></p>
+      <p begin="00:02:52.946" end="00:02:56.889" itunes:key="L46" ttm:agent="v1" xml:lang="zh"><span begin="00:02:52.946" end="00:02:54.091">我想我</span><span begin="00:02:54.091" end="00:02:54.300">会</span><span begin="00:02:54.300" end="00:02:54.852">记</span><span begin="00:02:54.852" end="00:02:55.103">得</span><span begin="00:02:55.103" end="00:02:56.889">你</span></p>
+    </div>
+  </body>
+</tt>
