@@ -43,7 +43,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: auto-merge-ttml-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}
+  group: auto-merge-ttml-${{ github.event.pull_request.number || github.event.issue.number || github.event.inputs.pr_number }}
   cancel-in-progress: false
 
 jobs:
@@ -53,7 +53,7 @@ jobs:
       (github.event_name != 'pull_request_review' || github.event.review.state == 'approved') &&
       (github.event_name != 'issue_comment' || (github.event.issue.pull_request &&
       github.event.comment.user.type != 'Bot' &&
-      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+      (github.event.comment.author_association == 'OWNER' || github.event.comment.author_association == 'MEMBER' || github.event.comment.author_association == 'COLLABORATOR') &&
       (contains(github.event.comment.body, '批准') || contains(github.event.comment.body, '/approve'))))
     runs-on: ubuntu-latest
     steps:
@@ -64,7 +64,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           PR_FROM_EVENT: ${{ github.event.pull_request.number }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
-          INPUT_PR: ${{ inputs.pr_number }}
+          INPUT_PR: ${{ github.event.inputs.pr_number }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
