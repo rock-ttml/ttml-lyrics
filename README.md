@@ -4,10 +4,10 @@
 
 <h1 align="center">TTML 歌词库</h1>
 
-<p align="center"><sub>50 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>51 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><b>🔍 搜索歌词</b></a></p>
-<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%BA%A2%E8%8E%B2%E5%8D%8E%20-%20LiSA.ttml"><b>红莲华</b>（替换） · LiSA</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E8%B5%A4%E3%81%A8%E9%9D%92%20-%20ROTH%20BART%20BARON.ttml"><b>赤と青</b> · ROTH BART BARON</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%98%A5%E9%A3%8E%E5%8D%81%E9%87%8C%E6%8A%A5%E6%96%B0%E5%B9%B4%20-%20%E6%8E%A5%E4%B8%AA%E5%90%BB%EF%BC%8C%E5%BC%80%E4%B8%80%E6%9E%AA%20%E7%81%AB%E9%B8%A1%20%E5%90%95%E5%8F%A3%E5%8F%A3%20Lambert%E5%87%8C%E6%9D%B0%20%E6%9D%A8%E8%83%96%E9%9B%A8.ttml"><b>春风十里报新年</b> · 接个吻，开一枪 火鸡 吕口口 Lambert凌杰 杨胖雨</a></sub></p>
+<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=Kirari%20-%20%E8%97%A4%E4%BA%95%E9%A3%8E.ttml"><b>Kirari</b> · 藤井风</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%BA%A2%E8%8E%B2%E5%8D%8E%20-%20LiSA.ttml"><b>红莲华</b>（替换） · LiSA</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E8%B5%A4%E3%81%A8%E9%9D%92%20-%20ROTH%20BART%20BARON.ttml"><b>赤と青</b> · ROTH BART BARON</a></sub></p>
 
 | 歌曲 | 下载文件 |
 | --- | :---: |
@@ -19,6 +19,7 @@
 | [**Despacito (Remix)** · Luis Fonsi Daddy Yankee Justin Bieber](https://rock-ttml.github.io/ttml-editor/?preview=Despacito%20%28Remix%29%20-%20Luis%20Fonsi%20Daddy%20Yankee%20Justin%20Bieber.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Despacito%20%28Remix%29%20-%20Luis%20Fonsi%20Daddy%20Yankee%20Justin%20Bieber.ttml) |
 | [**Flamingo** · 米津玄师](https://rock-ttml.github.io/ttml-editor/?preview=Flamingo%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Flamingo%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) |
 | [**golden hour** · JVKE](https://rock-ttml.github.io/ttml-editor/?preview=golden%20hour%20-%20JVKE.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=golden%20hour%20-%20JVKE.ttml) |
+| [**Kirari** · 藤井风](https://rock-ttml.github.io/ttml-editor/?preview=Kirari%20-%20%E8%97%A4%E4%BA%95%E9%A3%8E.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Kirari%20-%20%E8%97%A4%E4%BA%95%E9%A3%8E.ttml) |
 | [**Lemon** · 米津玄師](https://rock-ttml.github.io/ttml-editor/?preview=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml) |
 | [**Lollipop (Yum bi dum like Bubblegum)** · CHROMANCE](https://rock-ttml.github.io/ttml-editor/?preview=Lollipop%20%28Yum%20bi%20dum%20like%20Bubblegum%29%20-%20CHROMANCE.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Lollipop%20%28Yum%20bi%20dum%20like%20Bubblegum%29%20-%20CHROMANCE.ttml) |
 | [**LOSER** · 米津玄师](https://rock-ttml.github.io/ttml-editor/?preview=LOSER%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=LOSER%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) |
@@ -65,7 +66,7 @@
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 50 首 · 500 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 51 首 · 510 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
