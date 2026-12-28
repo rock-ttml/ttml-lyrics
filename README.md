@@ -4,10 +4,10 @@
 
 <h1 align="center">TTML 歌词库</h1>
 
-<p align="center"><sub>57 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>58 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><b>🔍 搜索歌词</b></a></p>
-<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E5%88%9A%E5%A5%BD%E9%81%87%E8%A7%81%E4%BD%A0%20-%20%E6%9D%8E%E7%8E%89%E5%88%9A.ttml"><b>刚好遇见你</b> · 李玉刚</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20G.E.M.%20%E9%82%93%E7%B4%AB%E6%A3%8B.ttml"><b>海阔天空</b>（替换） · G.E.M. 邓紫棋</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%98%A5%E5%A8%87%E4%B8%8E%E5%BF%97%E6%98%8E%20-%20%E8%A1%97%E9%81%93%E5%8A%9EGDC%20%E6%AC%A7%E9%98%B3%E8%80%80%E8%8E%B9.ttml"><b>春娇与志明</b> · 街道办GDC 欧阳耀莹</a></sub></p>
+<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20BEYOND.ttml"><b>海阔天空</b> · BEYOND</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E5%88%9A%E5%A5%BD%E9%81%87%E8%A7%81%E4%BD%A0%20-%20%E6%9D%8E%E7%8E%89%E5%88%9A.ttml"><b>刚好遇见你</b>（替换） · 李玉刚</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20G.E.M.%20%E9%82%93%E7%B4%AB%E6%A3%8B.ttml"><b>海阔天空</b>（替换） · G.E.M. 邓紫棋</a></sub></p>
 
 | 歌曲 | 下载文件 |
 | --- | :---: |
@@ -58,6 +58,7 @@
 | [**晚夜微雨问海棠** · 镜予歌 陈亦洺 喧笑](https://rock-ttml.github.io/ttml-editor/?preview=%E6%99%9A%E5%A4%9C%E5%BE%AE%E9%9B%A8%E9%97%AE%E6%B5%B7%E6%A3%A0%20-%20%E9%95%9C%E4%BA%88%E6%AD%8C%20%E9%99%88%E4%BA%A6%E6%B4%BA%20%E5%96%A7%E7%AC%91.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E6%99%9A%E5%A4%9C%E5%BE%AE%E9%9B%A8%E9%97%AE%E6%B5%B7%E6%A3%A0%20-%20%E9%95%9C%E4%BA%88%E6%AD%8C%20%E9%99%88%E4%BA%A6%E6%B4%BA%20%E5%96%A7%E7%AC%91.ttml) |
 | [**极楽浄土** · GARNiDELiA](https://rock-ttml.github.io/ttml-editor/?preview=%E6%9E%81%E6%A5%BD%E6%B5%84%E5%9C%9F%20-%20GARNiDELiA.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E6%9E%81%E6%A5%BD%E6%B5%84%E5%9C%9F%20-%20GARNiDELiA.ttml) |
 | [**森罗清浄事祓** · 志方あきこ](https://rock-ttml.github.io/ttml-editor/?preview=%E6%A3%AE%E7%BD%97%E6%B8%85%E6%B5%84%E4%BA%8B%E7%A5%93%20-%20%E5%BF%97%E6%96%B9%E3%81%82%E3%81%8D%E3%81%93.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E6%A3%AE%E7%BD%97%E6%B8%85%E6%B5%84%E4%BA%8B%E7%A5%93%20-%20%E5%BF%97%E6%96%B9%E3%81%82%E3%81%8D%E3%81%93.ttml) |
+| [**海阔天空** · BEYOND](https://rock-ttml.github.io/ttml-editor/?preview=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20BEYOND.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20BEYOND.ttml) |
 | [**海阔天空** · G.E.M. 邓紫棋](https://rock-ttml.github.io/ttml-editor/?preview=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20G.E.M.%20%E9%82%93%E7%B4%AB%E6%A3%8B.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20G.E.M.%20%E9%82%93%E7%B4%AB%E6%A3%8B.ttml) |
 | [**生きていたんだよな** · あいみょん](https://rock-ttml.github.io/ttml-editor/?preview=%E7%94%9F%E3%81%8D%E3%81%A6%E3%81%84%E3%81%9F%E3%82%93%E3%81%A0%E3%82%88%E3%81%AA%20-%20%E3%81%82%E3%81%84%E3%81%BF%E3%82%87%E3%82%93.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E7%94%9F%E3%81%8D%E3%81%A6%E3%81%84%E3%81%9F%E3%82%93%E3%81%A0%E3%82%88%E3%81%AA%20-%20%E3%81%82%E3%81%84%E3%81%BF%E3%82%87%E3%82%93.ttml) |
 | [**盗墓笔记·十年人间** · 李常超 (Lao乾妈)](https://rock-ttml.github.io/ttml-editor/?preview=%E7%9B%97%E5%A2%93%E7%AC%94%E8%AE%B0%C2%B7%E5%8D%81%E5%B9%B4%E4%BA%BA%E9%97%B4%20-%20%E6%9D%8E%E5%B8%B8%E8%B6%85%20%28Lao%E4%B9%BE%E5%A6%88%29.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E7%9B%97%E5%A2%93%E7%AC%94%E8%AE%B0%C2%B7%E5%8D%81%E5%B9%B4%E4%BA%BA%E9%97%B4%20-%20%E6%9D%8E%E5%B8%B8%E8%B6%85%20%28Lao%E4%B9%BE%E5%A6%88%29.ttml) |
