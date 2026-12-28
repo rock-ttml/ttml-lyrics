@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: TTML Editor（在线做歌词/一键贡献）
+    url: https://rock-ttml.github.io/ttml-editor/
+    about: 载入歌词补注音翻译，登录后一键贡献，自动提 PR 等人工审核
+  - name: 贡献指南
+    url: https://github.com/rock-ttml/ttml-lyrics/blob/main/CONTRIBUTING.md
+    about: 提交前先查重、看硬性要求与标签说明

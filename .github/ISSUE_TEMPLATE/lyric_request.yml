@@ -1,0 +1,28 @@
+name: 想要的歌 / 歌词补正
+description: 请求收录一首歌，或指出已有歌词哪一行错了
+title: "[歌词请求] 歌名 - 歌手"
+labels: ["歌词请求"]
+body:
+  - type: input
+    id: song
+    attributes:
+      label: 歌名 - 歌手
+      placeholder: 例：打上花火 - DAOKO & 米津玄師
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - 想要的歌（库里还没有）
+        - 歌词补正（已有歌词有错）
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 详情
+      description: 补正请写清哪一行、错在哪（时间轴/注音/翻译/原文）；想要的歌可附平台链接。提交前先在工具里搜一下，确认库里还没有。
+    validations:
+      required: true

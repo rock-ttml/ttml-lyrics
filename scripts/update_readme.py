@@ -418,6 +418,14 @@ def main():
     total_points = sum(per_user.values()) * POINTS_PER_SONG
     (ROOT / "README.md").write_text(
         build_readme(files, releases, per_user), encoding="utf-8")
+    # 借鉴 amll-ttml-db：同步生成 metadata/lyrics-index.jsonl 供搜索/接入/查重
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from build_index import build as build_index
+        _, n = build_index(ROOT)
+        print(f"metadata/lyrics-index.jsonl 已生成，{n} 首")
+    except Exception as e:
+        print(f"索引生成失败（不影响 README）：{e}", file=sys.stderr)
     print(f"歌词 {len(files)} 首，发行版 {len(releases)} 个，"
           f"贡献者 {len(per_user)} 人，总贡献值 {total_points} 分")
 

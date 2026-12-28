@@ -2,9 +2,11 @@
 """给歌词 PR 自动打标签（参考 amll-ttml-db 的标签样式）。
 
 标签（任意语言都覆盖，缺失的标签自动创建）：
-  语言：汉语 / 日语 / 英语 / 韩语 / 粤语 / 俄语 / …（橙色，按歌词原文识别，可多个）
+  语言：汉语 / 日语 / 英语 / 韩语 / 粤语 / 吴语 / 四川话 / 东北话 / …（橙色，按歌词原文识别，可多个）
   逐字（蓝，带逐字时间轴）
-  注音（青，带 x-roman 音译注音）
+  注音（青，带 x-roman 音译注音）+ 注音：<语言>（按 TTML Editor 多语言注音表，
+    含中国方言：粤语/闽南语/客家话/吴语/蛮讲话/四川话/湘语/赣语/晋语/东北话/苗语/古苗语，
+    及日语/韩语/俄语/越南语等全部注音语言，读 x-roman 的 xml:lang）
   翻译（紫，带 x-translation 翻译）
   多语言翻译（浅青，翻译有两种及以上语言时）
   歌词提交 / 歌词补正（绿/紫，新增文件 / 修改已有文件）
@@ -51,9 +53,48 @@ LANG_NAMES = {
     "ug": "维吾尔语", "kk": "哈萨克语", "ky": "吉尔吉斯语", "tg": "塔吉克语",
     "uz": "乌兹别克语", "az": "阿塞拜疆语", "sw": "斯瓦希里语",
     "wuu": "吴语", "nan": "闽南语", "hak": "客家话", "hmn": "苗语",
-    "cdo": "蛮讲话", "gan": "赣语", "hsn": "湘语", "cjy": "晋语",
+    "cdo": "蛮讲话", "zhuji": "蛮讲话", "gan": "赣语", "hsn": "湘语", "cjy": "晋语",
+    "sichuan": "四川话", "dongbei": "东北话", "gumiao": "古苗语",
     "lzh": "文言文", "la": "拉丁语",
 }
+# TTML Editor 多语言注音表（与工具 ROMAN_LANG_META 同步）：注音标签只认这些语言，
+# 中国方言在前。四川话/东北话导出 tag 同为 cmn-Latn，靠声明/注音 lang 里的
+# sichuan/dongbei 字样区分；蛮讲话 tag 为 cdo-Latn，古苗语 tag 为 hmn-Latn。
+ROMAN_LANG_NAMES = {
+    "yue": "粤语", "nan": "闽南语", "hak": "客家话", "wuu": "吴语",
+    "cdo": "蛮讲话", "sichuan": "四川话", "hsn": "湘语", "gan": "赣语",
+    "cjy": "晋语", "dongbei": "东北话", "hmn": "苗语", "gumiao": "古苗语",
+    "zh": "普通话", "cmn": "普通话", "ja": "日语", "ko": "韩语",
+    "ru": "俄语", "uk": "乌克兰语", "el": "希腊语", "ar": "阿拉伯语",
+    "he": "希伯来语", "th": "泰语", "hi": "印地语", "fa": "波斯语",
+    "mr": "马拉地语", "bg": "保加利亚语", "sr": "塞尔维亚语",
+    "mk": "马其顿语", "be": "白俄罗斯语", "vi": "越南语", "id": "印尼语",
+    "ms": "马来语", "tl": "菲律宾语", "fr": "法语", "de": "德语",
+    "es": "西班牙语", "pt": "葡萄牙语", "it": "意大利语", "nl": "荷兰语",
+    "sv": "瑞典语", "tr": "土耳其语", "pl": "波兰语", "cs": "捷克语",
+    "da": "丹麦语", "fi": "芬兰语", "ro": "罗马尼亚语", "hu": "匈牙利语",
+}
+DIALECT_CODES = {"yue", "nan", "hak", "wuu", "cdo", "sichuan", "hsn", "gan",
+                 "cjy", "dongbei", "hmn", "gumiao"}
+
+
+def normalize_lang_tag(tag):
+    """把声明/注音的 lang 归一成语言代码（方言别名与工具口径一致）。"""
+    t = (tag or "").strip().lower().replace("_", "-")
+    if not t:
+        return ""
+    for key, code in (("sichuan", "sichuan"), ("dongbei", "dongbei"),
+                      ("gumiao", "gumiao"), ("zhuji", "cdo"), ("cdo", "cdo"),
+                      ("shaoxing", "wuu"), ("suzhou", "wuu"), ("shanghai", "wuu"),
+                      ("yuebai", "wuu"), ("cantonese", "yue"), ("minnan", "nan"),
+                      ("taiwanese", "nan"), ("hokkien", "nan"), ("hakka", "hak")):
+        if key in t:
+            return code
+    base = t.split("-")[0]
+    return {"iw": "he", "fil": "tl", "in": "id", "mww": "hmn",
+            "min": "nan", "wu": "wuu"}.get(base, base)
+
+
 # 文字系统 -> 默认语言代码（声明了具体语言时以声明为准）
 SCRIPT_LANG = {
     "ja": "ja", "ko": "ko", "cyrillic": "ru", "th": "th", "ar": "ar",
@@ -62,7 +103,7 @@ SCRIPT_LANG = {
     "gu": "gu", "pa": "pa", "my": "my", "km": "km", "lo": "lo",
     "si": "si", "am": "am", "bo": "bo", "mn": "mn",
 }
-MANAGED_PREFIXES = ("语言：",)
+MANAGED_PREFIXES = ("语言：", "注音：")
 MANAGED_EXACT = set(LABEL_DEFS) | {"逐字翻译/音译"}
 
 
@@ -108,9 +149,10 @@ def base_lang(tag):
 
 
 def analyze(path):
-    """返回 (原文语言集合, 翻译语言集合, 有注音, 有逐字)。只看 body 正文行，
-    不数标题/元数据，避免歌名歌手把语言带偏。"""
-    counts, trans_langs, declared = {}, set(), set()
+    """返回 (原文语言集合, 翻译语言集合, 有注音, 有逐字, 注音语言集合)。
+    原文只看 body 正文行，不数标题/元数据，避免歌名歌手把语言带偏；
+    注音/翻译另扫 head（transliteration/translation 层）与行内 x-roman。"""
+    counts, trans_langs, declared, roman_langs = {}, set(), set(), set()
     has_roman = has_word = False
     timed_spans = 0
     try:
@@ -125,7 +167,18 @@ def analyze(path):
 
     if root is not None:
         if attr(root, "lang"):
-            declared.add(base_lang(attr(root, "lang")))
+            declared.add(normalize_lang_tag(attr(root, "lang")))
+        # head 层注音/翻译（逐段 transliteration 不在 body 行内）
+        for e in root.iter():
+            role, lt = attr(e, "role") or "", local(e.tag)
+            if role == "x-roman" or lt == "transliteration":
+                has_roman = True
+                code = normalize_lang_tag(attr(e, "lang"))
+                if code in ROMAN_LANG_NAMES:
+                    roman_langs.add(code)
+            elif lt == "translation" and attr(e, "lang"):
+                parts = attr(e, "lang").lower().split("-")
+                trans_langs.add("-".join(parts[:2]) if parts[0] == "zh" and len(parts) > 1 else parts[0])
         body = next((e for e in root.iter() if local(e.tag) == "body"), root)
 
         def walk(el):
@@ -140,6 +193,9 @@ def analyze(path):
                 return
             if role == "x-roman":
                 has_roman = True
+                code = normalize_lang_tag(attr(el, "lang"))
+                if code in ROMAN_LANG_NAMES:
+                    roman_langs.add(code)
                 return
             if local(el.tag) == "span" and attr(el, "begin"):
                 timed_spans += 1
@@ -160,10 +216,17 @@ def analyze(path):
             if local(p.tag) != "p":
                 continue
             if attr(p, "lang"):
-                declared.add(base_lang(attr(p, "lang")))
+                declared.add(normalize_lang_tag(attr(p, "lang")))
             walk(p)
         has_word = timed_spans >= 10
 
+    # 四川/东北注音 tag 同为 cmn-Latn、古苗同为 hmn-Latn：声明了方言就按方言记注音语言
+    for generic, specific in (("cmn", {"sichuan", "dongbei"}), ("zh", {"sichuan", "dongbei"}),
+                              ("hmn", {"gumiao"})):
+        hit = declared & specific
+        if generic in roman_langs and hit:
+            roman_langs.discard(generic)
+            roman_langs |= hit
     total = sum(counts.values()) or 1
     langs = set()
     if counts.get("ja", 0) >= 3:
@@ -178,7 +241,7 @@ def analyze(path):
             langs.update(same or {code})
     han = counts.get("han", 0)
     if han / total > 0.05 and "ja" not in langs:
-        dialect = declared & {"yue", "wuu", "nan", "hak", "hmn", "cdo", "gan", "hsn", "cjy"}
+        dialect = (declared | roman_langs) & DIALECT_CODES
         langs.update(dialect or {"zh"})
     latin = counts.get("latin", 0)
     if latin / total > 0.3 or (latin >= 20 and not langs):
@@ -189,22 +252,24 @@ def analyze(path):
         langs.update(latin_declared or {"en"})
     if not langs and declared:
         langs = {d for d in declared if d in LANG_NAMES}
-    return langs, trans_langs, has_roman, has_word
+    return langs, trans_langs, has_roman, has_word, roman_langs
 
 
 def labels_for(paths, status=None):
-    langs, trans, roman, word = set(), set(), False, False
+    langs, trans, roman, word, roman_langs = set(), set(), False, False, set()
     for p in paths:
-        l, t, r, w = analyze(p)
+        l, t, r, w, rl = analyze(p)
         langs |= l
         trans |= t
         roman = roman or r
         word = word or w
+        roman_langs |= rl
     labels = [f"语言：{LANG_NAMES.get(c, c)}" for c in sorted(langs)]
     if word:
         labels.append("逐字")
     if roman:
         labels.append("注音")
+        labels += [f"注音：{ROMAN_LANG_NAMES[c]}" for c in sorted(roman_langs)]
     if trans:
         labels.append("翻译")
     if len(trans) >= 2:
@@ -233,7 +298,9 @@ def api(method, url, token, payload=None):
 def apply(repo, pr, labels, token):
     base = f"https://api.github.com/repos/{repo}"
     for name in labels:
-        color, desc = LABEL_DEFS.get(name, (LANG_LABEL_COLOR, "歌词原文语言"))
+        color, desc = LABEL_DEFS.get(name, (LANG_LABEL_COLOR, "歌词原文语言")
+                                     if name.startswith("语言：")
+                                     else ("0e8a9c", "注音语言（TTML Editor 多语言注音）"))
         code, _ = api("POST", f"{base}/labels", token,
                       {"name": name, "color": color, "description": desc})
         if code not in (201, 422):  # 422 = 已存在

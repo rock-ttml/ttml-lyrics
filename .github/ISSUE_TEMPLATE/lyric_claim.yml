@@ -1,0 +1,26 @@
+name: 歌词制作占位
+description: 先占个位，避免两个人同时做同一首（借鉴 amll-ttml-db 的占位议题）
+title: "[歌词制作占位] 歌名 - 歌手"
+labels: ["歌词制作占位"]
+body:
+  - type: input
+    id: song
+    attributes:
+      label: 歌名 - 歌手
+      placeholder: 例：Lemon - 米津玄师
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 做什么
+      options:
+        - 新提交（库里还没有）
+        - 补正（改已有歌词）
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: 备注
+      description: 语言/方言、注音、翻译打算做到哪一步，写一句就行。占位后请尽快提交 PR，长期没动静的占位会被关闭。
