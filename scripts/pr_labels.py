@@ -408,14 +408,23 @@ def apply(repo, pr, labels, token):
                 {"new_name": name, "color": color, "description": desc})
         elif code != 201:
             print(f"建标签 {name} 返回 {code}", file=sys.stderr)
+    # 标签冲突根治：不再 PUT 整表替换（读-写之间人工刚加的「批准合并」等标签会被整表覆盖抹掉）。
+    # 只逐个删过期托管标签、增量添加新标签，人工标签全程不碰。
     code, issue = api("GET", f"{base}/issues/{pr}", token)
     current = [l["name"] for l in issue.get("labels", [])] if code == 200 else []
-    keep = [n for n in current
-            if n not in MANAGED_EXACT and not n.startswith(MANAGED_PREFIXES)]
-    final = keep + [n for n in labels if n not in keep]
-    code, _ = api("PUT", f"{base}/issues/{pr}/labels", token, {"labels": final})
+    stale = [n for n in current
+             if (n in MANAGED_EXACT or n.startswith(MANAGED_PREFIXES))
+             and n not in labels]
+    for name in stale:
+        quoted = urllib.parse.quote(name, safe="")
+        api("DELETE", f"{base}/issues/{pr}/labels/{quoted}", token)
+    add = [n for n in labels if n not in current]
+    code = 200
+    if add:
+        code, _ = api("POST", f"{base}/issues/{pr}/labels", token, {"labels": add})
+    final = [n for n in current if n not in stale] + add
     print(f"PR #{pr} 标签 -> {final} (HTTP {code})")
-    return 0 if code == 200 else 1
+    return 0 if code in (200, 201) else 1
 
 
 def main():
