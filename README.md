@@ -4,10 +4,10 @@
 
 <h1 align="center">TTML 歌词库</h1>
 
-<p align="center"><sub>53 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>54 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><b>🔍 搜索歌词</b></a></p>
-<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%98%A5%E9%9B%B7%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml"><b>春雷</b> · 米津玄师</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E5%89%8D%E5%89%8D%E5%89%8D%E4%B8%96%20%28movie%20ver.%29%20-%20RADWIMPS.ttml"><b>前前前世 (movie ver.)</b> · RADWIMPS</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=Kirari%20-%20%E8%97%A4%E4%BA%95%E9%A3%8E.ttml"><b>Kirari</b> · 藤井风</a></sub></p>
+<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=May%20I%20-%20%E9%99%88%E4%BA%A6%E6%B4%BA%40%E9%99%88%E4%BA%A6%E6%B4%BA%E6%9F%8F%E9%B9%BF.ttml"><b>May I</b> · 陈亦洺@陈亦洺柏鹿</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%98%A5%E9%9B%B7%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml"><b>春雷</b> · 米津玄师</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E5%89%8D%E5%89%8D%E5%89%8D%E4%B8%96%20%28movie%20ver.%29%20-%20RADWIMPS.ttml"><b>前前前世 (movie ver.)</b> · RADWIMPS</a></sub></p>
 
 | 歌曲 | 下载文件 |
 | --- | :---: |
@@ -24,6 +24,7 @@
 | [**Lollipop (Yum bi dum like Bubblegum)** · CHROMANCE](https://rock-ttml.github.io/ttml-editor/?preview=Lollipop%20%28Yum%20bi%20dum%20like%20Bubblegum%29%20-%20CHROMANCE.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Lollipop%20%28Yum%20bi%20dum%20like%20Bubblegum%29%20-%20CHROMANCE.ttml) |
 | [**LOSER** · 米津玄师](https://rock-ttml.github.io/ttml-editor/?preview=LOSER%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=LOSER%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) |
 | [**mabataki** · Vaundy](https://rock-ttml.github.io/ttml-editor/?preview=mabataki%20-%20Vaundy.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=mabataki%20-%20Vaundy.ttml) |
+| [**May I** · 陈亦洺@陈亦洺柏鹿](https://rock-ttml.github.io/ttml-editor/?preview=May%20I%20-%20%E9%99%88%E4%BA%A6%E6%B4%BA%40%E9%99%88%E4%BA%A6%E6%B4%BA%E6%9F%8F%E9%B9%BF.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=May%20I%20-%20%E9%99%88%E4%BA%A6%E6%B4%BA%40%E9%99%88%E4%BA%A6%E6%B4%BA%E6%9F%8F%E9%B9%BF.ttml) |
 | [**Moshi Moshi (feat. 百足)** · Nozomi Kitay &amp; GAL D](https://rock-ttml.github.io/ttml-editor/?preview=Moshi%20Moshi%20%28feat.%20%E7%99%BE%E8%B6%B3%29%20-%20Nozomi%20Kitay%3BGAL%20D.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Moshi%20Moshi%20%28feat.%20%E7%99%BE%E8%B6%B3%29%20-%20Nozomi%20Kitay%3BGAL%20D.ttml) |
 | [**Numb Little Bug** · Em Beihold](https://rock-ttml.github.io/ttml-editor/?preview=Numb%20Little%20Bug%20-%20Em%20Beihold.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Numb%20Little%20Bug%20-%20Em%20Beihold.ttml) |
 | [**One Last Kiss** · 宇多田ヒカル](https://rock-ttml.github.io/ttml-editor/?preview=One%20Last%20Kiss%20-%20%E5%AE%87%E5%A4%9A%E7%94%B0%E3%83%92%E3%82%AB%E3%83%AB.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=One%20Last%20Kiss%20-%20%E5%AE%87%E5%A4%9A%E7%94%B0%E3%83%92%E3%82%AB%E3%83%AB.ttml) |
@@ -68,7 +69,7 @@
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 53 首 · 530 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 54 首 · 540 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
