@@ -4,10 +4,10 @@
 
 <h1 align="center">TTML 歌词库</h1>
 
-<p align="center"><sub>46 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>49 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><b>🔍 搜索歌词</b></a></p>
-<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=Deja%20Vu%20-%20Dave%20Rodgers.ttml"><b>Deja Vu</b> · Dave Rodgers</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%99%9A%E5%A4%9C%E5%BE%AE%E9%9B%A8%E9%97%AE%E6%B5%B7%E6%A3%A0%20-%20%E9%95%9C%E4%BA%88%E6%AD%8C%20%E9%99%88%E4%BA%A6%E6%B4%BA%20%E5%96%A7%E7%AC%91.ttml"><b>晚夜微雨问海棠</b> · 镜予歌 陈亦洺 喧笑</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=Call%20of%20Silence%20-%20%E6%B3%BD%E9%87%8E%E5%BC%98%E4%B9%8B.ttml"><b>Call of Silence</b> · 泽野弘之</a></sub></p>
+<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%98%A5%E9%A3%8E%E5%8D%81%E9%87%8C%E6%8A%A5%E6%96%B0%E5%B9%B4%20-%20%E6%8E%A5%E4%B8%AA%E5%90%BB%EF%BC%8C%E5%BC%80%E4%B8%80%E6%9E%AA%20%E7%81%AB%E9%B8%A1%20%E5%90%95%E5%8F%A3%E5%8F%A3%20Lambert%E5%87%8C%E6%9D%B0%20%E6%9D%A8%E8%83%96%E9%9B%A8.ttml"><b>春风十里报新年</b> · 接个吻，开一枪 火鸡 吕口口 Lambert凌杰 杨胖雨</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=Numb%20Little%20Bug%20-%20Em%20Beihold.ttml"><b>Numb Little Bug</b> · Em Beihold</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E4%B8%8D%E6%BD%AE%E4%B8%8D%E7%94%A8%E8%8A%B1%E9%92%B1%20-%20%E6%9E%97%E4%BF%8A%E6%9D%B0.ttml"><b>不潮不用花钱</b> · 林俊杰</a></sub></p>
 
 | 歌曲 | 下载文件 |
 | --- | :---: |
@@ -24,6 +24,7 @@
 | [**LOSER** · 米津玄师](https://rock-ttml.github.io/ttml-editor/?preview=LOSER%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=LOSER%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) |
 | [**mabataki** · Vaundy](https://rock-ttml.github.io/ttml-editor/?preview=mabataki%20-%20Vaundy.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=mabataki%20-%20Vaundy.ttml) |
 | [**Moshi Moshi (feat. 百足)** · Nozomi Kitay &amp; GAL D](https://rock-ttml.github.io/ttml-editor/?preview=Moshi%20Moshi%20%28feat.%20%E7%99%BE%E8%B6%B3%29%20-%20Nozomi%20Kitay%3BGAL%20D.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Moshi%20Moshi%20%28feat.%20%E7%99%BE%E8%B6%B3%29%20-%20Nozomi%20Kitay%3BGAL%20D.ttml) |
+| [**Numb Little Bug** · Em Beihold](https://rock-ttml.github.io/ttml-editor/?preview=Numb%20Little%20Bug%20-%20Em%20Beihold.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Numb%20Little%20Bug%20-%20Em%20Beihold.ttml) |
 | [**One Last Kiss** · 宇多田ヒカル](https://rock-ttml.github.io/ttml-editor/?preview=One%20Last%20Kiss%20-%20%E5%AE%87%E5%A4%9A%E7%94%B0%E3%83%92%E3%82%AB%E3%83%AB.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=One%20Last%20Kiss%20-%20%E5%AE%87%E5%A4%9A%E7%94%B0%E3%83%92%E3%82%AB%E3%83%AB.ttml) |
 | [**Reminder (Explicit)** · The Weeknd](https://rock-ttml.github.io/ttml-editor/?preview=Reminder%20%28Explicit%29%20-%20The%20Weeknd.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Reminder%20%28Explicit%29%20-%20The%20Weeknd.ttml) |
 | [**SAKURA** · いきものがかり](https://rock-ttml.github.io/ttml-editor/?preview=SAKURA%20-%20%E3%81%84%E3%81%8D%E3%82%82%E3%81%AE%E3%81%8C%E3%81%8B%E3%82%8A.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=SAKURA%20-%20%E3%81%84%E3%81%8D%E3%82%82%E3%81%AE%E3%81%8C%E3%81%8B%E3%82%8A.ttml) |
@@ -39,6 +40,7 @@
 | [**ブルーバード** · いきものがかり](https://rock-ttml.github.io/ttml-editor/?preview=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%90%E3%83%BC%E3%83%89%20-%20%E3%81%84%E3%81%8D%E3%82%82%E3%81%AE%E3%81%8C%E3%81%8B%E3%82%8A.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%90%E3%83%BC%E3%83%89%20-%20%E3%81%84%E3%81%8D%E3%82%82%E3%81%AE%E3%81%8C%E3%81%8B%E3%82%8A.ttml) |
 | [**メロドラマ** · なとり (natori) imase](https://rock-ttml.github.io/ttml-editor/?preview=%E3%83%A1%E3%83%AD%E3%83%89%E3%83%A9%E3%83%9E%20-%20%E3%81%AA%E3%81%A8%E3%82%8A%20%28natori%29%20imase.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E3%83%A1%E3%83%AD%E3%83%89%E3%83%A9%E3%83%9E%20-%20%E3%81%AA%E3%81%A8%E3%82%8A%20%28natori%29%20imase.ttml) |
 | [**レクイエム (安魂曲)** · 柊奈绪](https://rock-ttml.github.io/ttml-editor/?preview=%E3%83%AC%E3%82%AF%E3%82%A4%E3%82%A8%E3%83%A0%20%28%E5%AE%89%E9%AD%82%E6%9B%B2%29%20-%20%E6%9F%8A%E5%A5%88%E7%BB%AA.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E3%83%AC%E3%82%AF%E3%82%A4%E3%82%A8%E3%83%A0%20%28%E5%AE%89%E9%AD%82%E6%9B%B2%29%20-%20%E6%9F%8A%E5%A5%88%E7%BB%AA.ttml) |
+| [**不潮不用花钱** · 林俊杰](https://rock-ttml.github.io/ttml-editor/?preview=%E4%B8%8D%E6%BD%AE%E4%B8%8D%E7%94%A8%E8%8A%B1%E9%92%B1%20-%20%E6%9E%97%E4%BF%8A%E6%9D%B0.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E4%B8%8D%E6%BD%AE%E4%B8%8D%E7%94%A8%E8%8A%B1%E9%92%B1%20-%20%E6%9E%97%E4%BF%8A%E6%9D%B0.ttml) |
 | [**兰亭序** · 周杰伦](https://rock-ttml.github.io/ttml-editor/?preview=%E5%85%B0%E4%BA%AD%E5%BA%8F%20-%20%E5%91%A8%E6%9D%B0%E4%BC%A6.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E5%85%B0%E4%BA%AD%E5%BA%8F%20-%20%E5%91%A8%E6%9D%B0%E4%BC%A6.ttml) |
 | [**再会** · Vaundy](https://rock-ttml.github.io/ttml-editor/?preview=%E5%86%8D%E4%BC%9A%20-%20Vaundy.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E5%86%8D%E4%BC%9A%20-%20Vaundy.ttml) |
 | [**嗵嗵** · DOUDOU](https://rock-ttml.github.io/ttml-editor/?preview=%E5%97%B5%E5%97%B5%20-%20DOUDOU.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E5%97%B5%E5%97%B5%20-%20DOUDOU.ttml) |
@@ -46,6 +48,7 @@
 | [**情蛊** · 白翎 &amp; 朱强](https://rock-ttml.github.io/ttml-editor/?preview=%E6%83%85%E8%9B%8A%20%5B%E5%88%86%E8%BD%A8%20-%202%E8%BD%A8%5D.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E6%83%85%E8%9B%8A%20%5B%E5%88%86%E8%BD%A8%20-%202%E8%BD%A8%5D.ttml) |
 | [**打上花火** · DAOKO &amp; 米津玄師](https://rock-ttml.github.io/ttml-editor/?preview=%E6%89%93%E4%B8%8A%E8%8A%B1%E7%81%AB%20-%20DAOKO%20%26%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E6%89%93%E4%B8%8A%E8%8A%B1%E7%81%AB%20-%20DAOKO%20%26%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB.ttml) |
 | [**春が灯り - When Spring Glows** · 米津玄師](https://rock-ttml.github.io/ttml-editor/?preview=%E6%98%A5%E3%81%8C%E7%81%AF%E3%82%8A%20-%20When%20Spring%20Glows%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E6%98%A5%E3%81%8C%E7%81%AF%E3%82%8A%20-%20When%20Spring%20Glows%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB.ttml) |
+| [**春风十里报新年** · 接个吻，开一枪 火鸡 吕口口 Lambert凌杰 杨胖雨](https://rock-ttml.github.io/ttml-editor/?preview=%E6%98%A5%E9%A3%8E%E5%8D%81%E9%87%8C%E6%8A%A5%E6%96%B0%E5%B9%B4%20-%20%E6%8E%A5%E4%B8%AA%E5%90%BB%EF%BC%8C%E5%BC%80%E4%B8%80%E6%9E%AA%20%E7%81%AB%E9%B8%A1%20%E5%90%95%E5%8F%A3%E5%8F%A3%20Lambert%E5%87%8C%E6%9D%B0%20%E6%9D%A8%E8%83%96%E9%9B%A8.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E6%98%A5%E9%A3%8E%E5%8D%81%E9%87%8C%E6%8A%A5%E6%96%B0%E5%B9%B4%20-%20%E6%8E%A5%E4%B8%AA%E5%90%BB%EF%BC%8C%E5%BC%80%E4%B8%80%E6%9E%AA%20%E7%81%AB%E9%B8%A1%20%E5%90%95%E5%8F%A3%E5%8F%A3%20Lambert%E5%87%8C%E6%9D%B0%20%E6%9D%A8%E8%83%96%E9%9B%A8.ttml) |
 | [**晚夜微雨问海棠** · 镜予歌 陈亦洺 喧笑](https://rock-ttml.github.io/ttml-editor/?preview=%E6%99%9A%E5%A4%9C%E5%BE%AE%E9%9B%A8%E9%97%AE%E6%B5%B7%E6%A3%A0%20-%20%E9%95%9C%E4%BA%88%E6%AD%8C%20%E9%99%88%E4%BA%A6%E6%B4%BA%20%E5%96%A7%E7%AC%91.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E6%99%9A%E5%A4%9C%E5%BE%AE%E9%9B%A8%E9%97%AE%E6%B5%B7%E6%A3%A0%20-%20%E9%95%9C%E4%BA%88%E6%AD%8C%20%E9%99%88%E4%BA%A6%E6%B4%BA%20%E5%96%A7%E7%AC%91.ttml) |
 | [**极楽浄土** · GARNiDELiA](https://rock-ttml.github.io/ttml-editor/?preview=%E6%9E%81%E6%A5%BD%E6%B5%84%E5%9C%9F%20-%20GARNiDELiA.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E6%9E%81%E6%A5%BD%E6%B5%84%E5%9C%9F%20-%20GARNiDELiA.ttml) |
 | [**森罗清浄事祓** · 志方あきこ](https://rock-ttml.github.io/ttml-editor/?preview=%E6%A3%AE%E7%BD%97%E6%B8%85%E6%B5%84%E4%BA%8B%E7%A5%93%20-%20%E5%BF%97%E6%96%B9%E3%81%82%E3%81%8D%E3%81%93.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E6%A3%AE%E7%BD%97%E6%B8%85%E6%B5%84%E4%BA%8B%E7%A5%93%20-%20%E5%BF%97%E6%96%B9%E3%81%82%E3%81%8D%E3%81%93.ttml) |
@@ -61,7 +64,7 @@
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 46 首 · 460 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 49 首 · 490 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
