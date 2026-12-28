@@ -4,16 +4,17 @@
 
 <h1 align="center">TTML 歌词库</h1>
 
-<p align="center"><sub>42 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>43 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><b>🔍 搜索歌词</b></a></p>
-<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%9F%A5%E6%88%91%20-%20%E5%9B%BD%E9%A3%8E%E5%A0%82%20%E5%93%A6%E6%BC%8F.ttml"><b>知我</b>（替换） · 国风堂 &amp; 哦漏</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=golden%20hour%20-%20JVKE.ttml"><b>golden hour</b> · JVKE</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=this%20is%20what%20winter%20feels%20like%20-%20JVKE.ttml"><b>this is what winter feels like</b> · JVKE</a></sub></p>
+<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=Despacito%20%28Remix%29%20-%20Luis%20Fonsi%20Daddy%20Yankee%20Justin%20Bieber.ttml"><b>Despacito (Remix)</b> · Luis Fonsi Daddy Yankee Justin Bieber</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%9F%A5%E6%88%91%20-%20%E5%9B%BD%E9%A3%8E%E5%A0%82%20%E5%93%A6%E6%BC%8F.ttml"><b>知我</b>（替换） · 国风堂 &amp; 哦漏</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=golden%20hour%20-%20JVKE.ttml"><b>golden hour</b> · JVKE</a></sub></p>
 
 | 歌曲 | 下载文件 |
 | --- | :---: |
 | [**Ai Đưa Em Về (降低皮质醇 Boblues Remix)** · Tia Lê Thiện Hiếu Boblues](https://rock-ttml.github.io/ttml-editor/?preview=Ai%20%C4%90%C6%B0a%20Em%20V%E1%BB%81%20%28%E9%99%8D%E4%BD%8E%E7%9A%AE%E8%B4%A8%E9%86%87%20Boblues%20Remix%29%20-%20Tia%20L%C3%AA%20Thi%E1%BB%87n%20Hi%E1%BA%BFu%20Boblues.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Ai%20%C4%90%C6%B0a%20Em%20V%E1%BB%81%20%28%E9%99%8D%E4%BD%8E%E7%9A%AE%E8%B4%A8%E9%86%87%20Boblues%20Remix%29%20-%20Tia%20L%C3%AA%20Thi%E1%BB%87n%20Hi%E1%BA%BFu%20Boblues.ttml) |
 | [**Believer** · Imagine Dragons](https://rock-ttml.github.io/ttml-editor/?preview=Believer%20-%20Imagine%20Dragons.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Believer%20-%20Imagine%20Dragons.ttml) |
 | [**Dancing With Your Ghost** · Sasha Alex Sloan](https://rock-ttml.github.io/ttml-editor/?preview=Dancing%20With%20Your%20Ghost%20-%20Sasha%20Alex%20Sloan.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Dancing%20With%20Your%20Ghost%20-%20Sasha%20Alex%20Sloan.ttml) |
+| [**Despacito (Remix)** · Luis Fonsi Daddy Yankee Justin Bieber](https://rock-ttml.github.io/ttml-editor/?preview=Despacito%20%28Remix%29%20-%20Luis%20Fonsi%20Daddy%20Yankee%20Justin%20Bieber.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Despacito%20%28Remix%29%20-%20Luis%20Fonsi%20Daddy%20Yankee%20Justin%20Bieber.ttml) |
 | [**Flamingo** · 米津玄师](https://rock-ttml.github.io/ttml-editor/?preview=Flamingo%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Flamingo%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) |
 | [**LOSER** · 米津玄师](https://rock-ttml.github.io/ttml-editor/?preview=LOSER%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=LOSER%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) |
 | [**Lemon** · 米津玄師](https://rock-ttml.github.io/ttml-editor/?preview=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml) |
@@ -57,7 +58,7 @@
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 42 首 · 420 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 43 首 · 430 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
