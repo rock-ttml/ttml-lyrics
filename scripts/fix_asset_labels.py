@@ -222,6 +222,16 @@ def match_file(body, title, song, file_field, repo_files):
             file_artist = core[len(song) + 3:]
             if not artist or file_artist == artist:
                 return name
+    # 歌名+歌手归一化对上即同一首：歌手分隔符 & / 空格 / 、
+    # 写法不同、旧文件名只有歌手（靠 TTML 元数据补歌名）都认，
+    # 不能因为「国风堂&哦漏」vs「国风堂 哦漏」就当两首。
+    if song and artist:
+        want = (normalize_key(song), normalize_key(artist))
+        for name in repo_files:
+            f_song, f_artist, _t = song_artist_for_file(name)
+            if f_song and f_artist and \
+                    (normalize_key(f_song), normalize_key(f_artist)) == want:
+                return name
     return file_field if file_field.endswith(".ttml") else ""
 
 
@@ -233,6 +243,8 @@ def extract_sources(body):
     for url in re.findall(r"https?://[^\s)>\]]+", body or ""):
         url = url.rstrip(".,，。)）】>")
         if re.search(r"github\.com/|raw\.githubusercontent\.com/"
+                     r"|avatars\.githubusercontent\.com/"
+                     r"|uploads\.github\.com/|objects\.githubusercontent\.com/"
                      r"|(?:zjbenjamin|rock-ttml)\.github\.io/", url):
             continue
         if url not in urls:
@@ -440,6 +452,66 @@ def diff_summary(old_text, new_text):
         return ""
 
 
+
+def _parent_duplicate_old(sha, target_file):
+    """target 在 sha 新增时，父提交里找歌名+歌手对上的旧文件，
+    返回其内容（subprocess 结果形态）或 None。"""
+    try:
+        song, artist, _t = song_artist_for_file(target_file)
+        if not song or not artist:
+            return None
+        want = (normalize_key(song), normalize_key(artist))
+        meta_name, meta_artists = _ttml_meta(target_file)
+        meta_want = None
+        if meta_name and meta_artists:
+            meta_want = (normalize_key(meta_name),
+                         normalize_key("".join(sorted(meta_artists))))
+        tree = subprocess.run(
+            ["git", "-c", "core.quotepath=false", "-C", str(ROOT),
+             "ls-tree", "--name-only", f"{sha}^"],
+            capture_output=True, text=True, timeout=30)
+        for name in tree.stdout.splitlines():
+            name = name.strip()
+            if not name.lower().endswith(".ttml") or name == target_file:
+                continue
+            cand = subprocess.run(
+                ["git", "-C", str(ROOT), "show", f"{sha}^:{name}"],
+                capture_output=True, text=True, timeout=30)
+            if cand.returncode != 0 or not cand.stdout:
+                continue
+            # 旧文件名解析（只有歌手时靠其元数据补歌名）
+            head = cand.stdout[:8192]
+            m_name, m_artists = "", []
+            for key, val in re.findall(
+                    r'<[^>]*meta[^>]*key="(musicName|artists)"'
+                    r'[^>]*value="([^"]*)"', head):
+                if key == "musicName" and val.strip():
+                    m_name = val.strip()
+                elif key == "artists" and val.strip() \
+                        and val.strip() not in m_artists:
+                    m_artists.append(val.strip())
+            stem = _strip_junk_brackets(name[:-5])
+            f_song, f_artist = stem, ""
+            if " - " in stem:
+                f_song, f_artist = (x.strip()
+                                    for x in stem.rsplit(" - ", 1))
+            if not f_artist and m_name and m_name != f_song:
+                ordered = sorted(m_artists,
+                                 key=lambda a: stem.find(a)
+                                 if a in stem else 999)
+                f_song, f_artist = m_name, " & ".join(ordered)
+            if f_song and f_artist and \
+                    (normalize_key(f_song), normalize_key(f_artist)) == want:
+                return cand
+            if meta_want and m_name and m_artists and \
+                    (normalize_key(m_name),
+                     normalize_key("".join(sorted(m_artists)))) == meta_want:
+                return cand
+    except Exception:
+        pass
+    return None
+
+
 def supplement_overwrite(rel, target_file, lines):
     """工具/release-lyrics 漏记覆盖时，按仓库文件最近提交补记。
 
@@ -479,7 +551,8 @@ def supplement_overwrite(rel, target_file, lines):
         if old.returncode != 0 or not old.stdout:
             # 改名/删旧文件覆盖：同提交删了另一份 .ttml 且核心歌名相同
             deleted = subprocess.run(
-                ["git", "-C", str(ROOT), "show", "--diff-filter=D",
+                ["git", "-c", "core.quotepath=false", "-C", str(ROOT),
+                 "show", "--diff-filter=D",
                  "--name-only", "--format=", sha],
                 capture_output=True, text=True, timeout=30)
             found = None
@@ -491,6 +564,11 @@ def supplement_overwrite(rel, target_file, lines):
                         capture_output=True, text=True, timeout=30)
                     if cand.returncode == 0 and cand.stdout:
                         found = cand; break
+            if not found:
+                # 新增文件与父提交里已有文件歌名+歌手对上
+                # （旧文件名只有歌手、新文件齐全等）：是覆盖
+                # 替换不是首次发布，按旧文件内容补记 diff。
+                found = _parent_duplicate_old(sha, target_file)
             if not found:
                 return lines  # 首次新增，不是覆盖
             old = found
@@ -695,6 +773,129 @@ def song_artist_for_file(filename):
     return song, artist, title
 
 
+
+def normalize_key(text):
+    """查重归一化：全半角/大小写统一，去空格与全部标点分隔符。
+    「国风堂 & 哦漏」与「国风堂 哦漏」归一后相同。"""
+    s = unicodedata.normalize("NFKC", text or "").lower()
+    return "".join(ch for ch in s if ch.isalnum())
+
+
+def file_identity_keys(filename):
+    """一份歌词的身份键集合：文件名解析的歌名+歌手、TTML
+    元数据 musicName+artists。任一键相同即同一首（歌名与
+    歌手都对上才算，缺一不算，防同歌名不同歌手误合并）。"""
+    keys = set()
+    song, artist, _t = song_artist_for_file(filename)
+    if song and artist:
+        keys.add((normalize_key(song), normalize_key(artist)))
+    meta_name, meta_artists = _ttml_meta(filename)
+    if meta_name and meta_artists:
+        keys.add((normalize_key(meta_name),
+                  normalize_key("".join(sorted(meta_artists)))))
+        # 元数据歌手顺序可能与文件名相反，文件名顺序也加一键
+        keys.add((normalize_key(meta_name),
+                  normalize_key("".join(meta_artists))))
+    return {k for k in keys if k[0] and k[1]}
+
+
+def _file_commit_ts(filename):
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(ROOT), "log", "-1", "--format=%ct",
+             "--", filename],
+            capture_output=True, text=True, timeout=30)
+        return int(out.stdout.strip() or 0)
+    except Exception:
+        return 0
+
+
+def merge_duplicate_files(repo_files):
+    """合并重复歌词文件：歌名+歌手归一化对上（或元数据对上）
+    的多份文件只留一份，内容取最近提交的那份，删掉其余并
+    提交推送。旧文件名只有歌手、新文件歌名歌手齐全这类
+    「同一首两个文件」靠这里收口，发行说明再按覆盖补记。
+    返回合并后的文件清单。"""
+    parent = {f: f for f in repo_files}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    by_key = {}
+    for name in repo_files:
+        for key in file_identity_keys(name):
+            if key in by_key:
+                a, b = find(name), find(by_key[key])
+                if a != b:
+                    parent[b] = a
+            else:
+                by_key[key] = name
+    groups = {}
+    for name in repo_files:
+        groups.setdefault(find(name), []).append(name)
+    dup_groups = [g for g in groups.values() if len(g) > 1]
+    if not dup_groups:
+        return repo_files
+    removed = []
+    for group in dup_groups:
+        def keeper_score(name):
+            song, artist, _t = song_artist_for_file(name)
+            stem = name[:-5]
+            complete = 2 if stem.startswith(song + " - ") else 0
+            complete += 1 if artist and normalize_key(artist) in \
+                normalize_key(stem) else 0
+            return (complete, _file_commit_ts(name))
+        keeper = max(group, key=keeper_score)
+        source = max(group, key=_file_commit_ts)
+        if source != keeper:
+            (ROOT / keeper).write_bytes((ROOT / source).read_bytes())
+        for name in group:
+            if name != keeper:
+                print(f"合并重复歌词：{name} 与 {keeper} 同歌名+歌手，"
+                      f"保留 {keeper}（内容取最近提交的 {source}），"
+                      f"删除 {name}")
+                (ROOT / name).unlink(missing_ok=True)
+                removed.append(name)
+    # 提交删除/覆盖并推送，否则工作流结尾只提交 README，
+    # 重复文件会一直留在仓库里。GITHUB_TOKEN 推送不触发
+    # 新工作流，不会循环；推送失败下次触发重试合并。
+    try:
+        paths = removed + [g for grp in dup_groups for g in grp
+                           if g not in removed]
+        subprocess.run(["git", "-C", str(ROOT), "config", "user.name",
+                        "github-actions[bot]"], timeout=30)
+        subprocess.run(["git", "-C", str(ROOT), "config", "user.email",
+                        "41898282+github-actions[bot]@users.noreply.github.com"],
+                       timeout=30)
+        subprocess.run(["git", "-C", str(ROOT), "add", "-A", "--"] + paths,
+                       check=True, timeout=60)
+        diff = subprocess.run(["git", "-C", str(ROOT), "diff", "--cached",
+                               "--quiet"], timeout=30)
+        if diff.returncode != 0:
+            subprocess.run(["git", "-C", str(ROOT), "commit", "-m",
+                            "chore: 合并重复歌词文件（歌名+歌手查重）"],
+                           check=True, timeout=60)
+            push = subprocess.run(["git", "-C", str(ROOT), "push",
+                                   "origin", "HEAD:main"],
+                                  capture_output=True, text=True, timeout=120)
+            if push.returncode != 0:
+                subprocess.run(["git", "-C", str(ROOT), "pull", "--rebase",
+                                "origin", "main"],
+                               capture_output=True, text=True, timeout=120)
+                push = subprocess.run(["git", "-C", str(ROOT), "push",
+                                       "origin", "HEAD:main"],
+                                      capture_output=True, text=True,
+                                      timeout=120)
+            print("重复文件合并已推送" if push.returncode == 0
+                  else f"重复文件合并推送失败（下次重试）：{push.stderr[-300:]}")
+    except Exception as e:
+        print(f"重复文件合并提交失败（下次触发重试）：{e}", file=sys.stderr)
+    return repo_ttml_files()
+
+
 def _file_contributor(filename):
     """文件最近提交作者 @login（网友/本人都认提交 author）。"""
     try:
@@ -735,8 +936,10 @@ def _release_covers_file(rel, filename, song, artist, title):
     if (rel.get("name") or "").strip() in (title, filename[:-5]):
         return True
     return bool(song and artist
-                and parse_field(body, "歌名") == song
-                and parse_field(body, "歌手") == artist)
+                and normalize_key(parse_field(body, "歌名"))
+                == normalize_key(song)
+                and normalize_key(parse_field(body, "歌手"))
+                == normalize_key(artist))
 
 
 def _file_commit_age_seconds(filename):
@@ -878,7 +1081,7 @@ def main():
         cleanup_duplicate_releases.cleanup()
     except Exception as e:
         print(f"重复发行版清理失败（下次触发重试）：{e}", file=sys.stderr)
-    repo_files = repo_ttml_files()
+    repo_files = merge_duplicate_files(repo_ttml_files())
     changed = 0
     releases = list_releases()
     matched_files = set()

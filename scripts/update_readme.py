@@ -20,6 +20,7 @@ import json
 import os
 import re
 import subprocess
+import unicodedata
 import sys
 import urllib.request
 from collections import Counter
@@ -187,16 +188,30 @@ def split_song(stem):
     return song, artist
 
 
+def normalize_key(text):
+    """查重归一化：去空格与分隔符，& / 空格 / 、写法都认同一歌手。"""
+    s = unicodedata.normalize("NFKC", text or "").lower()
+    return "".join(ch for ch in s if ch.isalnum())
+
+
 def release_for_file(f, releases):
-    """按文件名/label/歌名+歌手找发行版；同歌名不同歌手绝不串。"""
+    """按文件名/label/歌名+歌手找发行版；同歌名不同歌手绝不串。
+    歌名歌手归一化对上即同一首（歌手分隔符写法不同也认），
+    文件名只有歌手时用元数据补歌名再对。"""
     core, artist = split_song(f.stem)
+    if not artist:
+        meta_name, meta_artists = ttml_meta(f)
+        if meta_name and meta_name != core:
+            core, artist = meta_name, " & ".join(meta_artists)
     for r in releases:
         labels = [(a.get("label") or "") for a in r.get("assets") or []]
         if f.name in labels or f"`{f.name}`" in (r.get("body") or ""):
             return r
     for r in releases:
         r_song, r_artist = split_song(r.get("name") or "")
-        if core and r_song == core and (not artist or not r_artist or artist == r_artist):
+        if core and normalize_key(r_song) == normalize_key(core) and \
+                (not artist or not r_artist
+                 or normalize_key(artist) == normalize_key(r_artist)):
             return r
     return None
 
@@ -232,10 +247,11 @@ def display_song(f, releases):
     rel = release_for_file(f, releases)
     if rel:
         r_song, r_artist = split_song(rel.get("name") or "")
-        if r_song and (not song or r_song == song):
+        if r_song and (not song
+                       or normalize_key(r_song) == normalize_key(song)):
             song = r_song
-            if not artist:
-                artist = r_artist
+            if not artist or normalize_key(artist) == normalize_key(r_artist):
+                artist = r_artist or artist
     return song, artist
 
 

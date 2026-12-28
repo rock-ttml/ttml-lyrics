@@ -57,6 +57,27 @@ def song_artist(stem):
     return normalize(name), ""
 
 
+def meta_key(path):
+    """TTML 元数据 musicName+artists 身份键：旧文件名只有歌手、
+    新文件歌名歌手齐全时，文件名解析对不上，靠元数据认同一首。
+    歌名与歌手都对上才算（歌手顺序不计、分隔符不计）。"""
+    try:
+        head = path.read_text(encoding="utf-8", errors="ignore")[:8192]
+    except Exception:
+        return None
+    name, artists = "", []
+    for key, val in re.findall(
+            r'<[^>]*meta[^>]*key="(musicName|artists)"[^>]*value="([^"]*)"',
+            head):
+        if key == "musicName" and val.strip():
+            name = val.strip()
+        elif key == "artists" and val.strip() and val.strip() not in artists:
+            artists.append(val.strip())
+    if not name or not artists:
+        return None
+    return (normalize(name), normalize("".join(sorted(artists))))
+
+
 def content_hash(path):
     data = path.read_bytes().lstrip(b"\xef\xbb\xbf").replace(b"\r\n", b"\n").rstrip(b"\n")
     return hashlib.sha256(data).hexdigest()
@@ -76,6 +97,7 @@ def main():
 
     check("同文件名", lambda f: f.name)
     check("同歌名+艺人", lambda f: song_artist(f.stem))
+    check("同歌名+艺人（元数据）", meta_key)
     check("内容完全相同", content_hash)
 
     if not problems:
