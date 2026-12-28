@@ -4,7 +4,7 @@
 
 <h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>58 首逐字歌词 · 点歌名预览注音与翻译</sub><br><a href="https://rock-ttml.github.io/ttml-editor/"><b>🔍 搜索歌词</b></a></p>
+<p align="center"><sub>58 首逐字歌词 · 点歌名预览注音与翻译</sub><br><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><b>🔍 搜索歌词</b></a></p>
 <p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20BEYOND.ttml"><b>海阔天空</b>（替换）&nbsp;·&nbsp;BEYOND</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E5%88%9A%E5%A5%BD%E9%81%87%E8%A7%81%E4%BD%A0%20-%20%E6%9D%8E%E7%8E%89%E5%88%9A.ttml"><b>刚好遇见你</b>（替换）&nbsp;·&nbsp;李玉刚</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20G.E.M.%20%E9%82%93%E7%B4%AB%E6%A3%8B.ttml"><b>海阔天空</b>（替换）&nbsp;·&nbsp;G.E.M.&nbsp;邓紫棋</a></sub></p>
 
 | 歌曲 | 下载 |
