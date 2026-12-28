@@ -4,10 +4,10 @@
 
 <h1 align="center">TTML 歌词库</h1>
 
-<p align="center"><sub>51 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>52 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><b>🔍 搜索歌词</b></a></p>
-<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=Kirari%20-%20%E8%97%A4%E4%BA%95%E9%A3%8E.ttml"><b>Kirari</b> · 藤井风</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%BA%A2%E8%8E%B2%E5%8D%8E%20-%20LiSA.ttml"><b>红莲华</b>（替换） · LiSA</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E8%B5%A4%E3%81%A8%E9%9D%92%20-%20ROTH%20BART%20BARON.ttml"><b>赤と青</b> · ROTH BART BARON</a></sub></p>
+<p align="center"><sub>最近上架　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E5%89%8D%E5%89%8D%E5%89%8D%E4%B8%96%20%28movie%20ver.%29%20-%20RADWIMPS.ttml"><b>前前前世 (movie ver.)</b> · RADWIMPS</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=Kirari%20-%20%E8%97%A4%E4%BA%95%E9%A3%8E.ttml"><b>Kirari</b> · 藤井风</a>　·　<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%BA%A2%E8%8E%B2%E5%8D%8E%20-%20LiSA.ttml"><b>红莲华</b>（替换） · LiSA</a></sub></p>
 
 | 歌曲 | 下载文件 |
 | --- | :---: |
@@ -44,6 +44,7 @@
 | [**不潮不用花钱** · 林俊杰](https://rock-ttml.github.io/ttml-editor/?preview=%E4%B8%8D%E6%BD%AE%E4%B8%8D%E7%94%A8%E8%8A%B1%E9%92%B1%20-%20%E6%9E%97%E4%BF%8A%E6%9D%B0.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E4%B8%8D%E6%BD%AE%E4%B8%8D%E7%94%A8%E8%8A%B1%E9%92%B1%20-%20%E6%9E%97%E4%BF%8A%E6%9D%B0.ttml) |
 | [**兰亭序** · 周杰伦](https://rock-ttml.github.io/ttml-editor/?preview=%E5%85%B0%E4%BA%AD%E5%BA%8F%20-%20%E5%91%A8%E6%9D%B0%E4%BC%A6.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E5%85%B0%E4%BA%AD%E5%BA%8F%20-%20%E5%91%A8%E6%9D%B0%E4%BC%A6.ttml) |
 | [**再会** · Vaundy](https://rock-ttml.github.io/ttml-editor/?preview=%E5%86%8D%E4%BC%9A%20-%20Vaundy.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E5%86%8D%E4%BC%9A%20-%20Vaundy.ttml) |
+| [**前前前世 (movie ver.)** · RADWIMPS](https://rock-ttml.github.io/ttml-editor/?preview=%E5%89%8D%E5%89%8D%E5%89%8D%E4%B8%96%20%28movie%20ver.%29%20-%20RADWIMPS.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E5%89%8D%E5%89%8D%E5%89%8D%E4%B8%96%20%28movie%20ver.%29%20-%20RADWIMPS.ttml) |
 | [**嗵嗵** · DOUDOU](https://rock-ttml.github.io/ttml-editor/?preview=%E5%97%B5%E5%97%B5%20-%20DOUDOU.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E5%97%B5%E5%97%B5%20-%20DOUDOU.ttml) |
 | [**彼女は旅に出る** · 锁那](https://rock-ttml.github.io/ttml-editor/?preview=%E5%BD%BC%E5%A5%B3%E3%81%AF%E6%97%85%E3%81%AB%E5%87%BA%E3%82%8B%20-%20%E9%94%81%E9%82%A3.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E5%BD%BC%E5%A5%B3%E3%81%AF%E6%97%85%E3%81%AB%E5%87%BA%E3%82%8B%20-%20%E9%94%81%E9%82%A3.ttml) |
 | [**情蛊** · 白翎 &amp; 朱强](https://rock-ttml.github.io/ttml-editor/?preview=%E6%83%85%E8%9B%8A%20%5B%E5%88%86%E8%BD%A8%20-%202%E8%BD%A8%5D.ttml) | [下载文件](https://rock-ttml.github.io/ttml-editor/?download=%E6%83%85%E8%9B%8A%20%5B%E5%88%86%E8%BD%A8%20-%202%E8%BD%A8%5D.ttml) |
@@ -66,7 +67,7 @@
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 51 首 · 510 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 52 首 · 520 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
