@@ -13,6 +13,8 @@ name: PR 校验与人工审核后自动合并（仅 TTML）
 # 使用 pull_request_target / pull_request_review 是为了让 fork 贡献的 PR 也能校验与合并：
 # 工作流文件取自 main 分支，且仅在确认全部变更为 .ttml 后才检出 PR 内容，只做静态解析不执行。
 # 合并时用 --match-head-commit 锁定已检查、已批准的提交，避免批准后又被推送新内容。
+# 覆盖已有歌词的 add/add 冲突（fork 新增同名文件、主仓已有）gh pr merge 合不了：
+# 批准后自动把 PR 的 .ttml 覆盖到最新 main 并推送、关闭 PR，发行/感谢照常。
 # 注意：GITHUB_TOKEN 合并产生的 push 不会触发其他工作流，
 # 故合并后显式 workflow_dispatch 补触发发行与 README 统计更新。
 
@@ -239,24 +241,97 @@ jobs:
             exit 0
           fi
           merged=false
-          for attempt in $(seq 1 6); do
-            echo "合并尝试 $attempt/6"
-            if gh pr merge "$PR_NUMBER" --repo "$REPO" --squash --match-head-commit "$HEAD_SHA"; then
+          merge_sha=""
+          # 覆盖已有歌词的 PR 常是 add/add 冲突（fork 新增同名文件、主仓已有），
+          # gh pr merge 永远合不了。先看 mergeable，冲突就直接走覆盖解冲突，
+          # 不再空重试 6 次。
+          mergeable=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json mergeable --jq '.mergeable' || echo UNKNOWN)
+          echo "mergeable: $mergeable"
+          if [ "$mergeable" != "CONFLICTING" ]; then
+            for attempt in $(seq 1 6); do
+              echo "合并尝试 $attempt/6"
+              if gh pr merge "$PR_NUMBER" --repo "$REPO" --squash --match-head-commit "$HEAD_SHA"; then
+                merged=true
+                break
+              fi
+              state=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json state,headRefOid,mergeable --jq '.state + " " + .headRefOid + " " + .mergeable' || true)
+              if [ "${state%% *}" = "MERGED" ]; then
+                merged=true
+                break
+              fi
+              case "$state" in *CONFLICTING*) echo "检测到合并冲突，转覆盖解冲突。"; break;; esac
+              sleep 10
+            done
+          fi
+          if [ "$merged" != "true" ]; then
+            # 覆盖解冲突（已人工批准、已校验全部为 .ttml）：把 PR 的 .ttml
+            # 覆盖到最新 main（PR 版为准，主仓其他改动保留），推送后关闭 PR，
+            # 发行/感谢流程照常按该提交走。head 必须仍是已批准的提交。
+            echo "覆盖解冲突：PR .ttml 覆盖到最新 main"
+            merge_sha=$(python3 - <<'PYEOF'
+          import json, os, subprocess, sys
+          pr, repo, head = os.environ["PR_NUMBER"], os.environ["REPO"], os.environ["HEAD_SHA"]
+          def run(*args, **kw):
+              return subprocess.run(args, check=True, text=True, capture_output=True, **kw)
+          state = run("gh", "pr", "view", pr, "--repo", repo, "--json", "state,headRefOid").stdout
+          info = json.loads(state)
+          if info["state"] != "OPEN" or info["headRefOid"] != head:
+              print("PR 状态/head 已变，停止解冲突", file=sys.stderr); sys.exit(1)
+          out = run("gh", "api", f"repos/{repo}/pulls/{pr}/files?per_page=100", "--paginate").stdout
+          files, dec, idx = [], json.JSONDecoder(), 0
+          while idx < len(out.strip()):
+              while idx < len(out) and out[idx].isspace(): idx += 1
+              if idx >= len(out.strip()): break
+              page, idx = dec.raw_decode(out, idx); files.extend(page)
+          if not files or not all(f["filename"].endswith(".ttml") for f in files):
+              print("非纯 .ttml 变更，不自动解冲突", file=sys.stderr); sys.exit(1)
+          work = "/tmp/resolve-main"
+          subprocess.run(["rm", "-rf", work], check=True)
+          run("gh", "repo", "clone", repo, work, "--", "--quiet")
+          def git(*args, **kw):
+              return run("git", "-C", work, *args, **kw)
+          git("config", "user.name", "github-actions[bot]")
+          git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+          git("fetch", "--quiet", "origin", f"pull/{pr}/head:pr-head")
+          if git("rev-parse", "pr-head").stdout.strip() != head:
+              print("PR head 与已批准提交不一致", file=sys.stderr); sys.exit(1)
+          for attempt in range(3):
+              git("checkout", "--quiet", "-B", "main", "origin/main")
+              for f in files:
+                  name, st = f["filename"], f["status"]
+                  if st == "removed":
+                      subprocess.run(["git", "-C", work, "rm", "-q", "--ignore-unmatch", "--", name], check=True)
+                  else:
+                      data = subprocess.run(["git", "-C", work, "show", f"pr-head:{name}"],
+                                            check=True, capture_output=True).stdout
+                      dest = os.path.join(work, name)
+                      os.makedirs(os.path.dirname(dest) or work, exist_ok=True)
+                      with open(dest, "wb") as fh: fh.write(data)
+                      git("add", "--", name)
+              if subprocess.run(["git", "-C", work, "diff", "--cached", "--quiet"]).returncode == 0:
+                  print(git("rev-parse", "HEAD").stdout.strip()); sys.exit(0)
+              git("commit", "--quiet", "-m", f"贡献歌词覆盖合并 #{pr}（自动解 add/add 冲突）")
+              push = subprocess.run(["git", "-C", work, "push", "--quiet", "origin", "main"],
+                                    text=True, capture_output=True)
+              if push.returncode == 0:
+                  print(git("rev-parse", "HEAD").stdout.strip()); sys.exit(0)
+              print(f"推送被拒（main 又更新），重试 {attempt + 1}/3", file=sys.stderr)
+              git("fetch", "--quiet", "origin", "main")
+          print("覆盖解冲突推送失败", file=sys.stderr); sys.exit(1)
+          PYEOF
+          )
+            if [ -n "$merge_sha" ]; then
+              gh pr close "$PR_NUMBER" --repo "$REPO" --comment "覆盖冲突已自动解决：本 PR 的歌词已覆盖合并到 main（提交 $merge_sha），发行版将自动发布。" || echo "::warning::关闭已解冲突 PR 失败"
               merged=true
-              break
             fi
-            state=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json state,headRefOid --jq '.state + " " + .headRefOid' || true)
-            if [ "${state%% *}" = "MERGED" ]; then
-              merged=true
-              break
-            fi
-            sleep 10
-          done
+          fi
           if [ "$merged" != "true" ]; then
             echo "::error::自动合并失败，请人工处理。"
             exit 1
           fi
-          merge_sha=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json mergeCommit --jq '.mergeCommit.oid')
+          if [ -z "$merge_sha" ]; then
+            merge_sha=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json mergeCommit --jq '.mergeCommit.oid')
+          fi
           echo "合并提交: $merge_sha"
           # GITHUB_TOKEN 合并不会触发 push 工作流，显式补触发发行与 README 更新。
           gh workflow run release-lyrics.yml --repo "$REPO" --ref main -f target="$merge_sha" || echo "::warning::补触发 release-lyrics.yml 失败，请手动触发"
