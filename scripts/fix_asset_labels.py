@@ -724,10 +724,21 @@ def build_body(title, song, artist, target_file, contributor, sources,
         pass
     # 覆盖贡献者（去重、保序），感谢段一并致谢
     ow_who = []
+    ow_latest = ""
     for ln in keep_overwrite:
         m = re.search(r"覆盖贡献者\s*@([A-Za-z0-9][A-Za-z0-9-]*)", ln)
-        if m and ("@" + m.group(1)) not in ow_who:
-            ow_who.append("@" + m.group(1))
+        if m:
+            ow_latest = "@" + m.group(1)
+            if ow_latest not in ow_who:
+                ow_who.append(ow_latest)
+    # 替换合并换文案：已有覆盖记录就不再写「首次发布」打头，
+    # 改明说已替换更新及最近一次替换的贡献者；首次发布者仍在
+    # 表格「首次发布」行保留，不被覆盖贡献者顶替。
+    if keep_overwrite:
+        quote = "> TTML 逐字歌词 · 已替换更新" + (
+            f"（覆盖贡献者 {ow_latest}）" if ow_latest else "")
+    else:
+        quote = "> TTML 逐字歌词" + (f" · 首次发布歌词 {who}" if who else "")
     lines = [
         # 新 logo（蓝底 TTML Editor）即组织头像，换头像此处自动跟随
         '<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/">'
@@ -737,7 +748,7 @@ def build_body(title, song, artist, target_file, contributor, sources,
         "",
         f"## 🎵 {md_escape(title)}",
         "",
-        "> TTML 逐字歌词" + (f" · 首次发布歌词 {who}" if who else ""),
+        quote,
         "",
         "| 项目 | 内容 |",
         "| --- | --- |",
@@ -752,6 +763,8 @@ def build_body(title, song, artist, target_file, contributor, sources,
         lines.append(size_row.rstrip("\n"))
     if who:
         lines.append(f"| 🙌 首次发布 | {who} |")
+    if keep_overwrite and ow_latest:
+        lines.append(f"| 🔄 替换更新 | {ow_latest}（最近一次） |")
     _times = [t for t in (_line_time(ln) for ln in keep_overwrite) if t]
     if _times:
         lines.append("| 🕘 最近修改 | "
@@ -776,9 +789,9 @@ def build_body(title, song, artist, target_file, contributor, sources,
         thanks.append(f"感谢 {who} 首次发布这首歌词")
     others = [w for w in ow_who if w != who]
     if others:
-        thanks.append("感谢 " + "、".join(others) + " 覆盖更新、完善这首歌词")
+        thanks.append("感谢 " + "、".join(others) + " 替换更新、完善这首歌词")
     elif who.startswith("@") and ow_who:
-        thanks.append(f"也感谢 {who} 后续覆盖更新")
+        thanks.append(f"也感谢 {who} 后续替换更新")
     if thanks:
         lines += ["", "> 💖 **感谢投稿人**　" + "；".join(thanks)
                   + "。每一份投稿，都让曲库更完整一点，谢谢你们。"]
