@@ -743,7 +743,7 @@ def build_body(title, song, artist, target_file, contributor, sources,
         # 发行说明顶部 SVG 卡片（圆角 logo 内嵌），仓库内 assets/release-card.svg
         '<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/">'
         '<img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/'
-        'main/assets/release-card.svg" width="640" '
+        'main/assets/release-card.svg?v=2" width="640" '
         'alt="TTML 修改"></a></p>',
         "",
         f"## 🎵 {md_escape(title)}",
