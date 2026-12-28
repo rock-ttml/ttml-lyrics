@@ -730,9 +730,10 @@ def build_body(title, song, artist, target_file, contributor, sources,
             ow_who.append("@" + m.group(1))
     lines = [
         # 新 logo（蓝底 TTML Editor）即组织头像，换头像此处自动跟随
-        '<p align="center"><img src="https://avatars.githubusercontent.com/'
+        '<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/">'
+        '<img src="https://avatars.githubusercontent.com/'
         'u/374151305?v=4&s=256" width="72" '
-        'alt="TTML 修改"></p>',
+        'alt="TTML 修改"></a></p>',
         "",
         f"## 🎵 {md_escape(title)}",
         "",
