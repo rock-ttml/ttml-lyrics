@@ -26,6 +26,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
   actions: write
 
 concurrency:
@@ -139,6 +140,31 @@ jobs:
               with open(summary, "a", encoding="utf-8") as fh:
                   fh.write(f"\nTTML 格式校验通过：{len(changed)} 个文件。\n")
           PY
+
+      # 打标签脚本只从 main 稀疏检出，不执行 fork 里的代码，也不带入歌词文件污染查重
+      - name: 检出打标签脚本（main）
+        if: steps.check.outputs.eligible == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: .base-labels
+          sparse-checkout: scripts/pr_labels.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: 自动打标签（语言/逐字/注音/翻译）
+        if: steps.check.outputs.eligible == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          # 任意语言都打「语言：X」，另有逐字/注音/翻译/多语言翻译/歌词提交/歌词补正；
+          # 缺失标签由脚本自动创建。打标签失败只警告，不阻断审核与合并。
+          mapfile -t files < <(gh api "repos/$REPO/pulls/$PR_NUMBER/files?per_page=100" --paginate --jq '.[] | select(.status != "removed") | .filename')
+          status=$(gh api "repos/$REPO/pulls/$PR_NUMBER/files?per_page=100" --paginate --jq '[.[] | select(.status == "added")] | if length > 0 then "added" else "modified" end' | head -1)
+          python3 .base-labels/scripts/pr_labels.py --apply --repo "$REPO" --pr "$PR_NUMBER" --status "$status" "${files[@]}" \
+            || echo "::warning::自动打标签失败，不影响审核合并"
 
       - name: 检查人工审核是否已通过当前提交
         if: steps.check.outputs.eligible == 'true'
@@ -495,5 +521,21 @@ jobs:
                 ) ;;
             esac
           fi
+          # 替换合并换文案：改了已有 .ttml（modified/removed/renamed），
+          # 或同歌发行版在本次 PR 创建前就已存在（新增文件名覆盖旧歌，
+          # 如知我 PR #12），都算替换更新，不再说「发行版正在自动发布」。
+          is_replace=false
+          if gh api "repos/$REPO/pulls/$PR_NUMBER/files?per_page=100" --paginate --jq '.[] | select(.filename | endswith(".ttml")) | .status' 2>/dev/null | grep -Eq '^(modified|removed|renamed|changed)$'; then
+            is_replace=true
+          elif [ -n "$song_name" ] && [ "$song_name" != "歌词" ]; then
+            pr_created=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json createdAt --jq '.createdAt' 2>/dev/null || true)
+            if [ -n "$pr_created" ] && gh api "repos/$REPO/releases?per_page=100" --paginate --jq '.[] | [.name, .created_at] | @tsv' 2>/dev/null | SONG="$song" PR_CREATED="$pr_created" python3 -c 'import os,sys,unicodedata; norm=lambda s:"".join(c for c in unicodedata.normalize("NFKC",s or "").lower() if c.isalnum()); song=norm(os.environ.get("SONG")); created=os.environ.get("PR_CREATED",""); sys.exit(0 if song and any(norm(n)==song and t<created for n,t in (ln.rstrip("\n").split("\t",1) for ln in sys.stdin if "\t" in ln)) else 1)'; then
+              is_replace=true
+            fi
+          fi
           thanks_line="${thanks[$RANDOM % ${#thanks[@]}]}"
-          gh pr comment "$PR_NUMBER" --repo "$REPO" --body "@$author 🎉 感谢您投稿的《$song》已审核通过！$thanks_line 发行版正在自动发布：https://github.com/$REPO/releases" || echo "::warning::审核通过通知评论失败"
+          if [ "$is_replace" = "true" ]; then
+            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg" width="640" alt="感谢投稿"></a></p><br><br>@$author 🔄 感谢您投稿的《$song》已审核通过，并已替换更新原歌词！$thanks_line 发行版已同步更新：https://github.com/$REPO/releases" || echo "::warning::审核通过通知评论失败"
+          else
+            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg" width="640" alt="感谢投稿"></a></p><br><br>@$author 🎉 感谢您投稿的《$song》已审核通过！$thanks_line 发行版正在自动发布：https://github.com/$REPO/releases" || echo "::warning::审核通过通知评论失败"
+          fi

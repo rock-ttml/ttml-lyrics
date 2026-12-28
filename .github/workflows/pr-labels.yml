@@ -1,0 +1,44 @@
+name: PR 自动标签
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+
+      - name: 按歌词内容打标签
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pr-ttml
+          status=""
+          i=0
+          gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}/files" --paginate \
+            --jq '.[] | select(.filename | endswith(".ttml")) | [.status, .raw_url] | @tsv' \
+          | while IFS=$'\t' read -r st url; do
+              [ "$st" = "removed" ] && continue
+              i=$((i+1))
+              curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" "$url" \
+                -o "/tmp/pr-ttml/${i}.ttml" || true
+              echo "$st" > "/tmp/pr-ttml/${i}.status"
+            done
+          ls /tmp/pr-ttml/*.ttml >/dev/null 2>&1 || { echo "无 .ttml 文件，跳过"; exit 0; }
+          if grep -qx added /tmp/pr-ttml/*.status; then status=added;
+          elif grep -qx modified /tmp/pr-ttml/*.status; then status=modified; fi
+          python3 scripts/pr_labels.py --apply --repo "${GITHUB_REPOSITORY}" \
+            --pr "${PR}" ${status:+--status "$status"} /tmp/pr-ttml/*.ttml
