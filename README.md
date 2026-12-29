@@ -4,9 +4,9 @@
 
 <h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>61 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>63 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a></p>
-<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%B4%AB%E8%8D%86%E8%8A%B1%E7%9B%9B%E5%BC%80%20-%20%E6%9D%8E%E8%8D%A3%E6%B5%A9%20%E6%A2%81%E5%92%8F%E7%90%AA.ttml"><b>紫荆花盛开</b>&nbsp;·&nbsp;李荣浩&nbsp;梁咏琪</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%8C%87%E7%BA%B9%20-%20%E6%9D%9C%E5%AE%A3%E8%BE%BE.ttml"><b>指纹</b>&nbsp;·&nbsp;杜宣达</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Hold%20On%20-%20Fadi.ttml"><b>Hold&nbsp;On</b>&nbsp;·&nbsp;Fadi</a></sub></p>
+<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Not%20Angry%20-%20Chris%20James.ttml"><b>Not&nbsp;Angry</b>&nbsp;·&nbsp;Chris&nbsp;James</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Smile%20-%20Dami%20Im.ttml"><b>Smile</b>&nbsp;·&nbsp;Dami&nbsp;Im</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%B4%AB%E8%8D%86%E8%8A%B1%E7%9B%9B%E5%BC%80%20-%20%E6%9D%8E%E8%8D%A3%E6%B5%A9%20%E6%A2%81%E5%92%8F%E7%90%AA.ttml"><b>紫荆花盛开</b>&nbsp;·&nbsp;李荣浩&nbsp;梁咏琪</a></sub></p>
 
 | 歌曲 | 下载 |
 | --- | :---: |
@@ -26,11 +26,13 @@
 | [**mabataki**](https://rock-ttml.github.io/ttml-editor/?preview=mabataki%20-%20Vaundy.ttml)<br><sub>Vaundy</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=mabataki%20-%20Vaundy.ttml) |
 | [**May I**](https://rock-ttml.github.io/ttml-editor/?preview=May%20I%20-%20%E9%99%88%E4%BA%A6%E6%B4%BA%40%E9%99%88%E4%BA%A6%E6%B4%BA%E6%9F%8F%E9%B9%BF.ttml)<br><sub>陈亦洺@陈亦洺柏鹿</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=May%20I%20-%20%E9%99%88%E4%BA%A6%E6%B4%BA%40%E9%99%88%E4%BA%A6%E6%B4%BA%E6%9F%8F%E9%B9%BF.ttml) |
 | [**Moshi Moshi (feat. 百足)**](https://rock-ttml.github.io/ttml-editor/?preview=Moshi%20Moshi%20%28feat.%20%E7%99%BE%E8%B6%B3%29%20-%20Nozomi%20Kitay%3BGAL%20D.ttml)<br><sub>Nozomi Kitay &amp; GAL D</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Moshi%20Moshi%20%28feat.%20%E7%99%BE%E8%B6%B3%29%20-%20Nozomi%20Kitay%3BGAL%20D.ttml) |
+| [**Not Angry**](https://rock-ttml.github.io/ttml-editor/?preview=Not%20Angry%20-%20Chris%20James.ttml)<br><sub>Chris James</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Not%20Angry%20-%20Chris%20James.ttml) |
 | [**Numb Little Bug**](https://rock-ttml.github.io/ttml-editor/?preview=Numb%20Little%20Bug%20-%20Em%20Beihold.ttml)<br><sub>Em Beihold</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Numb%20Little%20Bug%20-%20Em%20Beihold.ttml) |
 | [**One Last Kiss**](https://rock-ttml.github.io/ttml-editor/?preview=One%20Last%20Kiss%20-%20%E5%AE%87%E5%A4%9A%E7%94%B0%E3%83%92%E3%82%AB%E3%83%AB.ttml)<br><sub>宇多田ヒカル</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=One%20Last%20Kiss%20-%20%E5%AE%87%E5%A4%9A%E7%94%B0%E3%83%92%E3%82%AB%E3%83%AB.ttml) |
 | [**Reminder (Explicit)**](https://rock-ttml.github.io/ttml-editor/?preview=Reminder%20%28Explicit%29%20-%20The%20Weeknd.ttml)<br><sub>The Weeknd</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Reminder%20%28Explicit%29%20-%20The%20Weeknd.ttml) |
 | [**SAKURA**](https://rock-ttml.github.io/ttml-editor/?preview=SAKURA%20-%20%E3%81%84%E3%81%8D%E3%82%82%E3%81%AE%E3%81%8C%E3%81%8B%E3%82%8A.ttml)<br><sub>いきものがかり</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=SAKURA%20-%20%E3%81%84%E3%81%8D%E3%82%82%E3%81%AE%E3%81%8C%E3%81%8B%E3%82%8A.ttml) |
 | [**secret base～君がくれたもの～ (10 years after Ver.)**](https://rock-ttml.github.io/ttml-editor/?preview=secret%20base%EF%BD%9E%E5%90%9B%E3%81%8C%E3%81%8F%E3%82%8C%E3%81%9F%E3%82%82%E3%81%AE%EF%BD%9E%20%2810%20years%20after%20Ver.%29%20-%20%E8%8C%85%E9%87%8E%E7%88%B1%E8%A1%A3%20%E6%88%B8%E6%9D%BE%E9%81%A5%20%E6%97%A9%E8%A7%81%E6%B2%99%E7%BB%87.ttml)<br><sub>茅野爱衣 戸松遥 早见沙织</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=secret%20base%EF%BD%9E%E5%90%9B%E3%81%8C%E3%81%8F%E3%82%8C%E3%81%9F%E3%82%82%E3%81%AE%EF%BD%9E%20%2810%20years%20after%20Ver.%29%20-%20%E8%8C%85%E9%87%8E%E7%88%B1%E8%A1%A3%20%E6%88%B8%E6%9D%BE%E9%81%A5%20%E6%97%A9%E8%A7%81%E6%B2%99%E7%BB%87.ttml) |
+| [**Smile**](https://rock-ttml.github.io/ttml-editor/?preview=Smile%20-%20Dami%20Im.ttml)<br><sub>Dami Im</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Smile%20-%20Dami%20Im.ttml) |
 | [**Suzume (feat. Toaka)**](https://rock-ttml.github.io/ttml-editor/?preview=Suzume%20%28feat.%20Toaka%29%20-%20RADWIMPS.ttml)<br><sub>RADWIMPS</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Suzume%20%28feat.%20Toaka%29%20-%20RADWIMPS.ttml) |
 | [**this is what winter feels like**](https://rock-ttml.github.io/ttml-editor/?preview=this%20is%20what%20winter%20feels%20like%20-%20JVKE.ttml)<br><sub>JVKE</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=this%20is%20what%20winter%20feels%20like%20-%20JVKE.ttml) |
 | [**Trouble Maker**](https://rock-ttml.github.io/ttml-editor/?preview=Trouble%20Maker%20-%20Trouble%20Maker.ttml)<br><sub>Trouble Maker</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Trouble%20Maker%20-%20Trouble%20Maker.ttml) |
@@ -75,7 +77,7 @@
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 61 首 · 610 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 62 首 · 620 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
