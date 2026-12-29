@@ -4,9 +4,9 @@
 
 <h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>63 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>66 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a></p>
-<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Not%20Angry%20-%20Chris%20James.ttml"><b>Not&nbsp;Angry</b>&nbsp;·&nbsp;Chris&nbsp;James</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Smile%20-%20Dami%20Im.ttml"><b>Smile</b>&nbsp;·&nbsp;Dami&nbsp;Im</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%B4%AB%E8%8D%86%E8%8A%B1%E7%9B%9B%E5%BC%80%20-%20%E6%9D%8E%E8%8D%A3%E6%B5%A9%20%E6%A2%81%E5%92%8F%E7%90%AA.ttml"><b>紫荆花盛开</b>&nbsp;·&nbsp;李荣浩&nbsp;梁咏琪</a></sub></p>
+<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%AC%A2%E5%96%9C%E5%B0%B1%E5%A5%BD%20-%20%E9%99%88%E9%9B%B7.ttml"><b>欢喜就好</b>&nbsp;·&nbsp;陈雷</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Gameboy%20-%20KATSEYE.ttml"><b>Gameboy</b>&nbsp;·&nbsp;KATSEYE</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Dive%20Back%20In%20Time%20-%20%E7%99%BD%E9%B2%A8JAWS.ttml"><b>Dive&nbsp;Back&nbsp;In&nbsp;Time</b>&nbsp;·&nbsp;白鲨JAWS</a></sub></p>
 
 | 歌曲 | 下载 |
 | --- | :---: |
@@ -16,7 +16,9 @@
 | [**Dancing With Your Ghost**](https://rock-ttml.github.io/ttml-editor/?preview=Dancing%20With%20Your%20Ghost%20-%20Sasha%20Alex%20Sloan.ttml)<br><sub>Sasha Alex Sloan</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Dancing%20With%20Your%20Ghost%20-%20Sasha%20Alex%20Sloan.ttml) |
 | [**Deja Vu**](https://rock-ttml.github.io/ttml-editor/?preview=Deja%20Vu%20-%20Dave%20Rodgers.ttml)<br><sub>Dave Rodgers</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Deja%20Vu%20-%20Dave%20Rodgers.ttml) |
 | [**Despacito (Remix)**](https://rock-ttml.github.io/ttml-editor/?preview=Despacito%20%28Remix%29%20-%20Luis%20Fonsi%20Daddy%20Yankee%20Justin%20Bieber.ttml)<br><sub>Luis Fonsi Daddy Yankee Justin Bieber</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Despacito%20%28Remix%29%20-%20Luis%20Fonsi%20Daddy%20Yankee%20Justin%20Bieber.ttml) |
+| [**Dive Back In Time**](https://rock-ttml.github.io/ttml-editor/?preview=Dive%20Back%20In%20Time%20-%20%E7%99%BD%E9%B2%A8JAWS.ttml)<br><sub>白鲨JAWS</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Dive%20Back%20In%20Time%20-%20%E7%99%BD%E9%B2%A8JAWS.ttml) |
 | [**Flamingo**](https://rock-ttml.github.io/ttml-editor/?preview=Flamingo%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml)<br><sub>米津玄师</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Flamingo%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) |
+| [**Gameboy**](https://rock-ttml.github.io/ttml-editor/?preview=Gameboy%20-%20KATSEYE.ttml)<br><sub>KATSEYE</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Gameboy%20-%20KATSEYE.ttml) |
 | [**golden hour**](https://rock-ttml.github.io/ttml-editor/?preview=golden%20hour%20-%20JVKE.ttml)<br><sub>JVKE</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=golden%20hour%20-%20JVKE.ttml) |
 | [**Hold On**](https://rock-ttml.github.io/ttml-editor/?preview=Hold%20On%20-%20Fadi.ttml)<br><sub>Fadi</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Hold%20On%20-%20Fadi.ttml) |
 | [**Kirari**](https://rock-ttml.github.io/ttml-editor/?preview=Kirari%20-%20%E8%97%A4%E4%BA%95%E9%A3%8E.ttml)<br><sub>藤井风</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Kirari%20-%20%E8%97%A4%E4%BA%95%E9%A3%8E.ttml) |
@@ -61,6 +63,7 @@
 | [**晚夜微雨问海棠**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%99%9A%E5%A4%9C%E5%BE%AE%E9%9B%A8%E9%97%AE%E6%B5%B7%E6%A3%A0%20-%20%E9%95%9C%E4%BA%88%E6%AD%8C%20%E9%99%88%E4%BA%A6%E6%B4%BA%20%E5%96%A7%E7%AC%91.ttml)<br><sub>镜予歌 陈亦洺 喧笑</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%99%9A%E5%A4%9C%E5%BE%AE%E9%9B%A8%E9%97%AE%E6%B5%B7%E6%A3%A0%20-%20%E9%95%9C%E4%BA%88%E6%AD%8C%20%E9%99%88%E4%BA%A6%E6%B4%BA%20%E5%96%A7%E7%AC%91.ttml) |
 | [**极楽浄土**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%9E%81%E6%A5%BD%E6%B5%84%E5%9C%9F%20-%20GARNiDELiA.ttml)<br><sub>GARNiDELiA</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%9E%81%E6%A5%BD%E6%B5%84%E5%9C%9F%20-%20GARNiDELiA.ttml) |
 | [**森罗清浄事祓**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%A3%AE%E7%BD%97%E6%B8%85%E6%B5%84%E4%BA%8B%E7%A5%93%20-%20%E5%BF%97%E6%96%B9%E3%81%82%E3%81%8D%E3%81%93.ttml)<br><sub>志方あきこ</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%A3%AE%E7%BD%97%E6%B8%85%E6%B5%84%E4%BA%8B%E7%A5%93%20-%20%E5%BF%97%E6%96%B9%E3%81%82%E3%81%8D%E3%81%93.ttml) |
+| [**欢喜就好**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%AC%A2%E5%96%9C%E5%B0%B1%E5%A5%BD%20-%20%E9%99%88%E9%9B%B7.ttml)<br><sub>陈雷</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%AC%A2%E5%96%9C%E5%B0%B1%E5%A5%BD%20-%20%E9%99%88%E9%9B%B7.ttml) |
 | [**海阔天空**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20BEYOND.ttml)<br><sub>BEYOND</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20BEYOND.ttml) |
 | [**海阔天空**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20G.E.M.%20%E9%82%93%E7%B4%AB%E6%A3%8B.ttml)<br><sub>G.E.M. 邓紫棋</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20G.E.M.%20%E9%82%93%E7%B4%AB%E6%A3%8B.ttml) |
 | [**生きていたんだよな**](https://rock-ttml.github.io/ttml-editor/?preview=%E7%94%9F%E3%81%8D%E3%81%A6%E3%81%84%E3%81%9F%E3%82%93%E3%81%A0%E3%82%88%E3%81%AA%20-%20%E3%81%82%E3%81%84%E3%81%BF%E3%82%87%E3%82%93.ttml)<br><sub>あいみょん</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E7%94%9F%E3%81%8D%E3%81%A6%E3%81%84%E3%81%9F%E3%82%93%E3%81%A0%E3%82%88%E3%81%AA%20-%20%E3%81%82%E3%81%84%E3%81%BF%E3%82%87%E3%82%93.ttml) |
@@ -77,7 +80,7 @@
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 63 首 · 630 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 65 首 · 650 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
