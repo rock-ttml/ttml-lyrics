@@ -663,7 +663,7 @@ jobs:
               _labels = labels_row(path, status or "A")
               if _labels:
                   rows.append(_labels)
-              return f"""<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/release-card.svg?v=2" width="640" alt="TTML 修改"></a></p>
+              return f"""<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/release-card.png" width="640" alt="TTML 修改"></a></p>
 
           ## 🎵 {md_escape(name)}
 
