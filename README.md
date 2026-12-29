@@ -4,9 +4,9 @@
 
 <h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>70 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>71 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a></p>
-<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Plain%20Jane%20%28Remix%29%20-%20A%24AP%20Ferg%20Nicki%20Minaj.ttml"><b>Plain&nbsp;Jane&nbsp;(Remix)</b>&nbsp;·&nbsp;A$AP&nbsp;Ferg&nbsp;Nicki&nbsp;Minaj</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=H%C3%A5ll%20om%20mig%20-%20Nanne.ttml"><b>Håll&nbsp;om&nbsp;mig</b>（替换）&nbsp;·&nbsp;Nanne</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%EC%B2%AB%20%EB%88%88%20%28%E5%88%9D%E9%9B%AA%29%20-%20EXO.ttml"><b>첫&nbsp;눈&nbsp;(初雪)</b>（替换）&nbsp;·&nbsp;EXO</a></sub></p>
+<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%9F%90%E4%B8%80%E7%9E%AC%E9%97%B4%20-%20%E5%A4%A7%E7%86%8Ax%20DS.ttml"><b>某一瞬间</b>&nbsp;·&nbsp;大熊x&nbsp;DS</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Plain%20Jane%20%28Remix%29%20-%20A%24AP%20Ferg%20Nicki%20Minaj.ttml"><b>Plain&nbsp;Jane&nbsp;(Remix)</b>&nbsp;·&nbsp;A$AP&nbsp;Ferg&nbsp;Nicki&nbsp;Minaj</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=H%C3%A5ll%20om%20mig%20-%20Nanne.ttml"><b>Håll&nbsp;om&nbsp;mig</b>（替换）&nbsp;·&nbsp;Nanne</a></sub></p>
 
 | 歌曲 | 下载 |
 | --- | :---: |
@@ -65,6 +65,7 @@
 | [**春风十里报新年**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%98%A5%E9%A3%8E%E5%8D%81%E9%87%8C%E6%8A%A5%E6%96%B0%E5%B9%B4%20-%20%E6%8E%A5%E4%B8%AA%E5%90%BB%EF%BC%8C%E5%BC%80%E4%B8%80%E6%9E%AA%20%E7%81%AB%E9%B8%A1%20%E5%90%95%E5%8F%A3%E5%8F%A3%20Lambert%E5%87%8C%E6%9D%B0%20%E6%9D%A8%E8%83%96%E9%9B%A8.ttml)<br><sub>接个吻，开一枪 火鸡 吕口口 Lambert凌杰 杨胖雨</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%98%A5%E9%A3%8E%E5%8D%81%E9%87%8C%E6%8A%A5%E6%96%B0%E5%B9%B4%20-%20%E6%8E%A5%E4%B8%AA%E5%90%BB%EF%BC%8C%E5%BC%80%E4%B8%80%E6%9E%AA%20%E7%81%AB%E9%B8%A1%20%E5%90%95%E5%8F%A3%E5%8F%A3%20Lambert%E5%87%8C%E6%9D%B0%20%E6%9D%A8%E8%83%96%E9%9B%A8.ttml) |
 | [**晚夜微雨问海棠**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%99%9A%E5%A4%9C%E5%BE%AE%E9%9B%A8%E9%97%AE%E6%B5%B7%E6%A3%A0%20-%20%E9%95%9C%E4%BA%88%E6%AD%8C%20%E9%99%88%E4%BA%A6%E6%B4%BA%20%E5%96%A7%E7%AC%91.ttml)<br><sub>镜予歌 陈亦洺 喧笑</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%99%9A%E5%A4%9C%E5%BE%AE%E9%9B%A8%E9%97%AE%E6%B5%B7%E6%A3%A0%20-%20%E9%95%9C%E4%BA%88%E6%AD%8C%20%E9%99%88%E4%BA%A6%E6%B4%BA%20%E5%96%A7%E7%AC%91.ttml) |
 | [**极楽浄土**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%9E%81%E6%A5%BD%E6%B5%84%E5%9C%9F%20-%20GARNiDELiA.ttml)<br><sub>GARNiDELiA</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%9E%81%E6%A5%BD%E6%B5%84%E5%9C%9F%20-%20GARNiDELiA.ttml) |
+| [**某一瞬间**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%9F%90%E4%B8%80%E7%9E%AC%E9%97%B4%20-%20%E5%A4%A7%E7%86%8Ax%20DS.ttml)<br><sub>大熊x DS</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%9F%90%E4%B8%80%E7%9E%AC%E9%97%B4%20-%20%E5%A4%A7%E7%86%8Ax%20DS.ttml) |
 | [**森罗清浄事祓**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%A3%AE%E7%BD%97%E6%B8%85%E6%B5%84%E4%BA%8B%E7%A5%93%20-%20%E5%BF%97%E6%96%B9%E3%81%82%E3%81%8D%E3%81%93.ttml)<br><sub>志方あきこ</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%A3%AE%E7%BD%97%E6%B8%85%E6%B5%84%E4%BA%8B%E7%A5%93%20-%20%E5%BF%97%E6%96%B9%E3%81%82%E3%81%8D%E3%81%93.ttml) |
 | [**欢喜就好**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%AC%A2%E5%96%9C%E5%B0%B1%E5%A5%BD%20-%20%E9%99%88%E9%9B%B7.ttml)<br><sub>陈雷</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%AC%A2%E5%96%9C%E5%B0%B1%E5%A5%BD%20-%20%E9%99%88%E9%9B%B7.ttml) |
 | [**海阔天空**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20BEYOND.ttml)<br><sub>BEYOND</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20BEYOND.ttml) |
@@ -84,7 +85,7 @@
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 69 首 · 690 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 70 首 · 700 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
