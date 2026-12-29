@@ -4,8 +4,8 @@
 
 <h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>59 首逐字歌词 · 点歌名预览注音与翻译</sub><br><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><b>🔍 搜索歌词</b></a></p>
-<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Hold%20On%20-%20Fadi.ttml"><b>Hold&nbsp;On</b>&nbsp;·&nbsp;Fadi</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20BEYOND.ttml"><b>海阔天空</b>（替换）&nbsp;·&nbsp;BEYOND</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E5%88%9A%E5%A5%BD%E9%81%87%E8%A7%81%E4%BD%A0%20-%20%E6%9D%8E%E7%8E%89%E5%88%9A.ttml"><b>刚好遇见你</b>（替换）&nbsp;·&nbsp;李玉刚</a></sub></p>
+<p align="center"><sub>60 首逐字歌词 · 点歌名预览注音与翻译</sub><br><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><b>🔍 搜索歌词</b></a></p>
+<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%8C%87%E7%BA%B9%20-%20%E6%9D%9C%E5%AE%A3%E8%BE%BE.ttml"><b>指纹</b>&nbsp;·&nbsp;杜宣达</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Hold%20On%20-%20Fadi.ttml"><b>Hold&nbsp;On</b>&nbsp;·&nbsp;Fadi</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20BEYOND.ttml"><b>海阔天空</b>（替换）&nbsp;·&nbsp;BEYOND</a></sub></p>
 
 | 歌曲 | 下载 |
 | --- | :---: |
@@ -50,6 +50,7 @@
 | [**彼女は旅に出る**](https://rock-ttml.github.io/ttml-editor/?preview=%E5%BD%BC%E5%A5%B3%E3%81%AF%E6%97%85%E3%81%AB%E5%87%BA%E3%82%8B%20-%20%E9%94%81%E9%82%A3.ttml)<br><sub>锁那</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E5%BD%BC%E5%A5%B3%E3%81%AF%E6%97%85%E3%81%AB%E5%87%BA%E3%82%8B%20-%20%E9%94%81%E9%82%A3.ttml) |
 | [**情蛊**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%83%85%E8%9B%8A%20%5B%E5%88%86%E8%BD%A8%20-%202%E8%BD%A8%5D.ttml)<br><sub>白翎 &amp; 朱强</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%83%85%E8%9B%8A%20%5B%E5%88%86%E8%BD%A8%20-%202%E8%BD%A8%5D.ttml) |
 | [**打上花火**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%89%93%E4%B8%8A%E8%8A%B1%E7%81%AB%20-%20DAOKO%20%26%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB.ttml)<br><sub>DAOKO &amp; 米津玄師</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%89%93%E4%B8%8A%E8%8A%B1%E7%81%AB%20-%20DAOKO%20%26%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB.ttml) |
+| [**指纹**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%8C%87%E7%BA%B9%20-%20%E6%9D%9C%E5%AE%A3%E8%BE%BE.ttml)<br><sub>杜宣达</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%8C%87%E7%BA%B9%20-%20%E6%9D%9C%E5%AE%A3%E8%BE%BE.ttml) |
 | [**春が灯り - When Spring Glows**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%98%A5%E3%81%8C%E7%81%AF%E3%82%8A%20-%20When%20Spring%20Glows%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB.ttml)<br><sub>米津玄師</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%98%A5%E3%81%8C%E7%81%AF%E3%82%8A%20-%20When%20Spring%20Glows%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB.ttml) |
 | [**春娇与志明**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%98%A5%E5%A8%87%E4%B8%8E%E5%BF%97%E6%98%8E%20-%20%E8%A1%97%E9%81%93%E5%8A%9EGDC%20%E6%AC%A7%E9%98%B3%E8%80%80%E8%8E%B9.ttml)<br><sub>街道办GDC 欧阳耀莹</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%98%A5%E5%A8%87%E4%B8%8E%E5%BF%97%E6%98%8E%20-%20%E8%A1%97%E9%81%93%E5%8A%9EGDC%20%E6%AC%A7%E9%98%B3%E8%80%80%E8%8E%B9.ttml) |
 | [**春雷**](https://rock-ttml.github.io/ttml-editor/?preview=%E6%98%A5%E9%9B%B7%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml)<br><sub>米津玄师</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E6%98%A5%E9%9B%B7%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) |
@@ -72,7 +73,7 @@
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 58 首 · 580 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 60 首 · 600 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
