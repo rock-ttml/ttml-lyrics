@@ -4,8 +4,8 @@
 
 <h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>58 首逐字歌词 · 点歌名预览注音与翻译</sub><br><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><b>🔍 搜索歌词</b></a></p>
-<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20BEYOND.ttml"><b>海阔天空</b>（替换）&nbsp;·&nbsp;BEYOND</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E5%88%9A%E5%A5%BD%E9%81%87%E8%A7%81%E4%BD%A0%20-%20%E6%9D%8E%E7%8E%89%E5%88%9A.ttml"><b>刚好遇见你</b>（替换）&nbsp;·&nbsp;李玉刚</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20G.E.M.%20%E9%82%93%E7%B4%AB%E6%A3%8B.ttml"><b>海阔天空</b>（替换）&nbsp;·&nbsp;G.E.M.&nbsp;邓紫棋</a></sub></p>
+<p align="center"><sub>59 首逐字歌词 · 点歌名预览注音与翻译</sub><br><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><b>🔍 搜索歌词</b></a></p>
+<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Hold%20On%20-%20Fadi.ttml"><b>Hold&nbsp;On</b>&nbsp;·&nbsp;Fadi</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%B5%B7%E9%98%94%E5%A4%A9%E7%A9%BA%20-%20BEYOND.ttml"><b>海阔天空</b>（替换）&nbsp;·&nbsp;BEYOND</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E5%88%9A%E5%A5%BD%E9%81%87%E8%A7%81%E4%BD%A0%20-%20%E6%9D%8E%E7%8E%89%E5%88%9A.ttml"><b>刚好遇见你</b>（替换）&nbsp;·&nbsp;李玉刚</a></sub></p>
 
 | 歌曲 | 下载 |
 | --- | :---: |
@@ -17,6 +17,7 @@
 | [**Despacito (Remix)**](https://rock-ttml.github.io/ttml-editor/?preview=Despacito%20%28Remix%29%20-%20Luis%20Fonsi%20Daddy%20Yankee%20Justin%20Bieber.ttml)<br><sub>Luis Fonsi Daddy Yankee Justin Bieber</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Despacito%20%28Remix%29%20-%20Luis%20Fonsi%20Daddy%20Yankee%20Justin%20Bieber.ttml) |
 | [**Flamingo**](https://rock-ttml.github.io/ttml-editor/?preview=Flamingo%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml)<br><sub>米津玄师</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Flamingo%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) |
 | [**golden hour**](https://rock-ttml.github.io/ttml-editor/?preview=golden%20hour%20-%20JVKE.ttml)<br><sub>JVKE</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=golden%20hour%20-%20JVKE.ttml) |
+| [**Hold On**](https://rock-ttml.github.io/ttml-editor/?preview=Hold%20On%20-%20Fadi.ttml)<br><sub>Fadi</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Hold%20On%20-%20Fadi.ttml) |
 | [**Kirari**](https://rock-ttml.github.io/ttml-editor/?preview=Kirari%20-%20%E8%97%A4%E4%BA%95%E9%A3%8E.ttml)<br><sub>藤井风</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Kirari%20-%20%E8%97%A4%E4%BA%95%E9%A3%8E.ttml) |
 | [**Lemon**](https://rock-ttml.github.io/ttml-editor/?preview=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml)<br><sub>米津玄師</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml) |
 | [**Lollipop (Yum bi dum like Bubblegum)**](https://rock-ttml.github.io/ttml-editor/?preview=Lollipop%20%28Yum%20bi%20dum%20like%20Bubblegum%29%20-%20CHROMANCE.ttml)<br><sub>CHROMANCE</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Lollipop%20%28Yum%20bi%20dum%20like%20Bubblegum%29%20-%20CHROMANCE.ttml) |
