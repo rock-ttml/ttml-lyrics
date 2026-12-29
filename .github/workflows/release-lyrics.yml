@@ -437,6 +437,20 @@ jobs:
               return body + "\n\n---\n\n### 🕘 覆盖记录\n\n" + line + "\n", True
 
 
+          def is_true_cover(status, path):
+              if status != "M":
+                  return False
+              before = (os.environ.get("BEFORE") or "").strip()
+              after = (os.environ.get("AFTER") or "HEAD").strip()
+              target = (os.environ.get("TARGET") or "").strip()
+              rng = f"{before}..{after}" if before and set(before) != {"0"} else after
+              if target and re.fullmatch(r"[0-9a-fA-F]{7,40}", target):
+                  rng = target
+              out = subprocess.run(["git", "log", "--format=%s", rng], capture_output=True, text=True)
+              subjects = out.stdout if out.returncode == 0 else ""
+              return bool(re.search(r"Merge pull request #\d+|更新歌词|贡献歌词覆盖合并", subjects))
+
+
           def replace_asset_if_changed(release, path, status=""):
               """已有发行版附件与仓库文件不一致时替换附件。
 
@@ -462,6 +476,24 @@ jobs:
                                        "label": Path(path).name})
                       except Exception as e:
                           print(f"附件改名失败（label 已是原文件名）：{e}")
+                  # 附件已一致但真覆盖记录缺失（工具已同步附件/补跑）：只补说明
+                  if is_true_cover(status, path):
+                      old_text = old_file_text(path)
+                      new_text = Path(path).read_text(encoding="utf-8", errors="replace")
+                      if old_text and old_text.replace("\r\n", "\n") != new_text.replace("\r\n", "\n"):
+                          try:
+                              fresh = api(f"/repos/{REPO}/releases/{release['id']}")
+                              base_body = (fresh or {}).get("body") or release.get("body") or ""
+                          except Exception:
+                              base_body = release.get("body") or ""
+                          body, added = append_overwrite_record(base_body, path, diff_summary(old_text, new_text))
+                          if added:
+                              payload = {"body": body}
+                              if release.get("draft"):
+                                  payload["draft"] = False
+                              api(f"/repos/{REPO}/releases/{release['id']}", method="PATCH", payload=payload)
+                              print(f"发行版 {release['tag_name']} 附件已一致，已补覆盖记录")
+                              return
                   if release.get("draft"):
                       api(f"/repos/{REPO}/releases/{release['id']}",
                           method="PATCH", payload={"draft": False})
@@ -489,7 +521,8 @@ jobs:
               old_text = old_file_text(path)
               new_text = Path(path).read_text(encoding="utf-8",
                                               errors="replace")
-              is_overwrite = (status != "A" and bool(old_text) and datetime.now(timezone.utc) - datetime.strptime(release.get("created_at", "1970-01-01T00:00:00Z"), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) > timedelta(minutes=10)  # 首次发布后10分钟内规范化同步不记覆盖
+              age_ok = datetime.now(timezone.utc) - datetime.strptime(release.get("created_at", "1970-01-01T00:00:00Z"), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) > timedelta(minutes=10)
+              is_overwrite = (status != "A" and bool(old_text) and (age_ok or is_true_cover(status, path))
                               and old_text.replace("\r\n", "\n")
                               != new_text.replace("\r\n", "\n"))
               if not is_overwrite:
@@ -543,7 +576,64 @@ jobs:
               return re.sub(r"([\\`*_\[\]<>|])", r"\\\1", s or "")
 
 
-          def notes_for(path, tag_name=""):
+          def release_labels(path, status="", existing_body=""):
+              labels = []
+              try:
+                  import importlib.util
+                  spec = importlib.util.spec_from_file_location(
+                      "pr_labels", "scripts/pr_labels.py")
+                  mod = importlib.util.module_from_spec(spec)
+                  spec.loader.exec_module(mod)
+                  mapped = {"A": "added", "M": "overwrite", "R": "overwrite"}.get(status)
+                  labels = mod.labels_for([path], status=mapped)
+              except Exception as e:
+                  print(f"发行说明标签判定失败（不阻断建版）：{e}")
+              keep = ("歌词提交", "歌词补正", "已修改", "覆盖新版本")
+              for name in keep:
+                  if name in (existing_body or "") and name not in labels:
+                      labels.append(name)
+              return labels
+
+
+          def labels_row(path, status="", existing_body=""):
+              labels = release_labels(path, status, existing_body)
+              if not labels:
+                  return ""
+              chips = " ".join(f"`{name}`" for name in labels)
+              return f"| 🏷️ 标签 | {chips} |"
+
+
+          def ensure_labels_in_body(body, path, status=""):
+              body = body or ""
+              row = labels_row(path, status, body)
+              if not row:
+                  return body, False
+              if re.search(r"^\| 🏷️ 标签 \|.*$", body, flags=re.M):
+                  new = re.sub(r"^\| 🏷️ 标签 \|.*$", row, body, count=1, flags=re.M)
+                  return new, new != body
+              m = re.search(r"^\| 🛠️ 来源 \|.*$", body, flags=re.M)
+              if m:
+                  return body[:m.end()] + "\n" + row + body[m.end():], True
+              m = re.search(r"^\[⬇️", body, flags=re.M)
+              if m:
+                  return body[:m.start()] + row + "\n\n" + body[m.start():], True
+              return body.rstrip() + "\n\n" + row + "\n", True
+
+
+          def refresh_release_labels(release, path, status=""):
+              try:
+                  fresh = api(f"/repos/{REPO}/releases/{release['id']}")
+                  base = (fresh or {}).get("body") or release.get("body") or ""
+                  body, changed = ensure_labels_in_body(base, path, status)
+                  if changed:
+                      api(f"/repos/{REPO}/releases/{release['id']}",
+                          method="PATCH", payload={"body": body})
+                      print(f"发行版 {release['tag_name']} 已补标签行")
+              except Exception as e:
+                  print(f"补发行说明标签失败（不阻断）：{e}")
+
+
+          def notes_for(path, tag_name="", status=""):
               # 与 scripts/fix_asset_labels.py build_body 同模板：
               # 下载按钮指向工具页下载链接（?download=文件名，
               # 打开工具页自动按完整原文件名下载，与工具页歌单
@@ -570,6 +660,9 @@ jobs:
                   f"| 🙌 首次发布 | {first_who} |",
                   "| 🛠️ 来源 | [TTML 修改](https://rock-ttml.github.io/ttml-editor/) 一键贡献 |",
               ]
+              _labels = labels_row(path, status or "A")
+              if _labels:
+                  rows.append(_labels)
               return f"""<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/release-card.svg?v=2" width="640" alt="TTML 修改"></a></p>
 
           ## 🎵 {md_escape(name)}
@@ -609,6 +702,7 @@ jobs:
                   # 不建第二个；覆盖微改时同步附件内容（digest 相同则跳过，
                   # 工具直写已更新过的发行版不会被重复覆盖/重复记记录）
                   replace_asset_if_changed(with_asset[0], path, status)
+                  refresh_release_labels(with_asset[0], path, status)
                   return
               if matches:
                   # 已有同名发行版但无附件：补传附件修复，不再建第二个
@@ -621,6 +715,7 @@ jobs:
                       api(f"/repos/{REPO}/releases/{rel['id']}",
                           method="PATCH", payload={"draft": False})
                   print(f"已修复发行版 {rel['tag_name']} 附件")
+                  refresh_release_labels(rel, path, status)
                   return
               base_tag = slugify(stem)
               release = None
@@ -629,7 +724,7 @@ jobs:
                   try:
                       release = api(f"/repos/{REPO}/releases", method="POST", payload={
                           "tag_name": tag, "name": stem,
-                          "body": notes_for(path, tag), "draft": True})
+                          "body": notes_for(path, tag, status), "draft": True})
                       break
                   except urllib.error.HTTPError as e:
                       if e.code != 422:
@@ -662,7 +757,7 @@ jobs:
                       return [("", target)]
                   out = subprocess.run(
                       ["git", "-c", "core.quotepath=false", "diff-tree",
-                       "--no-commit-id", "--name-status", "-r", "-z",
+                       "--no-commit-id", "--name-status", "-r", "-z", "-m", "--first-parent",
                        "--diff-filter=AMR", target, "--", "*.ttml"],
                       capture_output=True, text=True)
                   return parse_name_status(out.stdout)
