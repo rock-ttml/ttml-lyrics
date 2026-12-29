@@ -4,9 +4,9 @@
 
 <h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>71 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>72 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a></p>
-<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%9F%90%E4%B8%80%E7%9E%AC%E9%97%B4%20-%20%E5%A4%A7%E7%86%8Ax%20DS.ttml"><b>某一瞬间</b>&nbsp;·&nbsp;大熊x&nbsp;DS</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Plain%20Jane%20%28Remix%29%20-%20A%24AP%20Ferg%20Nicki%20Minaj.ttml"><b>Plain&nbsp;Jane&nbsp;(Remix)</b>&nbsp;·&nbsp;A$AP&nbsp;Ferg&nbsp;Nicki&nbsp;Minaj</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=H%C3%A5ll%20om%20mig%20-%20Nanne.ttml"><b>Håll&nbsp;om&nbsp;mig</b>（替换）&nbsp;·&nbsp;Nanne</a></sub></p>
+<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%BE%8E%E4%B8%BD%E7%9A%84%E7%A5%9E%E8%AF%9D%20-%20%E6%88%90%E9%BE%99%20%E9%87%91%E5%96%9C%E5%96%84.ttml"><b>美丽的神话</b>&nbsp;·&nbsp;成龙&nbsp;金喜善</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%9F%90%E4%B8%80%E7%9E%AC%E9%97%B4%20-%20%E5%A4%A7%E7%86%8Ax%20DS.ttml"><b>某一瞬间</b>&nbsp;·&nbsp;大熊x&nbsp;DS</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Plain%20Jane%20%28Remix%29%20-%20A%24AP%20Ferg%20Nicki%20Minaj.ttml"><b>Plain&nbsp;Jane&nbsp;(Remix)</b>&nbsp;·&nbsp;A$AP&nbsp;Ferg&nbsp;Nicki&nbsp;Minaj</a></sub></p>
 
 | 歌曲 | 下载 |
 | --- | :---: |
@@ -76,6 +76,7 @@
 | [**神のまにまに (神的随波逐流)**](https://rock-ttml.github.io/ttml-editor/?preview=%E7%A5%9E%E3%81%AE%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB%20%28%E7%A5%9E%E7%9A%84%E9%9A%8F%E6%B3%A2%E9%80%90%E6%B5%81%29%20-%20%E5%88%9D%E9%9F%B3%E6%9C%AA%E6%9D%A5%20GUMI%20%E9%95%9C%E9%9F%B3%E9%93%83.ttml)<br><sub>初音未来 GUMI 镜音铃</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E7%A5%9E%E3%81%AE%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB%20%28%E7%A5%9E%E7%9A%84%E9%9A%8F%E6%B3%A2%E9%80%90%E6%B5%81%29%20-%20%E5%88%9D%E9%9F%B3%E6%9C%AA%E6%9D%A5%20GUMI%20%E9%95%9C%E9%9F%B3%E9%93%83.ttml) |
 | [**紫荆花盛开**](https://rock-ttml.github.io/ttml-editor/?preview=%E7%B4%AB%E8%8D%86%E8%8A%B1%E7%9B%9B%E5%BC%80%20-%20%E6%9D%8E%E8%8D%A3%E6%B5%A9%20%E6%A2%81%E5%92%8F%E7%90%AA.ttml)<br><sub>李荣浩 梁咏琪</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E7%B4%AB%E8%8D%86%E8%8A%B1%E7%9B%9B%E5%BC%80%20-%20%E6%9D%8E%E8%8D%A3%E6%B5%A9%20%E6%A2%81%E5%92%8F%E7%90%AA.ttml) |
 | [**红莲华**](https://rock-ttml.github.io/ttml-editor/?preview=%E7%BA%A2%E8%8E%B2%E5%8D%8E%20-%20LiSA.ttml)<br><sub>LiSA</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E7%BA%A2%E8%8E%B2%E5%8D%8E%20-%20LiSA.ttml) |
+| [**美丽的神话**](https://rock-ttml.github.io/ttml-editor/?preview=%E7%BE%8E%E4%B8%BD%E7%9A%84%E7%A5%9E%E8%AF%9D%20-%20%E6%88%90%E9%BE%99%20%E9%87%91%E5%96%9C%E5%96%84.ttml)<br><sub>成龙 金喜善</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E7%BE%8E%E4%B8%BD%E7%9A%84%E7%A5%9E%E8%AF%9D%20-%20%E6%88%90%E9%BE%99%20%E9%87%91%E5%96%9C%E5%96%84.ttml) |
 | [**花昙り (樱花朦胧)**](https://rock-ttml.github.io/ttml-editor/?preview=%E8%8A%B1%E6%98%99%E3%82%8A%20%28%E6%A8%B1%E8%8A%B1%E6%9C%A6%E8%83%A7%29%20-%20%E4%BD%90%E8%97%A4%E5%8D%83%E4%BA%9C%E5%A6%83.ttml)<br><sub>佐藤千亜妃</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E8%8A%B1%E6%98%99%E3%82%8A%20%28%E6%A8%B1%E8%8A%B1%E6%9C%A6%E8%83%A7%29%20-%20%E4%BD%90%E8%97%A4%E5%8D%83%E4%BA%9C%E5%A6%83.ttml) |
 | [**茶花开了**](https://rock-ttml.github.io/ttml-editor/?preview=%E8%8C%B6%E8%8A%B1%E5%BC%80%E4%BA%86%20-%20%E7%8E%8B%E7%9D%BF%E5%8D%93%EF%BC%88%E5%86%85%E5%B5%8C%E5%90%8C%E6%AD%A5%E6%AD%8C%E8%AF%8D%EF%BC%89.ttml)<br><sub>王睿卓</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E8%8C%B6%E8%8A%B1%E5%BC%80%E4%BA%86%20-%20%E7%8E%8B%E7%9D%BF%E5%8D%93%EF%BC%88%E5%86%85%E5%B5%8C%E5%90%8C%E6%AD%A5%E6%AD%8C%E8%AF%8D%EF%BC%89.ttml) |
 | [**赤と青**](https://rock-ttml.github.io/ttml-editor/?preview=%E8%B5%A4%E3%81%A8%E9%9D%92%20-%20ROTH%20BART%20BARON.ttml)<br><sub>ROTH BART BARON</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E8%B5%A4%E3%81%A8%E9%9D%92%20-%20ROTH%20BART%20BARON.ttml) |
@@ -85,7 +86,7 @@
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 70 首 · 700 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 71 首 · 710 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
