@@ -701,8 +701,39 @@ def change_table_md(lines):
     return rows
 
 
+def release_labels_row(target_file, keep_overwrite=(), existing_body=""):
+    """发行说明标签行（与 release-lyrics 工作流 labels_row、工具页
+    ghReleaseBody 同格式同判定）：复用 scripts/pr_labels.py 与 PR
+    标签同一判定（语言/注音语言/逐字/注音/翻译/多语言翻译/简繁/
+    提交状态）。有覆盖记录按覆盖新版本打；无覆盖记录且旧说明
+    已有状态标签时保留不降级，旧说明没有才按首次提交打。
+    判定失败不阻断规范化，退回保留旧说明已有的标签行。"""
+    labels = []
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "pr_labels", Path(__file__).resolve().parent / "pr_labels.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        status = "overwrite" if keep_overwrite else None
+        labels = mod.labels_for([str(ROOT / target_file)], status=status)
+    except Exception as e:
+        print(f"发行说明标签判定失败（不阻断规范化）：{e}")
+    keep = ("歌词提交", "歌词补正", "已修改", "覆盖新版本")
+    for name in keep:
+        if name in (existing_body or "") and name not in labels:
+            labels.append(name)
+    if not keep_overwrite and not any(n in labels for n in keep):
+        labels.append("歌词提交")
+    if not labels:
+        m = re.search(r"^\| 🏷️ 标签 \|.*$", existing_body or "", flags=re.M)
+        return m.group(0) if m else ""
+    chips = " ".join(f"`{name}`" for name in labels)
+    return f"| 🏷️ 标签 | {chips} |"
+
+
 def build_body(title, song, artist, target_file, contributor, sources,
-               keep_overwrite=(), tag_name=""):
+               keep_overwrite=(), tag_name="", existing_body=""):
     # 发行说明美化标准（与网页端 ghReleaseBody、工作流 notes_for
     # 同一模板，改一处须三处同步）：标题+引用+emoji 表格+按钮行，
     # 来源只显示域名不裸露长链接，覆盖记录 ### 🕘 分节
@@ -772,6 +803,11 @@ def build_body(title, song, artist, target_file, contributor, sources,
                      + "（北京时间） |")
     lines += [
         "| 🛠️ 来源 | [TTML 修改](https://rock-ttml.github.io/ttml-editor/) 一键贡献 |",
+    ]
+    _labels = release_labels_row(target_file, keep_overwrite, existing_body)
+    if _labels:
+        lines.append(_labels)
+    lines += [
         "",
         f"[⬇️ **下载歌词**]({download})　[▶️ **预览歌词**]({preview})　"
         f"[📂 **仓库文件**]({blob})",
@@ -1213,7 +1249,8 @@ def main():
             overwrite_lines(body, rel.get("created_at") or ""))
         new_body = build_body(title, song, strip_tail_paren(artist), target_file,
                               contributor, extract_sources(body), ow_lines,
-                              tag_name=rel.get("tag_name") or "")
+                              tag_name=rel.get("tag_name") or "",
+                              existing_body=body)
         if old_title != title or body.strip() != new_body.strip():
             # 与 release-lyrics/工具并发时，PATCH 前重读最新说明，
             # 合并期间新增的覆盖记录与首次发布者，不把它们刷掉
@@ -1232,7 +1269,8 @@ def main():
                         title, song, strip_tail_paren(artist), target_file,
                         fresh_who or contributor,
                         extract_sources(fresh_body) or extract_sources(body),
-                        merged, tag_name=rel.get("tag_name") or "")
+                        merged, tag_name=rel.get("tag_name") or "",
+                        existing_body=fresh_body)
                     body = fresh_body
             except Exception:
                 pass
