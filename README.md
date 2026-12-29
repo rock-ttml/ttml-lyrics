@@ -4,7 +4,8 @@
 
 <h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>61 首逐字歌词 · 点歌名预览注音与翻译</sub><br><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><b>🔍 搜索歌词</b></a> · <a href="https://github.com/rock-ttml/ttml-lexicon"><b>📚 AI 词库</b></a></p>
+<p align="center"><sub>61 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a></p>
 <p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%B4%AB%E8%8D%86%E8%8A%B1%E7%9B%9B%E5%BC%80%20-%20%E6%9D%8E%E8%8D%A3%E6%B5%A9%20%E6%A2%81%E5%92%8F%E7%90%AA.ttml"><b>紫荆花盛开</b>&nbsp;·&nbsp;李荣浩&nbsp;梁咏琪</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%8C%87%E7%BA%B9%20-%20%E6%9D%9C%E5%AE%A3%E8%BE%BE.ttml"><b>指纹</b>&nbsp;·&nbsp;杜宣达</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Hold%20On%20-%20Fadi.ttml"><b>Hold&nbsp;On</b>&nbsp;·&nbsp;Fadi</a></sub></p>
 
 | 歌曲 | 下载 |

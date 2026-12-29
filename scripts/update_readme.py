@@ -396,7 +396,8 @@ def build_readme(files, releases, per_user):
 
 <h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>{len(files)} 首逐字歌词 · 点歌名预览注音与翻译</sub><br><a href="{TOOL_URL}?search=1"><b>🔍 搜索歌词</b></a> · <a href="https://github.com/rock-ttml/ttml-lexicon"><b>📚 AI 词库</b></a></p>
+<p align="center"><sub>{len(files)} 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><a href="{TOOL_URL}?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a></p>
 {recent_line}
 | 歌曲 | 下载 |
 | --- | :---: |
