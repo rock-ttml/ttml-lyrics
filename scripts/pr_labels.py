@@ -62,7 +62,7 @@ LANG_NAMES = {
     "ug": "维吾尔语", "kk": "哈萨克语", "ky": "吉尔吉斯语", "tg": "塔吉克语",
     "uz": "乌兹别克语", "az": "阿塞拜疆语", "sw": "斯瓦希里语",
     "wuu": "吴语", "nan": "闽南语", "hak": "客家话", "hmn": "苗语",
-    "cdo": "蛮讲话", "zhuji": "蛮讲话", "gan": "赣语", "hsn": "湘语", "cjy": "晋语",
+    "cdo": "蛮讲话", "manjiang": "蛮讲话", "gan": "赣语", "hsn": "湘语", "cjy": "晋语",
     "sichuan": "四川话", "dongbei": "东北话", "gumiao": "古苗语",
     "lzh": "文言文", "la": "拉丁语",
 }
@@ -96,7 +96,7 @@ def normalize_lang_tag(tag):
     if not t:
         return ""
     for key, code in (("sichuan", "sichuan"), ("dongbei", "dongbei"),
-                      ("gumiao", "gumiao"), ("zhuji", "cdo"), ("cdo", "cdo"),
+                      ("gumiao", "gumiao"), ("manjiang", "cdo"), ("zhuji", "cdo"), ("cdo", "cdo"),
                       ("shaoxing", "wuu"), ("suzhou", "wuu"), ("shanghai", "wuu"),
                       ("yuebai", "wuu"), ("cantonese", "yue"), ("minnan", "nan"),
                       ("taiwanese", "nan"), ("hokkien", "nan"), ("hakka", "hak")):
