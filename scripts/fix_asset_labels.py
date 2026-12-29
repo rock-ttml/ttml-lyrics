@@ -771,10 +771,10 @@ def build_body(title, song, artist, target_file, contributor, sources,
     else:
         quote = "> TTML 逐字歌词" + (f" · 首次发布歌词 {who}" if who else "")
     lines = [
-        # 发行说明顶部 SVG 卡片（圆角 logo 内嵌），仓库内 assets/release-card.svg
+        # 发行说明顶部 PNG 卡片（邮件可渲染、圆角透明），仓库内 assets/release-card.png
         '<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/">'
         '<img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/'
-        'main/assets/release-card.svg?v=2" width="640" '
+        'main/assets/release-card.png" width="640" '
         'alt="TTML 修改"></a></p>',
         "",
         f"## 🎵 {md_escape(title)}",
