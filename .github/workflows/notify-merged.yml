@@ -12,6 +12,10 @@ on:
     types: [closed]
     branches: [main]
 
+concurrency:
+  group: notify-merged-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
 permissions:
   pull-requests: write
   issues: write
