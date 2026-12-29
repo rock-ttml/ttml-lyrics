@@ -4,9 +4,9 @@
 
 <h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>72 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>73 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a></p>
-<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%BE%8E%E4%B8%BD%E7%9A%84%E7%A5%9E%E8%AF%9D%20-%20%E6%88%90%E9%BE%99%20%E9%87%91%E5%96%9C%E5%96%84.ttml"><b>美丽的神话</b>&nbsp;·&nbsp;成龙&nbsp;金喜善</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%9F%90%E4%B8%80%E7%9E%AC%E9%97%B4%20-%20%E5%A4%A7%E7%86%8Ax%20DS.ttml"><b>某一瞬间</b>&nbsp;·&nbsp;大熊x&nbsp;DS</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Plain%20Jane%20%28Remix%29%20-%20A%24AP%20Ferg%20Nicki%20Minaj.ttml"><b>Plain&nbsp;Jane&nbsp;(Remix)</b>&nbsp;·&nbsp;A$AP&nbsp;Ferg&nbsp;Nicki&nbsp;Minaj</a></sub></p>
+<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%D0%97%D0%B0%D1%8F%20-%20%D0%91%D0%B0%D0%BC%D0%B1%D0%B8%D0%BD%D1%82%D0%BE%D0%BD.ttml"><b>Зая</b>&nbsp;·&nbsp;Бамбинтон</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%BE%8E%E4%B8%BD%E7%9A%84%E7%A5%9E%E8%AF%9D%20-%20%E6%88%90%E9%BE%99%20%E9%87%91%E5%96%9C%E5%96%84.ttml"><b>美丽的神话</b>&nbsp;·&nbsp;成龙&nbsp;金喜善</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%9F%90%E4%B8%80%E7%9E%AC%E9%97%B4%20-%20%E5%A4%A7%E7%86%8Ax%20DS.ttml"><b>某一瞬间</b>&nbsp;·&nbsp;大熊x&nbsp;DS</a></sub></p>
 
 | 歌曲 | 下载 |
 | --- | :---: |
@@ -82,11 +82,12 @@
 | [**赤と青**](https://rock-ttml.github.io/ttml-editor/?preview=%E8%B5%A4%E3%81%A8%E9%9D%92%20-%20ROTH%20BART%20BARON.ttml)<br><sub>ROTH BART BARON</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E8%B5%A4%E3%81%A8%E9%9D%92%20-%20ROTH%20BART%20BARON.ttml) |
 | [**踊り子**](https://rock-ttml.github.io/ttml-editor/?preview=%E8%B8%8A%E3%82%8A%E5%AD%90%20-%20Vaundy.ttml)<br><sub>Vaundy</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E8%B8%8A%E3%82%8A%E5%AD%90%20-%20Vaundy.ttml) |
 | [**첫 눈 (初雪)**](https://rock-ttml.github.io/ttml-editor/?preview=%EC%B2%AB%20%EB%88%88%20%28%E5%88%9D%E9%9B%AA%29%20-%20EXO.ttml)<br><sub>EXO</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%EC%B2%AB%20%EB%88%88%20%28%E5%88%9D%E9%9B%AA%29%20-%20EXO.ttml) |
+| [**Зая**](https://rock-ttml.github.io/ttml-editor/?preview=%D0%97%D0%B0%D1%8F%20-%20%D0%91%D0%B0%D0%BC%D0%B1%D0%B8%D0%BD%D1%82%D0%BE%D0%BD.ttml)<br><sub>Бамбинтон</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%D0%97%D0%B0%D1%8F%20-%20%D0%91%D0%B0%D0%BC%D0%B1%D0%B8%D0%BD%D1%82%D0%BE%D0%BD.ttml) |
 
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 71 首 · 710 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 73 首 · 730 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
