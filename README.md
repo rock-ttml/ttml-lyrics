@@ -4,13 +4,14 @@
 
 <h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>66 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>68 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a></p>
-<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%AC%A2%E5%96%9C%E5%B0%B1%E5%A5%BD%20-%20%E9%99%88%E9%9B%B7.ttml"><b>欢喜就好</b>&nbsp;·&nbsp;陈雷</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Gameboy%20-%20KATSEYE.ttml"><b>Gameboy</b>&nbsp;·&nbsp;KATSEYE</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Dive%20Back%20In%20Time%20-%20%E7%99%BD%E9%B2%A8JAWS.ttml"><b>Dive&nbsp;Back&nbsp;In&nbsp;Time</b>&nbsp;·&nbsp;白鲨JAWS</a></sub></p>
+<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Beauty%20and%20a%20Beat%20%28feat.%20Nicki%20Minaj%29%20-%20Justin%20Bieber.ttml"><b>Beauty&nbsp;and&nbsp;a&nbsp;Beat&nbsp;(feat.&nbsp;Nicki&nbsp;Minaj)</b>&nbsp;·&nbsp;Justin&nbsp;Bieber</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%EC%B2%AB%20%EB%88%88%20%28%E5%88%9D%E9%9B%AA%29%20-%20EXO.ttml"><b>첫&nbsp;눈&nbsp;(初雪)</b>&nbsp;·&nbsp;EXO</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%AC%A2%E5%96%9C%E5%B0%B1%E5%A5%BD%20-%20%E9%99%88%E9%9B%B7.ttml"><b>欢喜就好</b>&nbsp;·&nbsp;陈雷</a></sub></p>
 
 | 歌曲 | 下载 |
 | --- | :---: |
 | [**Ai Đưa Em Về (降低皮质醇 Boblues Remix)**](https://rock-ttml.github.io/ttml-editor/?preview=Ai%20%C4%90%C6%B0a%20Em%20V%E1%BB%81%20%28%E9%99%8D%E4%BD%8E%E7%9A%AE%E8%B4%A8%E9%86%87%20Boblues%20Remix%29%20-%20Tia%20L%C3%AA%20Thi%E1%BB%87n%20Hi%E1%BA%BFu%20Boblues.ttml)<br><sub>Tia Lê Thiện Hiếu Boblues</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Ai%20%C4%90%C6%B0a%20Em%20V%E1%BB%81%20%28%E9%99%8D%E4%BD%8E%E7%9A%AE%E8%B4%A8%E9%86%87%20Boblues%20Remix%29%20-%20Tia%20L%C3%AA%20Thi%E1%BB%87n%20Hi%E1%BA%BFu%20Boblues.ttml) |
+| [**Beauty and a Beat (feat. Nicki Minaj)**](https://rock-ttml.github.io/ttml-editor/?preview=Beauty%20and%20a%20Beat%20%28feat.%20Nicki%20Minaj%29%20-%20Justin%20Bieber.ttml)<br><sub>Justin Bieber</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Beauty%20and%20a%20Beat%20%28feat.%20Nicki%20Minaj%29%20-%20Justin%20Bieber.ttml) |
 | [**Believer**](https://rock-ttml.github.io/ttml-editor/?preview=Believer%20-%20Imagine%20Dragons.ttml)<br><sub>Imagine Dragons</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Believer%20-%20Imagine%20Dragons.ttml) |
 | [**Call of Silence**](https://rock-ttml.github.io/ttml-editor/?preview=Call%20of%20Silence%20-%20%E6%B3%BD%E9%87%8E%E5%BC%98%E4%B9%8B.ttml)<br><sub>泽野弘之</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Call%20of%20Silence%20-%20%E6%B3%BD%E9%87%8E%E5%BC%98%E4%B9%8B.ttml) |
 | [**Dancing With Your Ghost**](https://rock-ttml.github.io/ttml-editor/?preview=Dancing%20With%20Your%20Ghost%20-%20Sasha%20Alex%20Sloan.ttml)<br><sub>Sasha Alex Sloan</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Dancing%20With%20Your%20Ghost%20-%20Sasha%20Alex%20Sloan.ttml) |
@@ -76,11 +77,12 @@
 | [**茶花开了**](https://rock-ttml.github.io/ttml-editor/?preview=%E8%8C%B6%E8%8A%B1%E5%BC%80%E4%BA%86%20-%20%E7%8E%8B%E7%9D%BF%E5%8D%93%EF%BC%88%E5%86%85%E5%B5%8C%E5%90%8C%E6%AD%A5%E6%AD%8C%E8%AF%8D%EF%BC%89.ttml)<br><sub>王睿卓</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E8%8C%B6%E8%8A%B1%E5%BC%80%E4%BA%86%20-%20%E7%8E%8B%E7%9D%BF%E5%8D%93%EF%BC%88%E5%86%85%E5%B5%8C%E5%90%8C%E6%AD%A5%E6%AD%8C%E8%AF%8D%EF%BC%89.ttml) |
 | [**赤と青**](https://rock-ttml.github.io/ttml-editor/?preview=%E8%B5%A4%E3%81%A8%E9%9D%92%20-%20ROTH%20BART%20BARON.ttml)<br><sub>ROTH BART BARON</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E8%B5%A4%E3%81%A8%E9%9D%92%20-%20ROTH%20BART%20BARON.ttml) |
 | [**踊り子**](https://rock-ttml.github.io/ttml-editor/?preview=%E8%B8%8A%E3%82%8A%E5%AD%90%20-%20Vaundy.ttml)<br><sub>Vaundy</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%E8%B8%8A%E3%82%8A%E5%AD%90%20-%20Vaundy.ttml) |
+| [**첫 눈 (初雪)**](https://rock-ttml.github.io/ttml-editor/?preview=%EC%B2%AB%20%EB%88%88%20%28%E5%88%9D%E9%9B%AA%29%20-%20EXO.ttml)<br><sub>EXO</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=%EC%B2%AB%20%EB%88%88%20%28%E5%88%9D%E9%9B%AA%29%20-%20EXO.ttml) |
 
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 66 首 · 660 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 67 首 · 670 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
