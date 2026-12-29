@@ -312,7 +312,7 @@ jobs:
           if [ "$already_thanked" = "true" ]; then
             echo "已发过感谢评论，跳过重复通知。"
           elif [ "$is_replace" = "true" ]; then
-            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align='center'><a href='https://rock-ttml.github.io/ttml-editor/'><img src='https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg?v=2' width='640' alt='感谢投稿'></a></p><br><br>@$AUTHOR 🔄 感谢您投稿的《$song》已审核通过，并已替换更新原歌词！$thanks_line 发行版已同步更新：https://github.com/$REPO/releases <!-- ttml-thanks -->"
+            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align='center'><a href='https://rock-ttml.github.io/ttml-editor/'><img src='https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.png' width='640' alt='感谢投稿'></a></p><br><br>@$AUTHOR 🔄 感谢您投稿的《$song》已审核通过，并已替换更新原歌词！$thanks_line 发行版已同步更新：https://github.com/$REPO/releases <!-- ttml-thanks -->"
           else
-            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align='center'><a href='https://rock-ttml.github.io/ttml-editor/'><img src='https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.svg?v=2' width='640' alt='感谢投稿'></a></p><br><br>@$AUTHOR 🎉 感谢您投稿的《$song》已审核通过！$thanks_line 发行版正在自动发布：https://github.com/$REPO/releases <!-- ttml-thanks -->"
+            gh pr comment "$PR_NUMBER" --repo "$REPO" --body "<p align='center'><a href='https://rock-ttml.github.io/ttml-editor/'><img src='https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/thanks-card.png' width='640' alt='感谢投稿'></a></p><br><br>@$AUTHOR 🎉 感谢您投稿的《$song》已审核通过！$thanks_line 发行版正在自动发布：https://github.com/$REPO/releases <!-- ttml-thanks -->"
           fi
