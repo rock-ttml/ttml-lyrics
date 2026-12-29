@@ -4,9 +4,9 @@
 
 <h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>75 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>76 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a></p>
-<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Djadja%20-%20Aya%20Nakamura.ttml"><b>Djadja</b>&nbsp;·&nbsp;Aya&nbsp;Nakamura</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%97%85%E5%90%8D%E3%81%AF%E7%88%B1%E3%81%A0%E3%81%A3%E3%81%9F%20-%20Neru%20%26%20%E9%8F%A1%E9%9F%B3%E3%83%AC%E3%83%B3%20%26%20%E9%8F%A1%E9%9F%B3%E3%83%AA%E3%83%B3%20%26%20z%275.ttml"><b>病名は爱だった</b>&nbsp;·&nbsp;Neru&nbsp;&amp;&nbsp;鏡音レン&nbsp;&amp;&nbsp;鏡音リン&nbsp;&amp;&nbsp;z&#x27;5</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%D0%97%D0%B0%D1%8F%20-%20%D0%91%D0%B0%D0%BC%D0%B1%D0%B8%D0%BD%D1%82%D0%BE%D0%BD.ttml"><b>Зая</b>&nbsp;·&nbsp;Бамбинтон</a></sub></p>
+<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Sofia%20-%20Alvaro%20Soler.ttml"><b>Sofia</b>&nbsp;·&nbsp;Alvaro&nbsp;Soler</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Djadja%20-%20Aya%20Nakamura.ttml"><b>Djadja</b>&nbsp;·&nbsp;Aya&nbsp;Nakamura</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%97%85%E5%90%8D%E3%81%AF%E7%88%B1%E3%81%A0%E3%81%A3%E3%81%9F%20-%20Neru%20%26%20%E9%8F%A1%E9%9F%B3%E3%83%AC%E3%83%B3%20%26%20%E9%8F%A1%E9%9F%B3%E3%83%AA%E3%83%B3%20%26%20z%275.ttml"><b>病名は爱だった</b>&nbsp;·&nbsp;Neru&nbsp;&amp;&nbsp;鏡音レン&nbsp;&amp;&nbsp;鏡音リン&nbsp;&amp;&nbsp;z&#x27;5</a></sub></p>
 
 | 歌曲 | 下载 |
 | --- | :---: |
@@ -39,6 +39,7 @@
 | [**SAKURA**](https://rock-ttml.github.io/ttml-editor/?preview=SAKURA%20-%20%E3%81%84%E3%81%8D%E3%82%82%E3%81%AE%E3%81%8C%E3%81%8B%E3%82%8A.ttml)<br><sub>いきものがかり</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=SAKURA%20-%20%E3%81%84%E3%81%8D%E3%82%82%E3%81%AE%E3%81%8C%E3%81%8B%E3%82%8A.ttml) |
 | [**secret base～君がくれたもの～ (10 years after Ver.)**](https://rock-ttml.github.io/ttml-editor/?preview=secret%20base%EF%BD%9E%E5%90%9B%E3%81%8C%E3%81%8F%E3%82%8C%E3%81%9F%E3%82%82%E3%81%AE%EF%BD%9E%20%2810%20years%20after%20Ver.%29%20-%20%E8%8C%85%E9%87%8E%E7%88%B1%E8%A1%A3%20%E6%88%B8%E6%9D%BE%E9%81%A5%20%E6%97%A9%E8%A7%81%E6%B2%99%E7%BB%87.ttml)<br><sub>茅野爱衣 戸松遥 早见沙织</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=secret%20base%EF%BD%9E%E5%90%9B%E3%81%8C%E3%81%8F%E3%82%8C%E3%81%9F%E3%82%82%E3%81%AE%EF%BD%9E%20%2810%20years%20after%20Ver.%29%20-%20%E8%8C%85%E9%87%8E%E7%88%B1%E8%A1%A3%20%E6%88%B8%E6%9D%BE%E9%81%A5%20%E6%97%A9%E8%A7%81%E6%B2%99%E7%BB%87.ttml) |
 | [**Smile**](https://rock-ttml.github.io/ttml-editor/?preview=Smile%20-%20Dami%20Im.ttml)<br><sub>Dami Im</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Smile%20-%20Dami%20Im.ttml) |
+| [**Sofia**](https://rock-ttml.github.io/ttml-editor/?preview=Sofia%20-%20Alvaro%20Soler.ttml)<br><sub>Alvaro Soler</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Sofia%20-%20Alvaro%20Soler.ttml) |
 | [**Suzume (feat. Toaka)**](https://rock-ttml.github.io/ttml-editor/?preview=Suzume%20%28feat.%20Toaka%29%20-%20RADWIMPS.ttml)<br><sub>RADWIMPS</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Suzume%20%28feat.%20Toaka%29%20-%20RADWIMPS.ttml) |
 | [**this is what winter feels like**](https://rock-ttml.github.io/ttml-editor/?preview=this%20is%20what%20winter%20feels%20like%20-%20JVKE.ttml)<br><sub>JVKE</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=this%20is%20what%20winter%20feels%20like%20-%20JVKE.ttml) |
 | [**Trouble Maker**](https://rock-ttml.github.io/ttml-editor/?preview=Trouble%20Maker%20-%20Trouble%20Maker.ttml)<br><sub>Trouble Maker</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Trouble%20Maker%20-%20Trouble%20Maker.ttml) |
@@ -89,7 +90,7 @@
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 75 首 · 750 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 76 首 · 760 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
