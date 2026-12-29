@@ -6,7 +6,7 @@
 
 <p align="center"><sub>76 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a></p>
-<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Sofia%20-%20Alvaro%20Soler.ttml"><b>Sofia</b>&nbsp;·&nbsp;Alvaro&nbsp;Soler</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Djadja%20-%20Aya%20Nakamura.ttml"><b>Djadja</b>&nbsp;·&nbsp;Aya&nbsp;Nakamura</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%97%85%E5%90%8D%E3%81%AF%E7%88%B1%E3%81%A0%E3%81%A3%E3%81%9F%20-%20Neru%20%26%20%E9%8F%A1%E9%9F%B3%E3%83%AC%E3%83%B3%20%26%20%E9%8F%A1%E9%9F%B3%E3%83%AA%E3%83%B3%20%26%20z%275.ttml"><b>病名は爱だった</b>&nbsp;·&nbsp;Neru&nbsp;&amp;&nbsp;鏡音レン&nbsp;&amp;&nbsp;鏡音リン&nbsp;&amp;&nbsp;z&#x27;5</a></sub></p>
+<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%D0%97%D0%B0%D1%8F%20-%20%D0%91%D0%B0%D0%BC%D0%B1%D0%B8%D0%BD%D1%82%D0%BE%D0%BD.ttml"><b>Зая</b>&nbsp;·&nbsp;Бамбинтон</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Sofia%20-%20Alvaro%20Soler.ttml"><b>Sofia</b>&nbsp;·&nbsp;Alvaro&nbsp;Soler</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Djadja%20-%20Aya%20Nakamura.ttml"><b>Djadja</b>&nbsp;·&nbsp;Aya&nbsp;Nakamura</a></sub></p>
 
 | 歌曲 | 下载 |
 | --- | :---: |
