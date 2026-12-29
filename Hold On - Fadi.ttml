@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tt xmlns="http://www.w3.org/ns/ttml" xmlns:ttm="http://www.w3.org/ns/ttml#metadata" xmlns:itunes="http://music.apple.com/lyric-ttml-internal" itunes:timing="Word">
+  <head>
+    <metadata>
+      <iTunesMetadata xmlns="http://music.apple.com/lyric-ttml-internal">
+        <translations>
+          <translation type="subtitle">
+            
+            
+            
+            <text for="L4" begin="00:00:16.430" end="00:00:17.968">闭上你的双眼</text>
+            
+            <text for="L6" begin="00:00:19.523" end="00:00:21.805">就相信我吧</text>
+            
+            <text for="L8" begin="00:00:23.593" end="00:00:25.570">今夜我需要你的爱</text>
+            
+            
+            
+            
+            
+            
+            
+            
+            <text for="L17" begin="00:01:19.925" end="00:01:21.355">闭上你的双眼</text>
+            
+            <text for="L19" begin="00:01:23.038" end="00:01:25.283">就相信我吧</text>
+            
+            <text for="L21" begin="00:01:27.088" end="00:01:29.073">今夜我需要你的爱</text>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+          </translation>
+        </translations>
+      </iTunesMetadata>
+    <ttm:agent xml:id="v1" type="person"><ttm:name>V1</ttm:name></ttm:agent><ttm:agent xml:id="v2" type="person"><ttm:name>V2</ttm:name></ttm:agent></metadata>
+  </head>
+  <body>
+    <div>
+      <p begin="00:00:00.000" end="00:00:06.040" itunes:key="L1"><span begin="00:00:00.000" end="00:00:00.671">Hold</span><span begin="00:00:00.671" end="00:00:01.342"> </span><span begin="00:00:01.342" end="00:00:02.013">On</span><span begin="00:00:02.013" end="00:00:02.684"> </span><span begin="00:00:02.684" end="00:00:03.355">-</span><span begin="00:00:03.355" end="00:00:04.026"> </span><span begin="00:00:04.026" end="00:00:04.697">FADI</span><span begin="00:00:04.697" end="00:00:05.368">/</span><span begin="00:00:05.368" end="00:00:06.039">KLINKO</span><span ttm:role="x-translation" xml:lang="zh-Hans">坚持住 - FADI/KLINKO</span></p>
+      <p begin="00:00:06.043" end="00:00:13.746" itunes:key="L2" ttm:agent="v1"><span begin="00:00:06.043" end="00:00:06.190">Give</span> <span begin="00:00:06.190" end="00:00:06.465">me</span> <span begin="00:00:06.465" end="00:00:07.638">everything</span><span ttm:role="x-translation" xml:lang="zh-Hans">把一切都给我</span></p>
+      <p begin="00:00:13.746" end="00:00:16.430" itunes:key="L3" ttm:agent="v1"><span begin="00:00:13.746" end="00:00:13.919">I'll</span> <span begin="00:00:13.919" end="00:00:14.097">give</span> <span begin="00:00:14.097" end="00:00:14.413">you</span> <span begin="00:00:14.413" end="00:00:15.543">everything</span><span ttm:role="x-translation" xml:lang="zh-Hans">我会给你我的一切</span></p>
+      <p begin="00:00:16.430" end="00:00:17.968" itunes:key="L4" ttm:agent="v2"><span begin="00:00:16.430" end="00:00:16.821">Close</span> <span begin="00:00:16.821" end="00:00:17.103">your</span> <span begin="00:00:17.103" end="00:00:17.768">eyes</span></p>
+      <p begin="00:00:17.968" end="00:00:19.523" itunes:key="L5" ttm:agent="v2"><span begin="00:00:17.968" end="00:00:18.375">Only</span> <span begin="00:00:18.375" end="00:00:18.713">got</span> <span begin="00:00:18.713" end="00:00:19.047">one</span> <span begin="00:00:19.047" end="00:00:19.523">night</span><span ttm:role="x-translation" xml:lang="zh-Hans">只剩这一夜</span></p>
+      <p begin="00:00:19.523" end="00:00:21.805" itunes:key="L6" ttm:agent="v2"><span begin="00:00:19.523" end="00:00:19.780">Just</span> <span begin="00:00:19.780" end="00:00:20.012">put</span> <span begin="00:00:20.012" end="00:00:20.310">your</span> <span begin="00:00:20.310" end="00:00:20.718">trust</span> <span begin="00:00:20.718" end="00:00:21.109">in</span> <span begin="00:00:21.109" end="00:00:21.479">me</span></p>
+      <p begin="00:00:21.805" end="00:00:23.593" itunes:key="L7" ttm:agent="v2"><span begin="00:00:21.805" end="00:00:22.075">Give</span> <span begin="00:00:22.075" end="00:00:22.334">me</span> <span begin="00:00:22.334" end="00:00:23.441">everything</span><span ttm:role="x-translation" xml:lang="zh-Hans">把一切都给我</span></p>
+      <p begin="00:00:23.593" end="00:00:25.570" itunes:key="L8" ttm:agent="v2"><span begin="00:00:23.593" end="00:00:23.829">I</span> <span begin="00:00:23.829" end="00:00:24.051">need</span> <span begin="00:00:24.051" end="00:00:24.295">your</span> <span begin="00:00:24.295" end="00:00:24.691">love</span> <span begin="00:00:24.691" end="00:00:25.570">tonight</span></p>
+      <p begin="00:00:25.570" end="00:00:27.792" itunes:key="L9" ttm:agent="v2"><span begin="00:00:25.570" end="00:00:25.781">So</span> <span begin="00:00:25.781" end="00:00:26.279">baby</span> <span begin="00:00:26.279" end="00:00:26.654">please</span> <span begin="00:00:26.654" end="00:00:26.966">don't</span> <span begin="00:00:26.966" end="00:00:27.556">fight</span> <span begin="00:00:27.556" end="00:00:27.792">it</span><span ttm:role="x-translation" xml:lang="zh-Hans">所以宝贝别抗拒</span></p>
+      <p begin="00:00:27.792" end="00:00:29.524" itunes:key="L10" ttm:agent="v2"><span begin="00:00:27.792" end="00:00:27.979">Put</span> <span begin="00:00:27.979" end="00:00:28.215">your</span> <span begin="00:00:28.215" end="00:00:28.619">trust</span> <span begin="00:00:28.619" end="00:00:28.944">in</span> <span begin="00:00:28.944" end="00:00:29.524">me</span><span ttm:role="x-translation" xml:lang="zh-Hans">相信我吧</span></p>
+      <p begin="00:00:29.524" end="00:00:31.501" itunes:key="L11" ttm:agent="v2"><span begin="00:00:29.524" end="00:00:29.736">I'll</span> <span begin="00:00:29.736" end="00:00:29.920">give</span> <span begin="00:00:29.920" end="00:00:30.219">you</span> <span begin="00:00:30.219" end="00:00:31.481">everything</span><span ttm:role="x-translation" xml:lang="zh-Hans">我会给你我的一切</span></p>
+      <p begin="00:00:31.501" end="00:00:37.524" itunes:key="L12" ttm:agent="v2"><span begin="00:00:31.501" end="00:00:32.030">So</span> <span begin="00:00:32.030" end="00:00:34.058">hold</span> <span begin="00:00:34.058" end="00:00:35.448">on</span> <span begin="00:00:35.448" end="00:00:35.874">to</span> <span begin="00:00:35.874" end="00:00:36.381">me</span><span ttm:role="x-translation" xml:lang="zh-Hans">所以紧紧抱住我</span></p>
+      <p begin="00:00:37.524" end="00:00:39.374" itunes:key="L13" ttm:agent="v1"><span begin="00:00:37.524" end="00:00:37.946">To</span> <span begin="00:00:37.946" end="00:00:38.280">me</span><span ttm:role="x-translation" xml:lang="zh-Hans">抱住我</span></p>
+      <p begin="00:00:39.374" end="00:00:41.197" itunes:key="L14" ttm:agent="v2"><span begin="00:00:39.374" end="00:00:39.732">Never</span> <span begin="00:00:39.732" end="00:00:39.951">let</span> <span begin="00:00:39.951" end="00:00:40.196">me</span> <span begin="00:00:40.196" end="00:00:40.755">go</span><span ttm:role="x-translation" xml:lang="zh-Hans">永远别放开我</span></p>
+      <p begin="00:00:41.197" end="00:00:42.906" itunes:key="L15" ttm:agent="v2"><span begin="00:00:41.197" end="00:00:41.452">Right</span> <span begin="00:00:41.452" end="00:00:41.655">here</span> <span begin="00:00:41.655" end="00:00:41.851">in</span> <span begin="00:00:41.851" end="00:00:42.204">your</span> <span begin="00:00:42.204" end="00:00:42.667">arms</span><span ttm:role="x-translation" xml:lang="zh-Hans">就在你的怀里</span></p>
+      <p begin="00:00:42.906" end="00:01:19.925" itunes:key="L16" ttm:agent="v2"><span begin="00:00:42.906" end="00:00:43.079">That's</span> <span begin="00:00:43.079" end="00:00:43.314">where</span> <span begin="00:00:43.314" end="00:00:43.611">I</span> <span begin="00:00:43.611" end="00:00:44.201">wanna</span> <span begin="00:00:44.201" end="00:00:44.596">be</span><span ttm:role="x-translation" xml:lang="zh-Hans">那里就是我想停留的地方</span></p>
+      <p begin="00:01:19.925" end="00:01:21.355" itunes:key="L17" ttm:agent="v2"><span begin="00:01:19.925" end="00:01:20.261">Close</span> <span begin="00:01:20.261" end="00:01:20.548">your</span> <span begin="00:01:20.548" end="00:01:21.355">eyes</span></p>
+      <p begin="00:01:21.355" end="00:01:23.038" itunes:key="L18" ttm:agent="v2"><span begin="00:01:21.355" end="00:01:21.885">Only</span> <span begin="00:01:21.885" end="00:01:22.276">got</span> <span begin="00:01:22.276" end="00:01:22.584">one</span> <span begin="00:01:22.584" end="00:01:23.038">night</span><span ttm:role="x-translation" xml:lang="zh-Hans">只剩这一夜</span></p>
+      <p begin="00:01:23.038" end="00:01:25.283" itunes:key="L19" ttm:agent="v2"><span begin="00:01:23.038" end="00:01:23.253">Just</span> <span begin="00:01:23.253" end="00:01:23.446">put</span> <span begin="00:01:23.446" end="00:01:23.733">your</span> <span begin="00:01:23.733" end="00:01:24.215">trust</span> <span begin="00:01:24.215" end="00:01:24.523">in</span> <span begin="00:01:24.523" end="00:01:24.842">me</span></p>
+      <p begin="00:01:25.283" end="00:01:27.088" itunes:key="L20" ttm:agent="v2"><span begin="00:01:25.283" end="00:01:25.500">Give</span> <span begin="00:01:25.500" end="00:01:25.795">me</span> <span begin="00:01:25.795" end="00:01:27.088">everything</span><span ttm:role="x-translation" xml:lang="zh-Hans">把一切都给我</span></p>
+      <p begin="00:01:27.088" end="00:01:29.073" itunes:key="L21" ttm:agent="v2"><span begin="00:01:27.088" end="00:01:27.311">I</span> <span begin="00:01:27.311" end="00:01:27.505">need</span> <span begin="00:01:27.505" end="00:01:27.772">your</span> <span begin="00:01:27.772" end="00:01:28.166">love</span> <span begin="00:01:28.166" end="00:01:29.073">tonight</span></p>
+      <p begin="00:01:29.073" end="00:01:31.255" itunes:key="L22" ttm:agent="v2"><span begin="00:01:29.073" end="00:01:29.291">So</span> <span begin="00:01:29.291" end="00:01:29.790">baby</span> <span begin="00:01:29.790" end="00:01:30.148">please</span> <span begin="00:01:30.148" end="00:01:30.488">don't</span> <span begin="00:01:30.488" end="00:01:31.018">fight</span> <span begin="00:01:31.018" end="00:01:31.255">it</span><span ttm:role="x-translation" xml:lang="zh-Hans">所以宝贝别抗拒</span></p>
+      <p begin="00:01:31.255" end="00:01:32.961" itunes:key="L23" ttm:agent="v2"><span begin="00:01:31.255" end="00:01:31.495">Put</span> <span begin="00:01:31.495" end="00:01:31.744">your</span> <span begin="00:01:31.744" end="00:01:32.126">trust</span> <span begin="00:01:32.126" end="00:01:32.452">in</span> <span begin="00:01:32.452" end="00:01:32.779">me</span><span ttm:role="x-translation" xml:lang="zh-Hans">相信我吧</span></p>
+      <p begin="00:01:32.961" end="00:01:34.989" itunes:key="L24" ttm:agent="v2"><span begin="00:01:32.961" end="00:01:33.191">I'll</span> <span begin="00:01:33.191" end="00:01:33.380">give</span> <span begin="00:01:33.380" end="00:01:33.667">you</span> <span begin="00:01:33.667" end="00:01:34.989">everything</span><span ttm:role="x-translation" xml:lang="zh-Hans">我会给你我的一切</span></p>
+      <p begin="00:01:34.989" end="00:01:40.973" itunes:key="L25" ttm:agent="v2"><span begin="00:01:34.989" end="00:01:35.444">So</span> <span begin="00:01:35.444" end="00:01:37.584">hold</span> <span begin="00:01:37.584" end="00:01:38.900">on</span> <span begin="00:01:38.900" end="00:01:39.324">to</span> <span begin="00:01:39.324" end="00:01:39.845">me</span><span ttm:role="x-translation" xml:lang="zh-Hans">所以紧紧抱住我</span></p>
+      <p begin="00:01:40.973" end="00:01:42.749" itunes:key="L26" ttm:agent="v1"><span begin="00:01:40.973" end="00:01:41.305">To</span> <span begin="00:01:41.305" end="00:01:41.747">me</span><span ttm:role="x-translation" xml:lang="zh-Hans">抱住我</span></p>
+      <p begin="00:01:42.749" end="00:01:44.663" itunes:key="L27" ttm:agent="v2"><span begin="00:01:42.749" end="00:01:43.145">Never</span> <span begin="00:01:43.145" end="00:01:43.362">let</span> <span begin="00:01:43.362" end="00:01:43.633">me</span> <span begin="00:01:43.633" end="00:01:44.135">go</span><span ttm:role="x-translation" xml:lang="zh-Hans">永远别放开我</span></p>
+      <p begin="00:01:44.663" end="00:01:46.461" itunes:key="L28" ttm:agent="v2"><span begin="00:01:44.663" end="00:01:44.882">Right</span> <span begin="00:01:44.882" end="00:01:45.092">here</span> <span begin="00:01:45.092" end="00:01:45.291">in</span> <span begin="00:01:45.291" end="00:01:45.580">your</span> <span begin="00:01:45.580" end="00:01:46.071">arms</span><span ttm:role="x-translation" xml:lang="zh-Hans">就在你的怀里</span></p>
+      <p begin="00:01:46.461" end="00:01:48.724" itunes:key="L29" ttm:agent="v2"><span begin="00:01:46.461" end="00:01:46.681">That's</span> <span begin="00:01:46.681" end="00:01:46.899">where</span> <span begin="00:01:46.899" end="00:01:47.139">I</span> <span begin="00:01:47.139" end="00:01:47.684">wanna</span> <span begin="00:01:47.684" end="00:01:48.153">be</span><span ttm:role="x-translation" xml:lang="zh-Hans">那里就是我想停留的地方</span></p>
+      <p begin="00:01:48.724" end="00:01:50.785" itunes:key="L30" ttm:agent="v1"><span begin="00:01:48.724" end="00:01:48.908">Where</span> <span begin="00:01:48.908" end="00:01:49.097">I</span> <span begin="00:01:49.097" end="00:01:49.600">wanna</span> <span begin="00:01:49.600" end="00:01:49.867">be</span><span ttm:role="x-translation" xml:lang="zh-Hans">我想停留的地方</span></p>
+      <p begin="00:01:50.785" end="00:01:56.860" itunes:key="L31" ttm:agent="v2"><span begin="00:01:50.785" end="00:01:51.389">So</span> <span begin="00:01:51.389" end="00:01:53.446">hold</span> <span begin="00:01:53.446" end="00:01:54.826">on</span> <span begin="00:01:54.826" end="00:01:55.312">to</span> <span begin="00:01:55.312" end="00:01:55.603">me</span><span ttm:role="x-translation" xml:lang="zh-Hans">所以紧紧抱住我</span></p>
+      <p begin="00:01:56.860" end="00:01:58.582" itunes:key="L32" ttm:agent="v1"><span begin="00:01:56.860" end="00:01:57.292">To</span> <span begin="00:01:57.292" end="00:01:57.591">me</span><span ttm:role="x-translation" xml:lang="zh-Hans">抱住我</span></p>
+      <p begin="00:01:58.582" end="00:02:00.555" itunes:key="L33" ttm:agent="v2"><span begin="00:01:58.582" end="00:01:58.803">Look</span> <span begin="00:01:58.803" end="00:01:59.073">me</span> <span begin="00:01:59.073" end="00:01:59.295">in</span> <span begin="00:01:59.295" end="00:01:59.564">the</span> <span begin="00:01:59.564" end="00:02:00.104">eyes</span><span ttm:role="x-translation" xml:lang="zh-Hans">看着我的双眼</span></p>
+      <p begin="00:02:00.555" end="00:02:02.533" itunes:key="L34" ttm:agent="v2"><span begin="00:02:00.555" end="00:02:00.976">Under</span> <span begin="00:02:00.976" end="00:02:01.198">the</span> <span begin="00:02:01.198" end="00:02:01.485">night</span> <span begin="00:02:01.485" end="00:02:02.305">skys</span><span ttm:role="x-translation" xml:lang="zh-Hans">在夜空之下</span></p>
+      <p begin="00:02:02.533" end="00:03:00.567" itunes:key="L35" ttm:agent="v2"><span begin="00:02:02.533" end="00:02:02.790">For</span> <span begin="00:02:02.790" end="00:02:03.730">eternity</span><span ttm:role="x-translation" xml:lang="zh-Hans">直到永恒</span></p>
+      <p begin="00:03:00.567" end="00:03:08.266" itunes:key="L36" ttm:agent="v1"><span begin="00:03:00.567" end="00:03:00.768">Give</span> <span begin="00:03:00.768" end="00:03:01.059">me</span> <span begin="00:03:01.059" end="00:03:02.185">everything</span><span ttm:role="x-translation" xml:lang="zh-Hans">把一切都给我</span></p>
+      <p begin="00:03:08.266" end="00:03:09.987" itunes:key="L37" ttm:agent="v1"><span begin="00:03:08.266" end="00:03:08.467">I'll</span> <span begin="00:03:08.467" end="00:03:08.647">give</span> <span begin="00:03:08.647" end="00:03:08.975">you</span> <span begin="00:03:08.975" end="00:03:09.987">everything</span><span ttm:role="x-translation" xml:lang="zh-Hans">我会给你我的一切</span></p>
+    </div>
+  </body>
+</tt>
