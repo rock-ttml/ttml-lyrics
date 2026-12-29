@@ -4,9 +4,9 @@
 
 <h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>68 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>69 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a></p>
-<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%EC%B2%AB%20%EB%88%88%20%28%E5%88%9D%E9%9B%AA%29%20-%20EXO.ttml"><b>첫&nbsp;눈&nbsp;(初雪)</b>&nbsp;·&nbsp;EXO</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Beauty%20and%20a%20Beat%20%28feat.%20Nicki%20Minaj%29%20-%20Justin%20Bieber.ttml"><b>Beauty&nbsp;and&nbsp;a&nbsp;Beat&nbsp;(feat.&nbsp;Nicki&nbsp;Minaj)</b>&nbsp;·&nbsp;Justin&nbsp;Bieber</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E6%AC%A2%E5%96%9C%E5%B0%B1%E5%A5%BD%20-%20%E9%99%88%E9%9B%B7.ttml"><b>欢喜就好</b>&nbsp;·&nbsp;陈雷</a></sub></p>
+<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=H%C3%A5ll%20om%20mig%20-%20Nanne.ttml"><b>Håll&nbsp;om&nbsp;mig</b>&nbsp;·&nbsp;Nanne</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%EC%B2%AB%20%EB%88%88%20%28%E5%88%9D%E9%9B%AA%29%20-%20EXO.ttml"><b>첫&nbsp;눈&nbsp;(初雪)</b>（替换）&nbsp;·&nbsp;EXO</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Beauty%20and%20a%20Beat%20%28feat.%20Nicki%20Minaj%29%20-%20Justin%20Bieber.ttml"><b>Beauty&nbsp;and&nbsp;a&nbsp;Beat&nbsp;(feat.&nbsp;Nicki&nbsp;Minaj)</b>&nbsp;·&nbsp;Justin&nbsp;Bieber</a></sub></p>
 
 | 歌曲 | 下载 |
 | --- | :---: |
@@ -22,6 +22,7 @@
 | [**Gameboy**](https://rock-ttml.github.io/ttml-editor/?preview=Gameboy%20-%20KATSEYE.ttml)<br><sub>KATSEYE</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Gameboy%20-%20KATSEYE.ttml) |
 | [**golden hour**](https://rock-ttml.github.io/ttml-editor/?preview=golden%20hour%20-%20JVKE.ttml)<br><sub>JVKE</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=golden%20hour%20-%20JVKE.ttml) |
 | [**Hold On**](https://rock-ttml.github.io/ttml-editor/?preview=Hold%20On%20-%20Fadi.ttml)<br><sub>Fadi</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Hold%20On%20-%20Fadi.ttml) |
+| [**Håll om mig**](https://rock-ttml.github.io/ttml-editor/?preview=H%C3%A5ll%20om%20mig%20-%20Nanne.ttml)<br><sub>Nanne</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=H%C3%A5ll%20om%20mig%20-%20Nanne.ttml) |
 | [**Kirari**](https://rock-ttml.github.io/ttml-editor/?preview=Kirari%20-%20%E8%97%A4%E4%BA%95%E9%A3%8E.ttml)<br><sub>藤井风</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Kirari%20-%20%E8%97%A4%E4%BA%95%E9%A3%8E.ttml) |
 | [**Lemon**](https://rock-ttml.github.io/ttml-editor/?preview=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml)<br><sub>米津玄師</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Lemon%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%EF%BC%88%E5%86%85%E5%B5%8CTTML%EF%BC%89.ttml) |
 | [**Lollipop (Yum bi dum like Bubblegum)**](https://rock-ttml.github.io/ttml-editor/?preview=Lollipop%20%28Yum%20bi%20dum%20like%20Bubblegum%29%20-%20CHROMANCE.ttml)<br><sub>CHROMANCE</sub> | [⬇&nbsp;下载](https://rock-ttml.github.io/ttml-editor/?download=Lollipop%20%28Yum%20bi%20dum%20like%20Bubblegum%29%20-%20CHROMANCE.ttml) |
