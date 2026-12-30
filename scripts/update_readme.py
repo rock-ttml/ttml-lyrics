@@ -374,10 +374,10 @@ def build_readme(files, releases, per_user):
         # 不用发行版安全名附件（中文名会被 GitHub 改掉）。
         # 点歌名即预览，不再单设 ▶ 预览列与编号列。
         download_url = TOOL_URL + "?download=" + quote(f.name)
-        # 下载列只写短词「⬇ 下载」：列窄也不折成两行，每行一个词整齐。
+        # 下载列只写短词「下载」：列窄也不折成两行，每行一个词整齐。
         track_rows.append(
             f"| {track_cell(song, artist, preview_url)} "
-            f"| [⬇&nbsp;下载]({download_url}) |")
+            f"| [下载]({download_url}) |")
     if not track_rows:
         track_rows = ["| 暂无歌词，期待第一首贡献 |  |"]
 
@@ -397,7 +397,7 @@ def build_readme(files, releases, per_user):
 <h2 align="center">TTML 歌词库</h2>
 
 <p align="center"><sub>{len(files)} 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
-<p align="center"><a href="{TOOL_URL}?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a></p>
+<p align="center"><a href="{TOOL_URL}?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a> <a href="https://modelscope.cn/studios/rockdev2003/ttml-editor"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-mirror.svg" alt="大陆镜像" height="30"></a></p>
 {recent_line}
 | 歌曲 | 下载 |
 | --- | :---: |
