@@ -397,7 +397,7 @@ def build_readme(files, releases, per_user):
 <h2 align="center">TTML 歌词库</h2>
 
 <p align="center"><sub>{len(files)} 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
-<p align="center"><a href="{TOOL_URL}?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a> <a href="https://modelscope.cn/studios/rockdev2003/ttml-editor"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-mirror.svg" alt="大陆镜像" height="30"></a></p>
+<p align="center"><a href="{TOOL_URL}?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a> <a href="https://modelscope.cn/studios/rockdev2003/ttml-editor"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-mirror.svg" alt="大陆镜像" height="30"></a> <a href="https://ttml-editor-e07.pages.dev"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-cloudflare.svg" alt="Cloudflare 海外入口" title="Cloudflare 海外入口，大陆直连不保证" height="30"></a></p>
 {recent_line}
 | 歌曲 | 下载 |
 | --- | :---: |
