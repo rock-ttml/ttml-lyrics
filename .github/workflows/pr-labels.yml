@@ -43,16 +43,19 @@ jobs:
           status=""
           i=0
           gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}/files" --paginate \
-            --jq '.[] | select(.filename | endswith(".ttml")) | [.status, .raw_url] | @tsv' \
-          | while IFS=$'\t' read -r st url; do
+            --jq '.[] | select(.filename | endswith(".ttml")) | [.status, .filename, .raw_url] | @tsv' \
+          | while IFS=$'\t' read -r st fname url; do
               [ "$st" = "removed" ] && continue
               i=$((i+1))
+              # 保留原文件名：歌手等元数据标签要从「歌名 - 歌手」读，
+              # 临时改名 1.ttml 会把歌手读丢
+              base=$(basename "$fname")
               if curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" "$url" \
-                  -o "/tmp/pr-ttml/${i}.ttml"; then
+                  -o "/tmp/pr-ttml/${base}"; then
                 echo "$st" > "/tmp/pr-ttml/${i}.status"
               else
                 echo "::warning::下载 PR 歌词文件失败，跳过该文件打标签"
-                rm -f "/tmp/pr-ttml/${i}.ttml"
+                rm -f "/tmp/pr-ttml/${base}"
               fi
             done
           ls /tmp/pr-ttml/*.ttml >/dev/null 2>&1 || { echo "无 .ttml 文件，跳过"; exit 0; }

@@ -44,6 +44,7 @@ jobs:
           TARGET: ${{ inputs.target }}
         run: |
           python3 - <<'PY'
+          import base64
           import hashlib
           import json
           import os
@@ -600,7 +601,7 @@ jobs:
               if not labels:
                   return ""
               chips = " ".join(f"`{name}`" for name in labels)
-              return f"| 🏷️ 标签 | {chips} |"
+              return f"🏷️ 标签：{chips}"
 
 
           def ensure_labels_in_body(body, path, status=""):
@@ -608,12 +609,13 @@ jobs:
               row = labels_row(path, status, body)
               if not row:
                   return body, False
-              if re.search(r"^\| 🏷️ 标签 \|.*$", body, flags=re.M):
-                  new = re.sub(r"^\| 🏷️ 标签 \|.*$", row, body, count=1, flags=re.M)
+              if re.search(r"^(?:\| 🏷️ 标签 \||🏷️ 标签：).*$", body, flags=re.M):
+                  new = re.sub(r"^(?:\| 🏷️ 标签 \||🏷️ 标签：).*$", row, body,
+                               count=1, flags=re.M)
                   return new, new != body
-              m = re.search(r"^\| 🛠️ 来源 \|.*$", body, flags=re.M)
+              m = re.search(r"^🛠️ 来源.*$|^\| 🛠️ 来源 \|.*$", body, flags=re.M)
               if m:
-                  return body[:m.end()] + "\n" + row + body[m.end():], True
+                  return body[:m.end()] + "\n\n" + row + body[m.end():], True
               m = re.search(r"^\[⬇️", body, flags=re.M)
               if m:
                   return body[:m.start()] + row + "\n\n" + body[m.start():], True
@@ -633,12 +635,60 @@ jobs:
                   print(f"补发行说明标签失败（不阻断）：{e}")
 
 
+          def song_card_md(path, title, artist, who):
+              """读 TTML 元数据生成音乐 SVG 动态卡片并提交进仓库 assets/，
+              返回发行说明里的卡片图 markdown。生成/提交失败退回旧横幅图，
+              不阻断建版。卡片口径与 scripts/song_card.py、工具页一致。"""
+              fallback = ('<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/">'
+                          '<img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/'
+                          'main/assets/release-card.png" width="640" alt="TTML 修改"></a></p>')
+              try:
+                  import importlib.util
+                  spec = importlib.util.spec_from_file_location(
+                      "song_card", "scripts/song_card.py")
+                  card = importlib.util.module_from_spec(spec)
+                  spec.loader.exec_module(card)
+                  meta = card.metadata(path)
+                  if title:
+                      meta["title"] = title
+                  if artist:
+                      meta["artist"] = artist
+                  labels = card.all_labels(path, meta, "added")
+                  svg = card.card_svg(meta, who, labels)
+                  card_path = card.card_filename(Path(path).name)
+                  # 先提交卡片再建发行版，说明里的 raw 链接一发布就能显示；
+                  # 内容没变不重复提交（覆盖/补跑不刷提交记录）
+                  existing = None
+                  try:
+                      existing = api(f"/repos/{REPO}/contents/{card_path}?ref=main")
+                  except Exception:
+                      existing = None
+                  old_svg = ""
+                  if existing and existing.get("content"):
+                      old_svg = base64.b64decode(existing["content"]).decode(
+                          "utf-8", "ignore")
+                  if old_svg != svg:
+                      payload = {"message": f"生成歌曲卡片：{Path(path).stem}",
+                                 "content": base64.b64encode(
+                                     svg.encode()).decode(),
+                                 "branch": "main"}
+                      if existing and existing.get("sha"):
+                          payload["sha"] = existing["sha"]
+                      api(f"/repos/{REPO}/contents/{card_path}",
+                          method="PUT", payload=payload)
+                  version = hashlib.sha1(svg.encode()).hexdigest()[:8]
+                  return (f'<p align="center"><img src="'
+                          f'{card.card_url(Path(path).name, version)}" '
+                          f'width="840" alt="{md_escape(Path(path).stem)}"></p>')
+              except Exception as e:
+                  print(f"生成歌曲卡片失败（退回横幅图）：{e}")
+                  return fallback
+
+
           def notes_for(path, tag_name="", status=""):
-              # 与 scripts/fix_asset_labels.py build_body 同模板：
-              # 下载按钮指向工具页下载链接（?download=文件名，
-              # 打开工具页自动按完整原文件名下载，与工具页歌单
-              # 「下载文件」同一逻辑）；附件实际名是安全名、
-              # raw 只显示文本，都不作下载按钮。
+              # 与 scripts/fix_asset_labels.py build_body、工具 ghReleaseBody
+              # 同模板：元数据 SVG 动态卡片 + 标题 + 引用 + 一行小字信息 +
+              # 标签行 + 按钮行，不再用表格。下载按钮指向工具页 ?download=。
               name = stem_clean(Path(path).stem)
               parts = re.split(r"\s+[-–—]\s+(?![^\[【]*[\]】])", name, maxsplit=1)
               title = parts[0]
@@ -651,28 +701,20 @@ jobs:
               preview = ("https://rock-ttml.github.io/ttml-editor/?preview="
                          + urllib.parse.quote(Path(path).name))
               _sha, first_who, _when = commit_info()
-              rows = [f"| 🎤 歌名 | {md_escape(title)} |"]
-              if artist:
-                  rows.append(f"| 🌟 歌手 | {md_escape(artist)} |")
-              rows += [
-                  f"| 📄 文件 | `{Path(path).name}` |",
-                  f"| 💾 大小 | {size_text} |",
-                  f"| 🙌 首次发布 | {first_who} |",
-                  "| 🛠️ 来源 | [TTML 修改](https://rock-ttml.github.io/ttml-editor/) 一键贡献 |",
-              ]
+              card_md = song_card_md(path, title, artist, first_who)
+              info = (f"📄 文件 `{Path(path).name}`　·　💾 {size_text}　·　"
+                      f"🙌 首次发布 {first_who}　·　🛠️ 来源 "
+                      f"[TTML 修改](https://rock-ttml.github.io/ttml-editor/) 一键贡献")
               _labels = labels_row(path, status or "A")
-              if _labels:
-                  rows.append(_labels)
-              return f"""<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/release-card.png" width="640" alt="TTML 修改"></a></p>
+              labels_block = f"\n{_labels}\n" if _labels else ""
+              return f"""{card_md}
 
           ## 🎵 {md_escape(name)}
 
           > TTML 逐字歌词 · 首次发布歌词 {first_who}
 
-          | 项目 | 内容 |
-          | --- | --- |
-          {chr(10).join(rows)}
-
+          {info}
+          {labels_block}
           [⬇️ **下载歌词**]({download})　[▶️ **预览歌词**]({preview})　[📂 **仓库文件**]({blob})
 
           ---
