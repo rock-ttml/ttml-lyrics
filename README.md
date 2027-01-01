@@ -4,9 +4,9 @@
 
 <h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>81 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>83 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a> <a href="https://modelscope.cn/studios/rockdev2003/ttml-editor"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-mirror.svg" alt="大陆镜像" height="30"></a> <a href="https://ttml-editor-e07.pages.dev"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-cloudflare.svg" alt="Cloudflare 海外入口" title="Cloudflare 海外入口，大陆直连不保证" height="30"></a></p>
-<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E3%82%BF%E3%82%AF%E3%83%88%20%28%E6%8C%87%E6%8C%A5%E6%A3%92%29%20-%20ryo%20%E3%81%BE%E3%81%B5%E3%81%BE%E3%81%B5%20gaku.ttml"><b>タクト&nbsp;(指挥棒)</b>&nbsp;·&nbsp;ryo&nbsp;まふまふ&nbsp;gaku</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E5%91%BD%E3%81%AB%E5%AB%8C%E3%82%8F%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B%E3%80%82%20-%20%E3%81%BE%E3%81%B5%E3%81%BE%E3%81%B5.ttml"><b>命に嫌われている。</b>&nbsp;·&nbsp;まふまふ</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E9%95%9C%E8%8A%B1%E6%B0%B4%E6%9C%88%20-%20%E3%81%BE%E3%81%B5%E3%81%BE%E3%81%B5.ttml"><b>镜花水月</b>&nbsp;·&nbsp;まふまふ</a></sub></p>
+<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%EC%97%B0%EC%95%A0%EC%9D%98%20%EC%A1%B0%EA%B1%B4%20%28LOVE%20OPTIONS%29%20-%20BESTie.ttml"><b>연애의&nbsp;조건&nbsp;(LOVE&nbsp;OPTIONS)</b>&nbsp;·&nbsp;BESTie</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E3%81%B2%E3%81%A8%E3%82%82%E3%81%A9%E3%81%8D%20-%20%E3%81%BE%E3%81%B5%E3%81%BE%E3%81%B5.ttml"><b>ひともどき</b>&nbsp;·&nbsp;まふまふ</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E3%82%BF%E3%82%AF%E3%83%88%20%28%E6%8C%87%E6%8C%A5%E6%A3%92%29%20-%20ryo%20%E3%81%BE%E3%81%B5%E3%81%BE%E3%81%B5%20gaku.ttml"><b>タクト&nbsp;(指挥棒)</b>&nbsp;·&nbsp;ryo&nbsp;まふまふ&nbsp;gaku</a></sub></p>
 
 | 歌曲 | 下载 |
 | --- | :---: |
@@ -48,6 +48,7 @@
 | [**Unstoppable**](https://rock-ttml.github.io/ttml-editor/?preview=Unstoppable%20-%20Sia%20Furler.ttml)<br><sub>Sia Furler</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=Unstoppable%20-%20Sia%20Furler.ttml) |
 | [**Waka Waka (This Time for Africa)**](https://rock-ttml.github.io/ttml-editor/?preview=Waka%20Waka%20%28This%20Time%20for%20Africa%29%20-%20Shakira%20Freshlyground.ttml)<br><sub>Shakira Freshlyground</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=Waka%20Waka%20%28This%20Time%20for%20Africa%29%20-%20Shakira%20Freshlyground.ttml) |
 | [**Zoo**](https://rock-ttml.github.io/ttml-editor/?preview=Zoo%20-%20Disney%20Shakira.ttml)<br><sub>Disney Shakira</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=Zoo%20-%20Disney%20Shakira.ttml) |
+| [**ひともどき**](https://rock-ttml.github.io/ttml-editor/?preview=%E3%81%B2%E3%81%A8%E3%82%82%E3%81%A9%E3%81%8D%20-%20%E3%81%BE%E3%81%B5%E3%81%BE%E3%81%B5.ttml)<br><sub>まふまふ</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=%E3%81%B2%E3%81%A8%E3%82%82%E3%81%A9%E3%81%8D%20-%20%E3%81%BE%E3%81%B5%E3%81%BE%E3%81%B5.ttml) |
 | [**ソシアルイル**](https://rock-ttml.github.io/ttml-editor/?preview=%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB%20-%20%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%20v%20flower%20manika.ttml)<br><sub>初音ミク v flower manika</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=%E3%82%BD%E3%82%B7%E3%82%A2%E3%83%AB%E3%82%A4%E3%83%AB%20-%20%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%20v%20flower%20manika.ttml) |
 | [**タクト (指挥棒)**](https://rock-ttml.github.io/ttml-editor/?preview=%E3%82%BF%E3%82%AF%E3%83%88%20%28%E6%8C%87%E6%8C%A5%E6%A3%92%29%20-%20ryo%20%E3%81%BE%E3%81%B5%E3%81%BE%E3%81%B5%20gaku.ttml)<br><sub>ryo まふまふ gaku</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=%E3%82%BF%E3%82%AF%E3%83%88%20%28%E6%8C%87%E6%8C%A5%E6%A3%92%29%20-%20ryo%20%E3%81%BE%E3%81%B5%E3%81%BE%E3%81%B5%20gaku.ttml) |
 | [**タングステン**](https://rock-ttml.github.io/ttml-editor/?preview=%E3%82%BF%E3%83%B3%E3%82%B0%E3%82%B9%E3%83%86%E3%83%B3%20-%20LIL%20LEAGUE%20from%20EXILE%20TRIBE.ttml)<br><sub>LIL LEAGUE from EXILE TRIBE</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=%E3%82%BF%E3%83%B3%E3%82%B0%E3%82%B9%E3%83%86%E3%83%B3%20-%20LIL%20LEAGUE%20from%20EXILE%20TRIBE.ttml) |
@@ -89,13 +90,14 @@
 | [**赤と青**](https://rock-ttml.github.io/ttml-editor/?preview=%E8%B5%A4%E3%81%A8%E9%9D%92%20-%20ROTH%20BART%20BARON.ttml)<br><sub>ROTH BART BARON</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=%E8%B5%A4%E3%81%A8%E9%9D%92%20-%20ROTH%20BART%20BARON.ttml) |
 | [**踊り子**](https://rock-ttml.github.io/ttml-editor/?preview=%E8%B8%8A%E3%82%8A%E5%AD%90%20-%20Vaundy.ttml)<br><sub>Vaundy</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=%E8%B8%8A%E3%82%8A%E5%AD%90%20-%20Vaundy.ttml) |
 | [**镜花水月**](https://rock-ttml.github.io/ttml-editor/?preview=%E9%95%9C%E8%8A%B1%E6%B0%B4%E6%9C%88%20-%20%E3%81%BE%E3%81%B5%E3%81%BE%E3%81%B5.ttml)<br><sub>まふまふ</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=%E9%95%9C%E8%8A%B1%E6%B0%B4%E6%9C%88%20-%20%E3%81%BE%E3%81%B5%E3%81%BE%E3%81%B5.ttml) |
+| [**연애의 조건 (LOVE OPTIONS)**](https://rock-ttml.github.io/ttml-editor/?preview=%EC%97%B0%EC%95%A0%EC%9D%98%20%EC%A1%B0%EA%B1%B4%20%28LOVE%20OPTIONS%29%20-%20BESTie.ttml)<br><sub>BESTie</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=%EC%97%B0%EC%95%A0%EC%9D%98%20%EC%A1%B0%EA%B1%B4%20%28LOVE%20OPTIONS%29%20-%20BESTie.ttml) |
 | [**첫 눈 (初雪)**](https://rock-ttml.github.io/ttml-editor/?preview=%EC%B2%AB%20%EB%88%88%20%28%E5%88%9D%E9%9B%AA%29%20-%20EXO.ttml)<br><sub>EXO</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=%EC%B2%AB%20%EB%88%88%20%28%E5%88%9D%E9%9B%AA%29%20-%20EXO.ttml) |
 | [**Зая**](https://rock-ttml.github.io/ttml-editor/?preview=%D0%97%D0%B0%D1%8F%20-%20%D0%91%D0%B0%D0%BC%D0%B1%D0%B8%D0%BD%D1%82%D0%BE%D0%BD.ttml)<br><sub>Бамбинтон</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=%D0%97%D0%B0%D1%8F%20-%20%D0%91%D0%B0%D0%BC%D0%B1%D0%B8%D0%BD%D1%82%D0%BE%D0%BD.ttml) |
 
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 81 首 · 810 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 1 首 · 10 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
