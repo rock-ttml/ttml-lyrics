@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tt xmlns="http://www.w3.org/ns/ttml" xmlns:itunes="http://music.apple.com/lyric-ttml-internal" itunes:timing="Word" xmlns:ttm="http://www.w3.org/ns/ttml#metadata">
+<tt xmlns="http://www.w3.org/ns/ttml" xmlns:itunes="http://music.apple.com/lyric-ttml-internal" xmlns:ttm="http://www.w3.org/ns/ttml#metadata" itunes:timing="Word">
   <head>
     <metadata>
       <itunes:iTunesMetadata>
@@ -1032,12 +1032,7 @@
         <span begin="00:04:44.102" end="00:04:44.605">达</span>
       </p>
       <p begin="00:04:44.915" end="00:04:47.658" itunes:key="L165">
-        <span begin="00:04:44.915" end="00:04:45.245">Never</span>
-        <span begin="00:04:45.245" end="00:04:45.903">stop</span>
-        <span begin="00:04:45.903" end="00:04:46.894">wandering</span>
-        <span begin="00:04:46.894" end="00:04:47.170">rain</span>
-        <span begin="00:04:47.170" end="00:04:47.471">or</span>
-        <span begin="00:04:47.471" end="00:04:47.658">shine</span>
+        <span begin="00:04:44.915" end="00:04:45.245">Never</span> <span begin="00:04:45.245" end="00:04:45.903">stop</span> <span begin="00:04:45.903" end="00:04:46.894">wandering</span> <span begin="00:04:46.894" end="00:04:47.170">rain</span> <span begin="00:04:47.170" end="00:04:47.471">or</span> <span begin="00:04:47.471" end="00:04:47.658">shine</span>
       <span ttm:role="x-translation" xml:lang="zh-Hans">【海都家族】马可波罗-杜明锡 ｜ 无论晴雨 永不止步</span></p>
       <p begin="00:04:48.195" end="00:04:52.596" itunes:key="L167">
         <span begin="00:04:48.195" end="00:04:48.513">剑</span>
