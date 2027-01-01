@@ -932,15 +932,11 @@ def build_body(title, song, artist, target_file, contributor, sources,
     info_bits.append("🛠️ 来源 [TTML 修改](https://rock-ttml.github.io/ttml-editor/) 一键贡献")
     if meta_line:
         info_bits.append(meta_line)
-    lines = [
-        card_md,
-        "",
-        f"## 🎵 {md_escape(title)}",
-        "",
-        quote,
-        "",
-        "　·　".join(info_bits),
-    ]
+    # 精简版（meta-full）：卡片为主，只留标题/元数据一行/标签/按钮/
+    # 感谢/覆盖记录，删引用行与文件大小来源堆砌。
+    lines = [card_md, "", f"## 🎵 {md_escape(title)}"]
+    if meta_line:
+        lines += ["", meta_line]
     _labels = release_labels_row(target_file, keep_overwrite, existing_body)
     if _labels:
         lines += ["", _labels]
