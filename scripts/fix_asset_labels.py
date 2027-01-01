@@ -737,6 +737,114 @@ def release_labels_row(target_file, keep_overwrite=(), existing_body=""):
     return f"🏷️ 标签：{chips}"
 
 
+def build_body_legacy(title, song, artist, target_file, contributor, sources,
+               keep_overwrite=(), tag_name="", existing_body=""):
+    # 发行说明美化标准（与网页端 ghReleaseBody、工作流 notes_for
+    # 同一模板，改一处须三处同步）：标题+引用+emoji 表格+按钮行，
+    # 来源只显示域名不裸露长链接，覆盖记录 ### 🕘 分节
+    quoted = urllib.parse.quote(target_file)
+    # 下载链接 = 工具页下载（?download=文件名）：打开工具页
+    # 自动按完整原文件名下载，与工具页歌单「下载文件」同一
+    # 逻辑；附件实际名是安全名、raw 只显示文本，都不用。
+    # tag_name 参数保留兼容调用方，不再拼附件直链。
+    download = ("https://rock-ttml.github.io/ttml-editor/?download=" + quoted)
+    blob = f"https://github.com/{REPO}/blob/main/{quoted}"
+    preview = ("https://rock-ttml.github.io/ttml-editor/?preview=" + quoted)
+    who = contributor if contributor and contributor != "—" else ""
+    size_row = ""
+    try:
+        size = (ROOT / target_file).stat().st_size
+        size_text = f"{size / 1024:.1f} KB" if size >= 1024 else f"{size} 字节"
+        size_row = f"| 💾 大小 | {size_text} |\n"
+    except OSError:
+        pass
+    # 覆盖贡献者（去重、保序），感谢段一并致谢
+    ow_who = []
+    ow_latest = ""
+    for ln in keep_overwrite:
+        m = re.search(r"覆盖贡献者\s*@([A-Za-z0-9][A-Za-z0-9-]*)", ln)
+        if m:
+            ow_latest = "@" + m.group(1)
+            if ow_latest not in ow_who:
+                ow_who.append(ow_latest)
+    # 替换合并换文案：已有覆盖记录就不再写「首次发布」打头，
+    # 改明说已替换更新及最近一次替换的贡献者；首次发布者仍在
+    # 表格「首次发布」行保留，不被覆盖贡献者顶替。
+    if keep_overwrite:
+        quote = "> TTML 逐字歌词 · 已替换更新" + (
+            f"（覆盖贡献者 {ow_latest}）" if ow_latest else "")
+    else:
+        quote = "> TTML 逐字歌词" + (f" · 首次发布歌词 {who}" if who else "")
+    lines = [
+        # 发行说明顶部 PNG 卡片（邮件可渲染、圆角透明），仓库内 assets/release-card.png
+        '<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/">'
+        '<img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/'
+        'main/assets/release-card.png" width="640" '
+        'alt="TTML 修改"></a></p>',
+        "",
+        f"## 🎵 {md_escape(title)}",
+        "",
+        quote,
+        "",
+        "| 项目 | 内容 |",
+        "| --- | --- |",
+        f"| 🎤 歌名 | {md_escape(song)} |",
+    ]
+    if artist:
+        lines.append(f"| 🌟 歌手 | {md_escape(artist)} |")
+    lines += [
+        f"| 📄 文件 | `{target_file.replace('`', '')}` |",
+    ]
+    if size_row:
+        lines.append(size_row.rstrip("\n"))
+    if who:
+        lines.append(f"| 🙌 首次发布 | {who} |")
+    if keep_overwrite and ow_latest:
+        lines.append(f"| 🔄 替换更新 | {ow_latest}（最近一次） |")
+    _times = [t for t in (_line_time(ln) for ln in keep_overwrite) if t]
+    if _times:
+        lines.append("| 🕘 最近修改 | "
+                     + max(_times).strftime("%Y-%m-%d %H:%M:%S")
+                     + "（北京时间） |")
+    lines += [
+        "| 🛠️ 来源 | [TTML 修改](https://rock-ttml.github.io/ttml-editor/) 一键贡献 |",
+    ]
+    _labels = release_labels_row(target_file, keep_overwrite, existing_body)
+    if _labels:
+        lines.append(_labels)
+    lines += [
+        "",
+        f"[⬇️ **下载歌词**]({download})　[▶️ **预览歌词**]({preview})　"
+        f"[📂 **仓库文件**]({blob})",
+        "",
+        "---",
+        "",
+        "点「下载歌词」会打开工具页并按原文件名自动下载，"
+        "下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。"
+        "想贡献你的歌词：打开 [TTML 修改]"
+        "(https://rock-ttml.github.io/ttml-editor/)，"
+        "登录 GitHub 后一键贡献即可。",
+    ]
+    thanks = []
+    if who.startswith("@"):
+        thanks.append(f"感谢 {who} 首次发布这首歌词")
+    others = [w for w in ow_who if w != who]
+    if others:
+        thanks.append("感谢 " + "、".join(others) + " 替换更新、完善这首歌词")
+    elif who.startswith("@") and ow_who:
+        thanks.append(f"也感谢 {who} 后续替换更新")
+    if thanks:
+        lines += ["", "> 💖 **感谢投稿人**　" + "；".join(thanks)
+                  + "。每一份投稿，都让曲库更完整一点，谢谢你们。"]
+    if sources:
+        lines += ["", f"**🔗 歌词来源**　{source_links_md(sources)}"]
+    if keep_overwrite:
+        lines += ["", "---", "", "### 🕘 覆盖记录", ""] + \
+            [f"- {ln}" for ln in keep_overwrite] + change_table_md(keep_overwrite)
+    return "\n".join(lines) + "\n"
+
+
+
 def build_body(title, song, artist, target_file, contributor, sources,
                keep_overwrite=(), tag_name="", existing_body=""):
     # 发行说明美化标准（与网页端 ghReleaseBody、工作流 notes_for
@@ -744,6 +852,15 @@ def build_body(title, song, artist, target_file, contributor, sources,
     # （scripts/song_card.py 读 TTML 元数据生成，存 assets/card-*.svg）
     # + 标题 + 引用 + 一行小字信息 + 标签行 + 按钮行，不再用表格；
     # 来源只显示域名不裸露长链接，覆盖记录 ### 🕘 分节。
+    # 旧发行版不回改：已有说明是旧表格样式且没卡片的，保持旧模板
+    # 规范化（覆盖记录/感谢照常更新），不批量把旧版刷成卡片；
+    # 新建/补建与已是卡片样式的走卡片。歌曲真被覆盖更新时，
+    # 工具/工作流那条路会把说明换成卡片。
+    if existing_body and "| 项目 | 内容 |" in existing_body \
+            and "assets/card-" not in existing_body:
+        return build_body_legacy(title, song, artist, target_file,
+                                 contributor, sources, keep_overwrite,
+                                 tag_name, existing_body)
     quoted = urllib.parse.quote(target_file)
     download = ("https://rock-ttml.github.io/ttml-editor/?download=" + quoted)
     blob = f"https://github.com/{REPO}/blob/main/{quoted}"
