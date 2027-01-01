@@ -4,7 +4,7 @@
 查全部 releases，逐个规范化：
 - 标题保持原有不改（覆盖更新不重算标题、不加尾随序号），
   只有标题缺失时才补全为「歌名 - 歌手」；
-- 说明改为新样式：标题 + 表格（歌名/歌手/文件/首次发布）+
+- 说明改为新样式：歌曲元数据 SVG 动态卡片 + 标题 + 一行小字信息 +
   下载/预览按钮链接，不露裸长链接，保留原歌词来源链接；
 - 仓库 .ttml 文件名保留原有的歌名/歌手文件名，覆盖时不重命名；
   下载按钮指向工具页下载链接（ttml-editor/?download=文件名，
@@ -726,34 +726,35 @@ def release_labels_row(target_file, keep_overwrite=(), existing_body=""):
     if not keep_overwrite and not any(n in labels for n in keep):
         labels.append("歌词提交")
     if not labels:
-        m = re.search(r"^\| 🏷️ 标签 \|.*$", existing_body or "", flags=re.M)
-        return m.group(0) if m else ""
+        m = re.search(r"^(?:\| 🏷️ 标签 \||🏷️ 标签：).*$",
+                      existing_body or "", flags=re.M)
+        if not m:
+            return ""
+        old = m.group(0)
+        chips = " ".join(f"`{n}`" for n in re.findall(r"`([^`]+)`", old))
+        return f"🏷️ 标签：{chips}" if chips else ""
     chips = " ".join(f"`{name}`" for name in labels)
-    return f"| 🏷️ 标签 | {chips} |"
+    return f"🏷️ 标签：{chips}"
 
 
 def build_body(title, song, artist, target_file, contributor, sources,
                keep_overwrite=(), tag_name="", existing_body=""):
     # 发行说明美化标准（与网页端 ghReleaseBody、工作流 notes_for
-    # 同一模板，改一处须三处同步）：标题+引用+emoji 表格+按钮行，
-    # 来源只显示域名不裸露长链接，覆盖记录 ### 🕘 分节
+    # 同一模板，改一处须三处同步）：歌曲元数据音乐 SVG 动态卡片
+    # （scripts/song_card.py 读 TTML 元数据生成，存 assets/card-*.svg）
+    # + 标题 + 引用 + 一行小字信息 + 标签行 + 按钮行，不再用表格；
+    # 来源只显示域名不裸露长链接，覆盖记录 ### 🕘 分节。
     quoted = urllib.parse.quote(target_file)
-    # 下载链接 = 工具页下载（?download=文件名）：打开工具页
-    # 自动按完整原文件名下载，与工具页歌单「下载文件」同一
-    # 逻辑；附件实际名是安全名、raw 只显示文本，都不用。
-    # tag_name 参数保留兼容调用方，不再拼附件直链。
     download = ("https://rock-ttml.github.io/ttml-editor/?download=" + quoted)
     blob = f"https://github.com/{REPO}/blob/main/{quoted}"
     preview = ("https://rock-ttml.github.io/ttml-editor/?preview=" + quoted)
     who = contributor if contributor and contributor != "—" else ""
-    size_row = ""
+    size_text = ""
     try:
         size = (ROOT / target_file).stat().st_size
         size_text = f"{size / 1024:.1f} KB" if size >= 1024 else f"{size} 字节"
-        size_row = f"| 💾 大小 | {size_text} |\n"
     except OSError:
         pass
-    # 覆盖贡献者（去重、保序），感谢段一并致谢
     ow_who = []
     ow_latest = ""
     for ln in keep_overwrite:
@@ -762,51 +763,66 @@ def build_body(title, song, artist, target_file, contributor, sources,
             ow_latest = "@" + m.group(1)
             if ow_latest not in ow_who:
                 ow_who.append(ow_latest)
-    # 替换合并换文案：已有覆盖记录就不再写「首次发布」打头，
-    # 改明说已替换更新及最近一次替换的贡献者；首次发布者仍在
-    # 表格「首次发布」行保留，不被覆盖贡献者顶替。
     if keep_overwrite:
         quote = "> TTML 逐字歌词 · 已替换更新" + (
             f"（覆盖贡献者 {ow_latest}）" if ow_latest else "")
+        card_status = f"已替换更新（覆盖贡献者 {ow_latest}）" if ow_latest else "已替换更新"
     else:
         quote = "> TTML 逐字歌词" + (f" · 首次发布歌词 {who}" if who else "")
+        card_status = ""
+    # 生成/刷新元数据卡片（失败退回旧 PNG 横幅，不阻断规范化）
+    card_md = ('<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/">'
+               '<img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/'
+               'main/assets/release-card.png" width="640" '
+               'alt="TTML 修改"></a></p>')
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "song_card", Path(__file__).resolve().parent / "song_card.py")
+        card = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(card)
+        meta = card.metadata(ROOT / target_file)
+        if song:
+            meta["title"] = song
+        if artist:
+            meta["artist"] = artist
+        labels = card.all_labels(ROOT / target_file, meta,
+                                 "overwrite" if keep_overwrite else "added")
+        svg = card.card_svg(meta, who, labels, card_status)
+        out = ROOT / card.card_filename(target_file)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        if not out.exists() or out.read_text(encoding="utf-8") != svg:
+            out.write_text(svg, encoding="utf-8")
+        version = hashlib.sha1(svg.encode()).hexdigest()[:8]
+        card_md = (f'<p align="center"><img src="{card.card_url(target_file, version)}" '
+                   f'width="840" alt="{md_escape(title)}"></p>')
+    except Exception as e:
+        print(f"生成歌曲卡片失败（退回横幅图）：{e}")
+    info_bits = [f"📄 文件 `{target_file.replace('`', '')}`"]
+    if size_text:
+        info_bits.append(f"💾 {size_text}")
+    if who:
+        info_bits.append(f"🙌 首次发布 {who}")
+    if keep_overwrite and ow_latest:
+        info_bits.append(f"🔄 替换更新 {ow_latest}（最近一次）")
+    _times = [t for t in (_line_time(ln) for ln in keep_overwrite) if t]
+    if _times:
+        info_bits.append("🕘 最近修改 "
+                         + max(_times).strftime("%Y-%m-%d %H:%M:%S")
+                         + "（北京时间）")
+    info_bits.append("🛠️ 来源 [TTML 修改](https://rock-ttml.github.io/ttml-editor/) 一键贡献")
     lines = [
-        # 发行说明顶部 PNG 卡片（邮件可渲染、圆角透明），仓库内 assets/release-card.png
-        '<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/">'
-        '<img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/'
-        'main/assets/release-card.png" width="640" '
-        'alt="TTML 修改"></a></p>',
+        card_md,
         "",
         f"## 🎵 {md_escape(title)}",
         "",
         quote,
         "",
-        "| 项目 | 内容 |",
-        "| --- | --- |",
-        f"| 🎤 歌名 | {md_escape(song)} |",
-    ]
-    if artist:
-        lines.append(f"| 🌟 歌手 | {md_escape(artist)} |")
-    lines += [
-        f"| 📄 文件 | `{target_file.replace('`', '')}` |",
-    ]
-    if size_row:
-        lines.append(size_row.rstrip("\n"))
-    if who:
-        lines.append(f"| 🙌 首次发布 | {who} |")
-    if keep_overwrite and ow_latest:
-        lines.append(f"| 🔄 替换更新 | {ow_latest}（最近一次） |")
-    _times = [t for t in (_line_time(ln) for ln in keep_overwrite) if t]
-    if _times:
-        lines.append("| 🕘 最近修改 | "
-                     + max(_times).strftime("%Y-%m-%d %H:%M:%S")
-                     + "（北京时间） |")
-    lines += [
-        "| 🛠️ 来源 | [TTML 修改](https://rock-ttml.github.io/ttml-editor/) 一键贡献 |",
+        "　·　".join(info_bits),
     ]
     _labels = release_labels_row(target_file, keep_overwrite, existing_body)
     if _labels:
-        lines.append(_labels)
+        lines += ["", _labels]
     lines += [
         "",
         f"[⬇️ **下载歌词**]({download})　[▶️ **预览歌词**]({preview})　"
