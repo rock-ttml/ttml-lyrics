@@ -277,6 +277,9 @@ def parse_first_contributor(body):
         m = re.search(r"@([A-Za-z0-9][A-Za-z0-9-]*)", v or "")
         if m and m.group(1) not in ("github-actions",):
             return "@" + m.group(1)
+    m = re.search(r"ttml-meta:[^>]*?first=@([A-Za-z0-9][A-Za-z0-9-]*)", body or "")
+    if m:
+        return "@" + m.group(1)
     for pat in (r"首次发布歌词\s*@([A-Za-z0-9][A-Za-z0-9-]*)",
                 r"由\s*@([A-Za-z0-9][A-Za-z0-9-]*)\s*一键贡献",
                 r"感谢\s*@([A-Za-z0-9][A-Za-z0-9-]*)\s*(?:首次发布|的贡献)"):
@@ -306,6 +309,13 @@ def overwrite_lines(body, created_at=""):
         except ValueError:
             created = None
     out = []
+    # 纯 SVG 说明的隐藏标记里存覆盖记录（不可见，非纯文字展示）
+    mm = re.search(r"ttml-meta:[^>]*?overwrite=([^>]*?)-->", body or "")
+    if mm:
+        for ln in mm.group(1).split(" ;; "):
+            ln = ln.strip()
+            if ln.startswith("覆盖更新") and ln not in out:
+                out.append(ln)
     for ln in (body or "").splitlines():
         if re.match(r"^[-*]?\s*覆盖更新[:：]", ln.strip()):
             line = ln.strip().lstrip("-* ").strip()
@@ -940,7 +950,15 @@ def build_body(title, song, artist, target_file, contributor, sources,
     except Exception:
         _btn=(f'<p align="center"><a href="{download}"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/btn-download.svg" width="220" alt="下载歌词"></a></p>')
         _thx=""
-    return "\n\n".join(x for x in [card_md,_btn,_thx] if x)
+    # 隐藏标记保首次发布者/覆盖记录/来源，供下次规范化回读；页面与邮件不显示
+    _marker = "<!-- ttml-meta: first=" + (who or "-")
+    if sources:
+        _marker += " sources=" + " ".join(sources[:8])
+    if keep_overwrite:  # overwrite 放最后,回读正则取到 --> 为止
+        _marker += " overwrite=" + " ;; ".join(
+            re.sub(r"\s+", " ", ln).replace("--", "-") for ln in keep_overwrite)
+    _marker += " -->"
+    return "\n\n".join(x for x in [card_md,_btn,_thx,_marker] if x)
 
 def _strip_junk_brackets(text):
     """剥分轨/内嵌等杂项括号段，(Live) 等版本后缀保留。"""
