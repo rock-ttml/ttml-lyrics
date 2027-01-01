@@ -61,6 +61,9 @@ def card_md(repo, filename, author, token):
         old = ""
         if code == 200 and existing.get("content"):
             old = base64.b64decode(existing["content"]).decode("utf-8", "ignore")
+        # 封面保留:工具一键贡献已把歌曲封面内嵌进仓库卡片,新卡无封面不覆盖
+        if old and "<image" in old and "<image" not in svg:
+            svg = old
         if old != svg:
             payload = {"message": f"生成歌曲卡片：{Path(filename).stem}",
                        "content": base64.b64encode(svg.encode()).decode(),

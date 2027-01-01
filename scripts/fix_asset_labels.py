@@ -906,6 +906,10 @@ def build_body(title, song, artist, target_file, contributor, sources,
         svg = card.card_svg(meta, who, labels, card_status)
         out = ROOT / card.card_filename(target_file)
         out.parent.mkdir(parents=True, exist_ok=True)
+        if out.exists():
+            _old = out.read_text(encoding="utf-8")
+            if "<image" in _old and "<image" not in svg:
+                svg = _old  # 工具贡献的封面卡不被无封面新卡覆盖
         if not out.exists() or out.read_text(encoding="utf-8") != svg:
             out.write_text(svg, encoding="utf-8")
         version = hashlib.sha1(svg.encode()).hexdigest()[:8]
