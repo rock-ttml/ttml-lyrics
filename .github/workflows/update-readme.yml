@@ -3,7 +3,7 @@ name: 更新 README 贡献统计
 on:
   push:
     branches: [main]
-    paths: ['*.ttml', '**.ttml', 'scripts/update_readme.py', 'scripts/build_index.py', 'scripts/pr_labels.py', '.github/workflows/update-readme.yml']
+    paths: ['*.ttml', '**.ttml', 'scripts/update_readme.py', 'scripts/build_index.py', 'scripts/pr_labels.py', 'scripts/song_card.py', 'scripts/fix_asset_labels.py', 'assets/btn-*.svg', '.github/workflows/update-readme.yml']
   release:
     types: [published]
   workflow_dispatch:
