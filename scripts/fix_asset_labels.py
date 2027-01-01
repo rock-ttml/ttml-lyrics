@@ -856,11 +856,7 @@ def build_body(title, song, artist, target_file, contributor, sources,
     # 规范化（覆盖记录/感谢照常更新），不批量把旧版刷成卡片；
     # 新建/补建与已是卡片样式的走卡片。歌曲真被覆盖更新时，
     # 工具/工作流那条路会把说明换成卡片。
-    if existing_body and "| 项目 | 内容 |" in existing_body \
-            and "assets/card-" not in existing_body:
-        return build_body_legacy(title, song, artist, target_file,
-                                 contributor, sources, keep_overwrite,
-                                 tag_name, existing_body)
+    # svg-only:旧表格发行版下次规范化时一并换成纯SVG
     quoted = urllib.parse.quote(target_file)
     download = ("https://rock-ttml.github.io/ttml-editor/?download=" + quoted)
     blob = f"https://github.com/{REPO}/blob/main/{quoted}"
@@ -932,44 +928,15 @@ def build_body(title, song, artist, target_file, contributor, sources,
     info_bits.append("🛠️ 来源 [TTML 修改](https://rock-ttml.github.io/ttml-editor/) 一键贡献")
     if meta_line:
         info_bits.append(meta_line)
-    # 精简版（meta-full）：卡片为主，只留标题/元数据一行/标签/按钮/
-    # 感谢/覆盖记录，删引用行与文件大小来源堆砌。
-    lines = [card_md, "", f"## 🎵 {md_escape(title)}"]
-    if meta_line:
-        lines += ["", meta_line]
-    _labels = release_labels_row(target_file, keep_overwrite, existing_body)
-    if _labels:
-        lines += ["", _labels]
-    lines += [
-        "",
-        f"[⬇️ **下载歌词**]({download})　[▶️ **预览歌词**]({preview})　"
-        f"[📂 **仓库文件**]({blob})",
-        "",
-        "---",
-        "",
-        "点「下载歌词」会打开工具页并按原文件名自动下载，"
-        "下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。"
-        "想贡献你的歌词：打开 [TTML 修改]"
-        "(https://rock-ttml.github.io/ttml-editor/)，"
-        "登录 GitHub 后一键贡献即可。",
-    ]
-    thanks = []
-    if who.startswith("@"):
-        thanks.append(f"感谢 {who} 首次发布这首歌词")
-    others = [w for w in ow_who if w != who]
-    if others:
-        thanks.append("感谢 " + "、".join(others) + " 替换更新、完善这首歌词")
-    elif who.startswith("@") and ow_who:
-        thanks.append(f"也感谢 {who} 后续替换更新")
-    if thanks:
-        lines += ["", "> 💖 **感谢投稿人**　" + "；".join(thanks)
-                  + "。每一份投稿，都让曲库更完整一点，谢谢你们。"]
-    if sources:
-        lines += ["", f"**🔗 歌词来源**　{source_links_md(sources)}"]
-    if keep_overwrite:
-        lines += ["", "---", "", "### 🕘 覆盖记录", ""] + \
-            [f"- {ln}" for ln in keep_overwrite] + change_table_md(keep_overwrite)
-    return "\n".join(lines) + "\n"
+    # svg-only-20270101:无纯文字,只有卡片+SVG按钮+SVG感谢横幅(16套轮换);
+    # 覆盖/来源/标签信息在卡片与GitHub标签里,正文不堆文字
+    try:
+        _btn=card.buttons_md([("btn-download",download,"下载歌词"),("btn-preview",preview,"预览歌词"),("btn-repo",blob,"仓库文件")])
+        _thx=card.thanks_md(title+who)
+    except Exception:
+        _btn=(f'<p align="center"><a href="{download}"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/btn-download.svg" width="220" alt="下载歌词"></a></p>')
+        _thx=""
+    return "\n\n".join(x for x in [card_md,_btn,_thx] if x)
 
 def _strip_junk_brackets(text):
     """剥分轨/内嵌等杂项括号段，(Live) 等版本后缀保留。"""

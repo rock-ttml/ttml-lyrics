@@ -107,9 +107,12 @@ def main():
         if args.file else ('<p align="center"><img src="https://raw.'
                            f'githubusercontent.com/{args.repo}/main/assets/'
                            'thanks-card.png" width="640" alt="感谢投稿"></p>')
-    verb = "已审核通过，并已替换更新原歌词" if args.replace else "已审核通过"
-    body = (f"{card}\n\n@{args.author} 🎉 《{song}》{verb}，谢谢投稿。\n\n"
-            f"[查看发行版](https://github.com/{args.repo}/releases) "
+    # svg-only:卡片+SVG按钮+SVG感谢横幅,无纯文字(标记为隐藏注释)
+    _i=sum(ord(c) for c in (song+args.author))%16
+    body = (f"{card}\n\n"
+            f'<p align="center"><a href="https://github.com/{args.repo}/releases">'
+            f'<img src="https://raw.githubusercontent.com/{args.repo}/main/assets/btn-release.svg" width="220" alt="查看发行版"></a></p>\n\n'
+            f'<p align="center"><img src="https://raw.githubusercontent.com/{args.repo}/main/assets/thanks-{_i}.svg" width="840" alt="感谢投稿"></p>'
             "<!-- ttml-thanks -->")
     code, _ = api(args.repo, f"/issues/{args.pr}/comments", token,
                   method="POST", payload={"body": body})

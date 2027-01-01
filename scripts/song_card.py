@@ -455,6 +455,18 @@ _PALETTES = [
 ]
 
 
+# svg-only-20270101:发行说明/审核感谢/邮件无纯文字,只有SVG卡片+SVG按钮+SVG感谢文案(16套轮换)
+THANKS_VARIANTS=["TTML Editor 感谢您的慷慨","谢谢你把这首歌带到这里","每一行歌词都值得被好好听见","感谢投稿，歌声因你更完整","你的分享让更多人唱对这一句","TTML Editor 谢谢你的用心","好歌词值得被认真对待，谢谢你","感谢你为歌词库添上这一首","逐字之间，都是你的功劳","谢谢你，让旋律有了注脚","TTML Editor 感谢每一位投稿人","这首歌的歌词因你而完整","感谢分享，愿歌声陪你很久","你的投稿是歌词库的礼物","谢谢你认真打磨每一行","TTML Editor 向投稿人致谢"]
+def thanks_idx(seed_text):
+    return sum(ord(c) for c in (seed_text or "")) % len(THANKS_VARIANTS)
+def thanks_md(seed_text, repo="rock-ttml/ttml-lyrics"):
+    i=thanks_idx(seed_text)
+    return (f'<p align="center"><img src="https://raw.githubusercontent.com/{repo}/main/assets/thanks-{i}.svg" '
+            f'width="840" alt="{THANKS_VARIANTS[i]}"></p>')
+def buttons_md(pairs, repo="rock-ttml/ttml-lyrics"):
+    imgs=" ".join(f'<a href="{u}"><img src="https://raw.githubusercontent.com/{repo}/main/assets/{b}.svg" width="220" alt="{a}"></a>' for b,u,a in pairs)
+    return f'<p align="center">{imgs}</p>'
+
 def card_svg(meta, contributor="", labels=None, status_text=""):
     title = meta.get("title") or meta.get("file", "")
     artist = meta.get("artist") or ""
@@ -487,7 +499,7 @@ def card_svg(meta, contributor="", labels=None, status_text=""):
     who = contributor or ""
     foot = " · ".join(x for x in [
         ("首次发布 " + who) if who and not status_text else status_text,
-        "TTML 修改一键贡献"] if x)
+        THANKS_VARIANTS[thanks_idx(title + artist + who)]] if x)
     font = ("'MiSans','PingFang SC','Noto Sans CJK SC',"
             "'Microsoft YaHei',sans-serif")
     cover = meta.get("cover_data") or (cover_data_url(meta) if meta.get("cover_url") else "")
