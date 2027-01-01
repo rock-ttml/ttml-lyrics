@@ -96,8 +96,9 @@ def card_filename(filename):
 
 
 def card_url(filename, version=""):
+    # 邮件面引用 PNG（SVG 中文在邮件里方块）；SVG 原文件保留给网页
     url = (f"https://raw.githubusercontent.com/{REPO}/main/"
-           + card_filename(filename))
+           + card_filename(filename)[:-4] + ".png")
     return url + (f"?v={version}" if version else "")
 
 
@@ -461,10 +462,10 @@ def thanks_idx(seed_text):
     return sum(ord(c) for c in (seed_text or "")) % len(THANKS_VARIANTS)
 def thanks_md(seed_text, repo="rock-ttml/ttml-lyrics"):
     i=thanks_idx(seed_text)
-    return (f'<p align="center"><img src="https://raw.githubusercontent.com/{repo}/main/assets/thanks-{i}.svg" '
+    return (f'<p align="center"><img src="https://raw.githubusercontent.com/{repo}/main/assets/thanks-{i}.png" '
             f'width="840" alt="{THANKS_VARIANTS[i]}"></p>')
 def buttons_md(pairs, repo="rock-ttml/ttml-lyrics"):
-    imgs=" ".join(f'<a href="{u}"><img src="https://raw.githubusercontent.com/{repo}/main/assets/{b}.svg" width="132" alt="{a}"></a>' for b,u,a in pairs)
+    imgs=" ".join(f'<a href="{u}"><img src="https://raw.githubusercontent.com/{repo}/main/assets/{b}.png" width="132" alt="{a}"></a>' for b,u,a in pairs)
     return f'<p align="center">{imgs}</p>'
 
 def card_svg(meta, contributor="", labels=None, status_text="", status=""):

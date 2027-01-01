@@ -26,6 +26,7 @@ alt 仍写完整中文（图被拦时邮件里显示 alt，不裸奔）。
 （生成卡片的脚本在提交 SVG 的同一处调用，先渲 PNG 再引用 PNG）。
 """
 import argparse
+import os
 import re
 import shutil
 import subprocess
@@ -152,8 +153,26 @@ def verify_png(png_path):
         return None
 
 
+def ensure_ci_deps():
+    """CI 里缺渲染器/中文字体时自装（工作流不用改，脚本自包含）。
+    只在 GitHub Actions 里跑 apt；本机缺依赖仍走原来的报错。"""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    if shutil.which("rsvg-convert") and has_cjk_font():
+        return
+    try:
+        subprocess.run(["sudo", "apt-get", "update", "-qq"],
+                       check=True, timeout=300)
+        subprocess.run(["sudo", "apt-get", "install", "-y", "-qq",
+                        "librsvg2-bin", "fonts-noto-cjk"],
+                       check=True, timeout=600)
+    except Exception as e:
+        print(f"CI 自装渲染依赖失败：{e}", file=sys.stderr)
+
+
 def render_text(svg_text, png_path, scale=SCALE):
     """SVG 字符串 -> PNG 文件。含中文且无中文字体时拒绝渲染。"""
+    ensure_ci_deps()
     if CJK.search(re.sub(r"<[^>]+>", "", svg_text)) \
             and has_cjk_font() is False:
         raise RuntimeError(

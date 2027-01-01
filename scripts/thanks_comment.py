@@ -74,6 +74,25 @@ def card_md(repo, filename, author, token):
                           method="PUT", payload=payload)
             if code not in (200, 201):
                 return fallback
+        # 同步渲邮件 PNG 并提交（引用 PNG 防中文方块，失败退回横幅）
+        try:
+            import render_email_png
+            png_path = Path(card_path).with_suffix(".png")
+            render_email_png.render_text(svg, png_path)
+            pcode, pexisting = api(
+                repo, f"/contents/{png_path.as_posix()}?ref=main", token)
+            ppayload = {"message": f"生成歌曲卡片 PNG：{Path(filename).stem}",
+                        "content": base64.b64encode(png_path.read_bytes()).decode(),
+                        "branch": "main"}
+            if pcode == 200 and pexisting.get("sha"):
+                ppayload["sha"] = pexisting["sha"]
+            pcode, _ = api(repo, f"/contents/{png_path.as_posix()}",
+                           token, method="PUT", payload=ppayload)
+            if pcode not in (200, 201):
+                return fallback
+        except Exception as e:
+            print(f"渲染/提交卡片 PNG 失败（退回横幅图）：{e}", file=sys.stderr)
+            return fallback
         version = hashlib.sha1(svg.encode()).hexdigest()[:8]
         return (f'<p align="center"><img src="'
                 f'{song_card.card_url(Path(filename).name, version)}" '
@@ -114,8 +133,8 @@ def main():
     _i=sum(ord(c) for c in (song+args.author))%16
     body = (f"{card}\n\n"
             f'<p align="center"><a href="https://github.com/{args.repo}/releases">'
-            f'<img src="https://raw.githubusercontent.com/{args.repo}/main/assets/btn-release.svg" width="220" alt="查看发行版"></a></p>\n\n'
-            f'<p align="center"><img src="https://raw.githubusercontent.com/{args.repo}/main/assets/thanks-{_i}.svg" width="840" alt="感谢投稿"></p>'
+            f'<img src="https://raw.githubusercontent.com/{args.repo}/main/assets/btn-release.png" width="132" alt="查看发行版"></a></p>\n\n'
+            f'<p align="center"><img src="https://raw.githubusercontent.com/{args.repo}/main/assets/thanks-{_i}.png" width="840" alt="{song_card.THANKS_VARIANTS[_i]}"></p>'
             "<!-- ttml-thanks -->")
     code, _ = api(args.repo, f"/issues/{args.pr}/comments", token,
                   method="POST", payload={"body": body})

@@ -924,6 +924,17 @@ def build_body(title, song, artist, target_file, contributor, sources,
                             status="overwrite" if keep_overwrite else "added")
         if not out.exists() or out.read_text(encoding="utf-8") != svg:
             out.write_text(svg, encoding="utf-8")
+        # 邮件面 PNG：同名 PNG 与 SVG 一起进仓（引用已切 PNG，防中文方块）
+        try:
+            import importlib.util as _ilu
+            _spec = _ilu.spec_from_file_location(
+                "render_email_png",
+                Path(__file__).resolve().parent / "render_email_png.py")
+            _rep = _ilu.module_from_spec(_spec)
+            _spec.loader.exec_module(_rep)
+            _rep.render_text(svg, out.with_suffix(".png"))
+        except Exception as _e:
+            print(f"渲染邮件 PNG 失败（不阻断）：{_e}")
         version = hashlib.sha1(svg.encode()).hexdigest()[:8]
         card_md = (f'<p align="center"><img src="{card.card_url(target_file, version)}" '
                    f'width="840" alt="{md_escape(title)}"></p>')
@@ -950,7 +961,7 @@ def build_body(title, song, artist, target_file, contributor, sources,
         _btn=card.buttons_md([("btn-download",download,"下载歌词"),("btn-preview",preview,"预览歌词"),("btn-repo",blob,"仓库文件")])
         _thx=card.thanks_md(title+who)
     except Exception:
-        _btn=(f'<p align="center"><a href="{download}"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/btn-download.svg" width="220" alt="下载歌词"></a></p>')
+        _btn=(f'<p align="center"><a href="{download}"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/btn-download.png" width="132" alt="下载歌词"></a></p>')
         _thx=""
     # 隐藏标记保首次发布者/覆盖记录/来源，供下次规范化回读；页面与邮件不显示
     _marker = "<!-- ttml-meta: first=" + (who or "-")
@@ -1322,6 +1333,21 @@ def main():
         cleanup_duplicate_releases.cleanup()
     except Exception as e:
         print(f"重复发行版清理失败（下次触发重试）：{e}", file=sys.stderr)
+    # 补渲邮件面全部 PNG（card/btn/thanks 存量+新图）并 stage，
+    # update-readme 工作流 commit 时一并进仓；失败不阻断规范化
+    try:
+        import subprocess as _sp
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import render_email_png as _rep
+        for _svg in _rep.targets(ROOT / "assets"):
+            try:
+                _rep.render_file(_svg)
+            except Exception as _e:
+                print(f"补渲 {_svg.name} 失败：{_e}")
+        _sp.run(["git", "add", "-A", "assets/*.png"], cwd=ROOT,
+                capture_output=True)
+    except Exception as e:
+        print(f"邮件 PNG 补渲失败（不阻断）：{e}")
     repo_files = merge_duplicate_files(repo_ttml_files())
     changed = 0
     releases = list_releases()
