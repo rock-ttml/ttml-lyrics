@@ -464,10 +464,10 @@ def thanks_md(seed_text, repo="rock-ttml/ttml-lyrics"):
     return (f'<p align="center"><img src="https://raw.githubusercontent.com/{repo}/main/assets/thanks-{i}.svg" '
             f'width="840" alt="{THANKS_VARIANTS[i]}"></p>')
 def buttons_md(pairs, repo="rock-ttml/ttml-lyrics"):
-    imgs=" ".join(f'<a href="{u}"><img src="https://raw.githubusercontent.com/{repo}/main/assets/{b}.svg" width="220" alt="{a}"></a>' for b,u,a in pairs)
+    imgs=" ".join(f'<a href="{u}"><img src="https://raw.githubusercontent.com/{repo}/main/assets/{b}.svg" width="132" alt="{a}"></a>' for b,u,a in pairs)
     return f'<p align="center">{imgs}</p>'
 
-def card_svg(meta, contributor="", labels=None, status_text=""):
+def card_svg(meta, contributor="", labels=None, status_text="", status=""):
     title = meta.get("title") or meta.get("file", "")
     artist = meta.get("artist") or ""
     album = meta.get("album") or ""
@@ -476,7 +476,12 @@ def card_svg(meta, contributor="", labels=None, status_text=""):
     chips = [l for l in (labels or [])
              if not l.startswith(("歌手：", "专辑：", "专辑歌手：", "厂牌：",
                                   "流派：", "发行年份："))
-             and l not in ("歌词提交", "歌词补正", "已修改", "覆盖新版本")][:7]
+             and l not in ("歌词提交", "歌词补正", "已修改", "覆盖新版本",
+                           "首次发布", "最新覆盖")][:6]
+    # 状态徽章首位高亮：首次发布 / 最新覆盖（覆盖时显示最新覆盖）
+    _st = status or ("overwrite" if ("覆盖" in status_text or "替换" in status_text)
+                     else "added")
+    status_badge = "最新覆盖" if _st in ("overwrite", "modified", "both") else "首次发布"
     meta_bits = []
     if meta.get("genre"):
         meta_bits.append("、".join(meta["genre"][:2]))
@@ -498,7 +503,8 @@ def card_svg(meta, contributor="", labels=None, status_text=""):
         (f" ({meta['year']})" if meta.get("year") else "")
     who = contributor or ""
     foot = " · ".join(x for x in [
-        ("首次发布 " + who) if who and not status_text else status_text,
+        status_text or (("最新覆盖 " + who) if _st in ("overwrite", "modified", "both") and who
+                        else ("首次发布 " + who) if who else ""),
         THANKS_VARIANTS[thanks_idx(title + artist + who)]] if x)
     font = ("'MiSans','PingFang SC','Noto Sans CJK SC',"
             "'Microsoft YaHei',sans-serif")
@@ -543,17 +549,27 @@ def card_svg(meta, contributor="", labels=None, status_text=""):
             f'{252 - h1}" dur="{dur:.2f}s" repeatCount="indefinite"/></rect>')
     # 成分徽章
     chip_svg, cx = [], 248
-    for name in chips:
+    for name in [status_badge] + chips:
         w = _text_w(name, 15) + 28
         if cx + w > 792:
             break
-        chip_svg.append(
-            f'<rect x="{cx}" y="196" width="{w:.0f}" height="32" rx="16" '
-            f'fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" '
-            f'stroke-opacity="0.22"/>'
-            f'<text x="{cx + w / 2:.0f}" y="217" font-size="15" '
-            f'fill="#f5f5f7" text-anchor="middle" font-family="{font}">'
-            f'{_esc(name)}</text>')
+        if name == status_badge:
+            _fill = "#ff9f0a" if name == "最新覆盖" else "#30d158"
+            chip_svg.append(
+                f'<rect x="{cx}" y="196" width="{w:.0f}" height="32" rx="16" '
+                f'fill="{_fill}" fill-opacity="0.92"/>'
+                f'<circle cx="{cx + 16}" cy="212" r="4" fill="#ffffff"/>'
+                f'<text x="{cx + w / 2 + 6:.0f}" y="217" font-size="15" '
+                f'font-weight="700" fill="#ffffff" text-anchor="middle" '
+                f'font-family="{font}">{_esc(name)}</text>')
+        else:
+            chip_svg.append(
+                f'<rect x="{cx}" y="196" width="{w:.0f}" height="32" rx="16" '
+                f'fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" '
+                f'stroke-opacity="0.22"/>'
+                f'<text x="{cx + w / 2:.0f}" y="217" font-size="15" '
+                f'fill="#f5f5f7" text-anchor="middle" font-family="{font}">'
+                f'{_esc(name)}</text>')
         cx += w + 10
     credit_bits = []
     for _lb, _fd in (("作词", "lyricist"), ("作曲", "composer"),
@@ -626,7 +642,7 @@ def main():
     meta = metadata(args.file)
     meta["cover_data"] = cover_data_url(meta)
     labels = all_labels(args.file, meta, args.status)
-    svg = card_svg(meta, args.contributor, labels)
+    svg = card_svg(meta, args.contributor, labels, status=args.status or "")
     if args.print_svg:
         print(svg)
         return 0

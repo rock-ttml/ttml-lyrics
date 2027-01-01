@@ -913,13 +913,15 @@ def build_body(title, song, artist, target_file, contributor, sources,
         labels = card.all_labels(ROOT / target_file, meta,
                                  "overwrite" if keep_overwrite else "added")
         meta_line = card.metadata_info_line(meta)
-        svg = card.card_svg(meta, who, labels, card_status)
         out = ROOT / card.card_filename(target_file)
         out.parent.mkdir(parents=True, exist_ok=True)
-        if out.exists():
+        if out.exists() and not meta.get("cover_data"):
             _old = out.read_text(encoding="utf-8")
-            if "<image" in _old and "<image" not in svg:
-                svg = _old  # 工具贡献的封面卡不被无封面新卡覆盖
+            _m = re.search(r'<image href="([^"]+)"', _old)
+            if _m:  # 保留工具贡献封面，同时重生成卡片更新状态徽章
+                meta["cover_data"] = _m.group(1)
+        svg = card.card_svg(meta, who, labels, card_status,
+                            status="overwrite" if keep_overwrite else "added")
         if not out.exists() or out.read_text(encoding="utf-8") != svg:
             out.write_text(svg, encoding="utf-8")
         version = hashlib.sha1(svg.encode()).hexdigest()[:8]
@@ -1275,7 +1277,7 @@ def create_missing_releases(releases, repo_files, matched_files):
                     pass
                 raise
             api(f"/repos/{REPO}/releases/{release['id']}", method="PATCH",
-                payload={"draft": False})
+                payload={"draft": False, "make_latest": "false"})
             # 发布后自检：并发下若已有更早建的同歌发行版，
             # 删掉自己刚建的这份（连 tag），只留先到的一份
             try:
@@ -1452,6 +1454,26 @@ def main():
     except Exception as e:
         print(f"结尾重复发行版清理失败（下次触发重试）：{e}",
               file=sys.stderr)
+    # Latest 标定自愈：最新发布的歌词发行版才是 Latest，
+    # 旧歌覆盖/补建/规范化不抢标（此前没写 make_latest，
+    # GitHub 默认标定与发布时间对不上，旧歌挂着最新发行版）
+    try:
+        published = [r for r in list_releases()
+                     if not r.get("draft") and not r.get("prerelease")]
+        if published:
+            newest = max(published,
+                         key=lambda r: r.get("published_at") or "")
+            try:
+                current = api(f"/repos/{REPO}/releases/latest")
+            except Exception:
+                current = {}
+            if current.get("id") != newest.get("id"):
+                api(f"/repos/{REPO}/releases/{newest['id']}",
+                    method="PATCH", payload={"make_latest": "true"})
+                print(f"Latest 标定修正：{current.get('name')} -> "
+                      f"{newest.get('name')}")
+    except Exception as e:
+        print(f"Latest 标定修正失败（下次重试）：{e}", file=sys.stderr)
     print(f"完成，共 {changed} 处更新")
     return 0
 
