@@ -606,6 +606,8 @@ jobs:
 
           def ensure_labels_in_body(body, path, status=""):
               body = body or ""
+              if "assets/card-" in body and "ttml-meta:" in body:
+                  return body, False  # 纯 SVG 说明不插纯文字标签行
               row = labels_row(path, status, body)
               if not row:
                   return body, False
@@ -641,7 +643,7 @@ jobs:
               不阻断建版。卡片口径与 scripts/song_card.py、工具页一致。"""
               fallback = ('<p align="center"><a href="https://rock-ttml.github.io/ttml-editor/">'
                           '<img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/'
-                          'main/assets/release-card.png" width="640" alt="TTML 修改"></a></p>')
+                          'main/assets/release-card.svg" width="840" alt="TTML 修改"></a></p>')
               try:
                   import importlib.util
                   spec = importlib.util.spec_from_file_location(
@@ -667,6 +669,8 @@ jobs:
                   if existing and existing.get("content"):
                       old_svg = base64.b64decode(existing["content"]).decode(
                           "utf-8", "ignore")
+                  if "<image" in old_svg and "<image" not in svg:
+                      svg = old_svg  # 工具贡献的封面卡不被无封面新卡覆盖
                   if old_svg != svg:
                       payload = {"message": f"生成歌曲卡片：{Path(path).stem}",
                                  "content": base64.b64encode(
@@ -686,15 +690,14 @@ jobs:
 
 
           def notes_for(path, tag_name="", status=""):
-              # 与 scripts/fix_asset_labels.py build_body、工具 ghReleaseBody
-              # 同模板：元数据 SVG 动态卡片 + 标题 + 引用 + 一行小字信息 +
-              # 标签行 + 按钮行，不再用表格。下载按钮指向工具页 ?download=。
+              # svg-only-20270101:发行说明无纯文字,只有歌曲SVG卡片+
+              # SVG按钮(下载/预览/仓库)+SVG感谢横幅(16套按歌名轮换);
+              # 与 fix_asset_labels.build_body、工具 ghReleaseBody 同口径。
+              # 首次发布者存隐藏标记供规范化回读,页面/邮件不显示。
               name = stem_clean(Path(path).stem)
               parts = re.split(r"\s+[-–—]\s+(?![^\[【]*[\]】])", name, maxsplit=1)
               title = parts[0]
               artist = parts[1] if len(parts) > 1 else ""
-              size = Path(path).stat().st_size
-              size_text = f"{size / 1024:.1f} KB" if size >= 1024 else f"{size} 字节"
               blob = f"https://github.com/{REPO}/blob/main/{urllib.parse.quote(path)}"
               download = ("https://rock-ttml.github.io/ttml-editor/?download="
                           + urllib.parse.quote(Path(path).name))
@@ -702,27 +705,16 @@ jobs:
                          + urllib.parse.quote(Path(path).name))
               _sha, first_who, _when = commit_info()
               card_md = song_card_md(path, title, artist, first_who)
-              info = (f"📄 文件 `{Path(path).name}`　·　💾 {size_text}　·　"
-                      f"🙌 首次发布 {first_who}　·　🛠️ 来源 "
-                      f"[TTML 修改](https://rock-ttml.github.io/ttml-editor/) 一键贡献")
-              _labels = labels_row(path, status or "A")
-              labels_block = f"\n{_labels}\n" if _labels else ""
-              return f"""{card_md}
-
-          ## 🎵 {md_escape(name)}
-
-          > TTML 逐字歌词 · 首次发布歌词 {first_who}
-
-          {info}
-          {labels_block}
-          [⬇️ **下载歌词**]({download})　[▶️ **预览歌词**]({preview})　[📂 **仓库文件**]({blob})
-
-          ---
-
-          点「下载歌词」会打开工具页并按原文件名自动下载，下载后导入支持 TTML 的播放器（如光锥音乐）即可使用。想贡献你的歌词：打开 [TTML 修改](https://rock-ttml.github.io/ttml-editor/)，登录 GitHub 后一键贡献即可。
-
-          > 💖 **感谢投稿人**　感谢 {first_who} 首次发布这首歌词。每一份投稿，都让曲库更完整一点，谢谢你们。
-          """
+              raw = f"https://raw.githubusercontent.com/{REPO}/main/assets/"
+              btns = (f'<p align="center">'
+                      f'<a href="{download}"><img src="{raw}btn-download.svg" width="220" alt="下载歌词"></a> '
+                      f'<a href="{preview}"><img src="{raw}btn-preview.svg" width="220" alt="预览歌词"></a> '
+                      f'<a href="{blob}"><img src="{raw}btn-repo.svg" width="220" alt="仓库文件"></a></p>')
+              idx = sum(ord(c) for c in (name + first_who)) % 16
+              thanks = (f'<p align="center"><img src="{raw}thanks-{idx}.svg" '
+                        f'width="840" alt="感谢投稿"></p>')
+              marker = f"<!-- ttml-meta: first={first_who or '-'} -->"
+              return "\n\n".join([card_md, btns, thanks, marker]) + "\n"
 
 
           def keeper_key(rel):
