@@ -14,9 +14,11 @@
     但主仓已存在同名歌词的覆盖更新也算已修改，不再误打歌词提交）
   覆盖新版本（红，覆盖替换已有歌词的新版本时再加）
   简体 / 繁体（按原文简繁特征字识别，混排可两个都打；日语/韩语不打）
-  元数据标签（只认 TTML/文件名里真实写着的，读不到不猜）：
-  歌手：<歌手> / 专辑：<专辑>（ttm:artist/album 或文件名「歌名 - 歌手」）、
-  对唱（v1+v2 声部）/ 合唱（v1000）/ 背景歌词（x-bg）/ 词曲作者（songwriters）
+  元数据标签（meta-full-20270101，与 song_card.py 同一元数据解析：
+  ttm/dc、amll:meta 通用 key、iTunesMetadata、开头 credits 行、文件名兜底，
+  只认真实写着的，读不到不猜）：
+  歌手：/ 专辑：/ 专辑歌手：/ 厂牌：/ 流派：/ 发行年份：<值>、
+  对唱/合唱/背景歌词/作词/作曲/编曲/制作人/词曲作者/ISRC（有才打）
 
 用法：
   pr_labels.py file.ttml [...]            # 只打印识别出的标签 JSON
@@ -46,6 +48,11 @@ LABEL_DEFS = {
     "合唱": ("7048e8", "带 v1000 合唱声部"),
     "背景歌词": ("1098ad", "带背景歌词"),
     "词曲作者": ("e8590c", "元数据带词曲作者"),
+    "作词": ("e8590c", "元数据带作词"),
+    "作曲": ("e8590c", "元数据带作曲"),
+    "编曲": ("e8590c", "元数据带编曲"),
+    "制作人": ("e8590c", "元数据带制作人"),
+    "ISRC": ("6e7781", "元数据带 ISRC"),
     "简体": ("2f81f7", "歌词原文为简体中文"),
     "繁体": ("db61a2", "歌词原文为繁体中文"),
 }
@@ -122,7 +129,7 @@ SCRIPT_LANG = {
     "gu": "gu", "pa": "pa", "my": "my", "km": "km", "lo": "lo",
     "si": "si", "am": "am", "bo": "bo", "mn": "mn",
 }
-MANAGED_PREFIXES = ("语言：", "注音：", "歌手：", "专辑：")
+MANAGED_PREFIXES = ("语言：", "注音：", "歌手：", "专辑：", "专辑歌手：", "厂牌：", "流派：", "发行年份：")
 MANAGED_EXACT = set(LABEL_DEFS) | {"逐字翻译/音译"}
 
 
@@ -308,48 +315,14 @@ CHINESE_LANGS = {"zh", "cmn"} | DIALECT_CODES
 
 
 def metadata_labels_for(path):
-    """按歌曲元数据打标签：歌手/专辑/对唱/合唱/背景歌词/词曲作者。
-    只认文件里真实写着的（ttm:artist/album、iTunes songwriters、
-    声部 agent、x-bg），歌手读不到退回文件名「歌名 - 歌手」；
-    专辑读不到不打，绝不猜。"""
-    from pathlib import Path as _P
-    p = _P(path)
+    """按歌曲元数据打标签，与 song_card.metadata 同一解析（meta-full）：
+    歌手/专辑/专辑歌手/厂牌/流派/发行年份值标签 + 对唱/合唱/背景歌词/
+    作词/作曲/编曲/制作人/词曲作者/ISRC 存在标签。读不到不打、不猜。"""
     try:
-        text = p.read_text(encoding="utf-8", errors="ignore")
-    except OSError:
-        text = ""
-    def field(tag):
-        m = re.search(r"<ttm:" + tag + r"\b[^>]*>([\s\S]*?)</ttm:" + tag + ">", text)
-        if not m and tag == "album":
-            m = re.search(r"<album\b[^>]*>([\s\S]*?)</album>", text)
-        if not m:
-            return ""
-        return re.sub(r"\s+", " ", re.sub(r"<[^>]*>", "", m.group(1))).strip()
-    artist = field("artist")
-    if not artist:
-        stem = re.sub(r"[（(]\s*(?:内嵌\s*TTML|已处理|副本|copy)\s*[）)]\s*$",
-                      "", p.stem, flags=re.I).strip()
-        parts = re.split(r"\s+[-–—]\s+(?![^\[【]*[\]】])", stem, maxsplit=1)
-        # PR 临时文件 1.ttml 这类无歌手文件名不打歌手标签
-        if len(parts) > 1 and not re.fullmatch(r"\d+", parts[0]):
-            artist = parts[1].strip()
-    labels = []
-    for prefix, value in (("歌手：", artist), ("专辑：", field("album"))):
-        v = re.sub(r"\s+", " ", value or "").strip()
-        if v and len(v) <= 40 and not re.search(r"[,，;；|/\\<>\"']", v):
-            labels.append(prefix + v)
-    agents = set(re.findall(r'<p\b[^>]*\bagent\s*=\s*"([^"]+)"', text)) | \
-        set(re.findall(r"<p\b[^>]*\bagent\s*=\s*'([^']+)'", text))
-    # agent 属性可能带命名空间前缀 ttm:agent，上面 \bagent 已覆盖
-    if "v1" in agents and "v2" in agents:
-        labels.append("对唱")
-    if "v1000" in agents:
-        labels.append("合唱")
-    if re.search(r'role\s*=\s*["\']x-bg["\']', text):
-        labels.append("背景歌词")
-    if re.search(r"<songwriter\b", text):
-        labels.append("词曲作者")
-    return labels
+        import song_card
+        return song_card.metadata_labels(song_card.metadata(path))
+    except Exception:
+        return []
 
 
 def labels_for(paths, status=None, overwrite=False):
@@ -458,7 +431,13 @@ def apply(repo, pr, labels, token):
                                      else ("d6336c", "歌手（歌曲元数据）")
                                      if name.startswith("歌手：")
                                      else ("7048e8", "专辑（歌曲元数据）")
-                                     if name.startswith("专辑：")
+                                     if name.startswith(("专辑：", "专辑歌手："))
+                                     else ("8250df", "厂牌（歌曲元数据）")
+                                     if name.startswith("厂牌：")
+                                     else ("1a7f64", "流派（歌曲元数据）")
+                                     if name.startswith("流派：")
+                                     else ("6e7781", "发行年份（歌曲元数据）")
+                                     if name.startswith("发行年份：")
                                      else ("0e8a9c", "注音语言（TTML Editor 多语言注音）"))
         code, _ = api("POST", f"{base}/labels", token,
                       {"name": name, "color": color, "description": desc})

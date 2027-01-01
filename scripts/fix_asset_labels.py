@@ -892,6 +892,7 @@ def build_body(title, song, artist, target_file, contributor, sources,
                '<img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/'
                'main/assets/release-card.png" width="640" '
                'alt="TTML 修改"></a></p>')
+    meta_line = ""
     try:
         import importlib.util
         spec = importlib.util.spec_from_file_location(
@@ -905,6 +906,7 @@ def build_body(title, song, artist, target_file, contributor, sources,
             meta["artist"] = artist
         labels = card.all_labels(ROOT / target_file, meta,
                                  "overwrite" if keep_overwrite else "added")
+        meta_line = card.metadata_info_line(meta)
         svg = card.card_svg(meta, who, labels, card_status)
         out = ROOT / card.card_filename(target_file)
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -928,6 +930,8 @@ def build_body(title, song, artist, target_file, contributor, sources,
                          + max(_times).strftime("%Y-%m-%d %H:%M:%S")
                          + "（北京时间）")
     info_bits.append("🛠️ 来源 [TTML 修改](https://rock-ttml.github.io/ttml-editor/) 一键贡献")
+    if meta_line:
+        info_bits.append(meta_line)
     lines = [
         card_md,
         "",

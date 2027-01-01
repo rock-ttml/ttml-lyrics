@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """读取 TTML 歌曲元数据，生成音乐 SVG 动态卡片（发行说明用）。
 
-元数据只认文件里真实写着的：ttm:title/artist/album、iTunesMetadata
-songwriters、body dur、xml:lang、itunes:timing、声部 agent（v1/v2/v1000）、
-背景歌词、段落 song-part；歌名/歌手读不到时退回文件名「歌名 - 歌手」。
-专辑等读不到就不显示、不猜。
+元数据只认文件里真实写着的（meta-full-20270101）：ttm/dc 标题歌手专辑、
+amll:meta 与通用 meta key/value（musicName/artists/album/albumArtist/
+lyricist/composer/arranger/producer/label/year/genre/isrc/track/disc/
+cover 等别名）、iTunesMetadata（songwriters 及同类子元素）、开头 credits
+行（作词/作曲/编曲/制作人/发行/厂牌及英文标签）、ttm:agent 演唱者名、
+body dur、xml:lang、itunes:timing、声部 agent（v1/v2/v1000）、背景歌词、
+段落 song-part；歌名/歌手读不到时退回文件名「歌名 - 歌手」。
+专辑等读不到就不显示、不猜。封面只用文件自带/元数据给的 URL，下载校验
+图片后 base64 内嵌（GitHub SVG 不加载外链），过大/失败退回唱片占位；
+不抓音乐软件图。
 
 卡片是自带 SMIL 动画的 SVG（唱片旋转、均衡器跳动、高亮扫过、进度条），
 不引用任何外链图片/字体，GitHub 用 <img> 引用 raw 地址即可动。
@@ -25,6 +31,8 @@ import json
 import re
 import sys
 import unicodedata
+import urllib.request
+import base64
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -53,7 +61,7 @@ def _clean(s):
 
 
 def stem_clean(stem):
-    return re.sub(r"[（(]\s*(?:内嵌\s*TTML|已处理|副本|copy)\s*[）)]\s*$",
+    return re.sub(r"[（(【\[]\s*(?:内嵌\s*TTML|内嵌同步歌词|内嵌歌词|已处理|副本|copy|分轨[^）)】\]]*)\s*[）)】\]]\s*$",
                   "", stem, flags=re.I).strip()
 
 
@@ -113,6 +121,84 @@ def _fmt_dur(sec):
     return f"{sec // 60}:{sec % 60:02d}"
 
 
+# 通用元数据 key 别名 -> 字段（amll:meta / meta name|key / iTunes 子元素）
+_META_KEYS = {
+    "title": "title", "musicname": "title", "songname": "title",
+    "trackname": "title",
+    "artist": "artist", "artists": "artist", "singer": "artist",
+    "singers": "artist", "performer": "artist", "vocalist": "artist",
+    "album": "album", "albumname": "album",
+    "albumartist": "album_artist", "albumartists": "album_artist",
+    "lyricist": "lyricist", "lyricists": "lyricist", "words": "lyricist",
+    "composer": "composer", "composers": "composer", "music": "composer",
+    "arranger": "arranger", "arrangers": "arranger", "arrangement": "arranger",
+    "producer": "producer", "producers": "producer",
+    "songwriter": "songwriters", "songwriters": "songwriters",
+    "label": "label", "publisher": "label", "recordlabel": "label",
+    "company": "label", "copyright": "label",
+    "year": "year", "date": "year", "releasedate": "year",
+    "releaseyear": "year", "released": "year",
+    "genre": "genre", "genres": "genre", "style": "genre",
+    "language": "language", "lang": "language",
+    "isrc": "isrc", "track": "track", "tracknumber": "track",
+    "disc": "disc", "discnumber": "disc",
+    "cover": "cover_url", "coverurl": "cover_url", "artwork": "cover_url",
+    "artworkurl": "cover_url", "image": "cover_url", "imageurl": "cover_url",
+    "albumcover": "cover_url", "pic": "cover_url", "picture": "cover_url",
+    "ncmmusicid": "ncm_id", "ncmid": "ncm_id", "qqmusicid": "qq_id",
+    "spotifyid": "spotify_id", "applemusicid": "apple_id",
+}
+_LIST_FIELDS = ("lyricist", "composer", "arranger", "producer",
+                "songwriters", "genre", "vocalists")
+_CREDIT_LABELS = [
+    (r"作词|填词|词作者|词\s*lyricist|lyricist|lyrics\s*by|words\s*by", "lyricist"),
+    (r"作曲|曲作者|曲\s*composer|composer|music\s*by|composed\s*by", "composer"),
+    (r"编曲|arranger|arranged\s*by|arrangement", "arranger"),
+    (r"制作人|监制|producer|produced\s*by", "producer"),
+    (r"词曲|songwriter|written\s*by", "songwriters"),
+    (r"发行公司|发行|厂牌|出品公司|出品|唱片公司|label|publisher|"
+     r"published\s*by|distributed\s*by|presented\s*by", "label"),
+    (r"专辑歌手|album\s*artist", "album_artist"),
+    (r"歌手|演唱|主唱|artist|singer|performer|vocalist", "artist"),
+    (r"专辑|album", "album"),
+    (r"流派|曲风|genre", "genre"),
+    (r"发行年份|年份|year|release\s*date", "year"),
+    (r"ISRC", "isrc"),
+]
+
+
+def _split_people(v):
+    parts = re.split(r"\s*(?:、|/|／|&|;|；|\band\b)\s*", v or "")
+    return [x.strip() for x in parts if x.strip()]
+
+
+def _set_field(meta, field, value):
+    v = _clean(value)
+    if not v or v in ("-", "未知", "unknown", "Unknown"):
+        return
+    if field in _LIST_FIELDS:
+        for item in _split_people(v):
+            if item not in meta[field] and len(meta[field]) < 8:
+                meta[field].append(item)
+    elif field == "year":
+        m = re.search(r"(19|20)\d{2}", v)
+        if m and not meta["year"]:
+            meta["year"] = m.group(0)
+    elif field == "isrc":
+        v = re.sub(r"[^A-Za-z0-9-]", "", v).upper()
+        if len(v) >= 10 and not meta["isrc"]:
+            meta["isrc"] = v
+    elif field in ("track", "disc"):
+        m = re.search(r"\d+", v)
+        if m and not meta[field]:
+            meta[field] = m.group(0)
+    elif field in ("artist", "album_artist") and meta.get(field):
+        if v not in meta[field].split("、"):
+            meta[field] += "、" + v
+    elif not meta.get(field):
+        meta[field] = v
+
+
 def metadata(path, text=None):
     """从 TTML 读歌曲元数据。读不到的字段留空，绝不猜。"""
     p = Path(path)
@@ -120,37 +206,74 @@ def metadata(path, text=None):
         text = p.read_text(encoding="utf-8", errors="ignore")
     title_f, artist_f = split_title_artist(p.stem)
     meta = {
-        "file": p.name, "title": title_f, "artist": artist_f, "album": "",
-        "songwriters": [], "duration": "", "lines": 0, "timed_spans": 0,
+        "file": p.name, "title": "", "artist": "", "album": "",
+        "album_artist": "", "lyricist": [], "composer": [], "arranger": [],
+        "producer": [], "songwriters": [], "vocalists": [], "label": "",
+        "year": "", "genre": [], "language": "", "isrc": "", "track": "",
+        "disc": "", "cover_url": "", "ncm_id": "", "qq_id": "",
+        "spotify_id": "", "apple_id": "",
+        "duration": "", "lines": 0, "timed_spans": 0,
         "lang": "", "timing": "", "duet": False, "chorus": False,
         "background": False, "sections": [], "size": 0,
+        "trans_langs": [], "roman_langs": [],
     }
     try:
         meta["size"] = p.stat().st_size
     except OSError:
         meta["size"] = len(text.encode())
-    # ttm:title / artist / album（工具导出或 AMLL 格式可能带）
-    for tag, key in (("title", "title"), ("artist", "artist"),
-                     ("album", "album")):
-        m = re.search(r"<ttm:" + tag + r"\b[^>]*>([\s\S]*?)</ttm:" + tag + ">",
-                      text)
-        if m:
-            v = _clean(re.sub(r"<[^>]*>", "", m.group(1)))
-            if v:
-                meta[key] = v
-    m = re.search(r"<album\b[^>]*>([\s\S]*?)</album>", text)
-    if m and not meta["album"]:
-        meta["album"] = _clean(re.sub(r"<[^>]*>", "", m.group(1)))
-    meta["songwriters"] = [_clean(re.sub(r"<[^>]*>", "", s)) for s in
-                           re.findall(r"<songwriter\b[^>]*>([\s\S]*?)"
-                                      r"</songwriter>", text)]
-    meta["songwriters"] = [s for s in meta["songwriters"] if s][:6]
+    head = text[:text.find("</head>") + 7] if "</head>" in text else text[:8000]
+    # 1) amll:meta / 通用 meta key=value（属性顺序不限）
+    for tag in re.findall(r"<(?:[A-Za-z_][\w.-]*:)?meta\b[^>]*>", head):
+        attrs = dict(re.findall(r'([\w:.-]+)\s*=\s*"([^"]*)"', tag))
+        attrs.update(dict(re.findall(r"([\w:.-]+)\s*=\s*'([^']*)'", tag)))
+        key = re.sub(r"[^a-z0-9]", "", (attrs.get("key") or
+                                        attrs.get("name") or
+                                        attrs.get("property") or "").lower())
+        field = _META_KEYS.get(key)
+        if field:
+            _set_field(meta, field, attrs.get("value") or
+                       attrs.get("content") or "")
+    # 2) ttm:/dc: 元素与 iTunesMetadata 子元素、通用同名字段元素
+    for m in re.finditer(r"<(?:ttm:|dc:|itunes:)?([A-Za-z]+)\b[^>]*>"
+                         r"([\s\S]*?)</(?:ttm:|dc:|itunes:)?\1>", head):
+        field = _META_KEYS.get(re.sub(r"[^a-z0-9]", "", m.group(1).lower()))
+        if field and "<" not in re.sub(r"<[^>]*>", "", m.group(2))[:0]:
+            _set_field(meta, field, re.sub(r"<[^>]*>", " ", m.group(2)))
+    # songwriter 逐个（iTunes 格式）
+    for s_ in re.findall(r"<songwriter\b[^>]*>([\s\S]*?)</songwriter>", text):
+        _set_field(meta, "songwriters", re.sub(r"<[^>]*>", " ", s_))
+    # 3) 开头 credits 行（只看正文前 14 行、显式标签才认）
+    body_text = text[text.find("<body"):] if "<body" in text else text
+    p_lines = re.findall(r"<p\b[^>]*>([\s\S]*?)</p>", body_text)[:14]
+    for ln in p_lines:
+        txt = _clean(re.sub(r"<[^>]*>", "", ln))
+        for pat, field in _CREDIT_LABELS:
+            m = re.match(r"(?:" + pat + r")\s*[:：]\s*(.+)$", txt, re.I)
+            if m:
+                if not meta.get(field):  # credits 只补空，不覆盖 head 元数据
+                    _set_field(meta, field, m.group(1))
+                break
     try:
         root = ET.fromstring(text)
     except ET.ParseError:
+        meta["title"] = meta["title"] or title_f
+        meta["artist"] = meta["artist"] or artist_f
         return meta
     meta["lang"] = (_attr(root, "lang") or "").strip()
+    meta["language"] = meta["language"] or meta["lang"]
     meta["timing"] = (_attr(root, "timing") or "").strip()
+    # ttm:agent 演唱者名（v1/v2/v1000 的 ttm:name）
+    for e in root.iter():
+        if _local(e.tag) == "agent":
+            nm = next((_clean("".join(c.itertext())) for c in e
+                       if _local(c.tag) == "name"), "")
+            if nm and not re.fullmatch(r"v\d+", nm, re.I):
+                _set_field(meta, "vocalists", nm)
+        lt = _local(e.tag)
+        if lt in ("translation", "transliteration") and _attr(e, "lang"):
+            key = "trans_langs" if lt == "translation" else "roman_langs"
+            if _attr(e, "lang") not in meta[key]:
+                meta[key].append(_attr(e, "lang"))
     body = next((e for e in root.iter() if _local(e.tag) == "body"), None)
     dur = _parse_time(_attr(body, "dur")) if body is not None else None
     agents, sections, last_end = set(), [], 0.0
@@ -177,26 +300,114 @@ def metadata(path, text=None):
     meta["chorus"] = "v1000" in agents
     meta["sections"] = sections[:8]
     meta["duration"] = _fmt_dur(dur or last_end)
+    meta["title"] = meta["title"] or title_f
+    meta["artist"] = meta["artist"] or artist_f
+    if not meta["artist"] and meta["vocalists"]:
+        meta["artist"] = "、".join(meta["vocalists"][:4])
     return meta
 
 
+def cover_data_url(meta, max_bytes=160000):
+    """封面 URL -> base64 data URL 内嵌。只用元数据给的 URL；
+    校验图片魔数，Pillow 在时压到 288px JPEG，超限/失败返回空（唱片占位）。"""
+    url = (meta or {}).get("cover_url") or ""
+    if url.startswith("data:image/"):
+        return url if len(url) <= max_bytes * 1.4 else ""
+    if not re.match(r"https?://", url):
+        return ""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "ttml-lyrics-card"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            data = r.read(3000000)
+    except Exception:
+        return ""
+    magic = (data[:3] == b"\xff\xd8\xff" or data[:8] == b"\x89PNG\r\n\x1a\n"
+             or data[:4] == b"RIFF" or data[:6] in (b"GIF87a", b"GIF89a"))
+    if not magic:
+        return ""
+    try:
+        from PIL import Image
+        import io
+        im = Image.open(io.BytesIO(data)).convert("RGB")
+        im.thumbnail((288, 288))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=82)
+        data = buf.getvalue()
+        mime = "image/jpeg"
+    except Exception:
+        if len(data) > max_bytes:
+            return ""
+        mime = ("image/jpeg" if data[:3] == b"\xff\xd8\xff" else
+                "image/png" if data[:4] == b"\x89PNG" else
+                "image/webp" if data[:4] == b"RIFF" else "image/gif")
+    if len(data) > max_bytes:
+        return ""
+    return f"data:{mime};base64," + base64.b64encode(data).decode()
+
+
+def metadata_info_line(meta):
+    """发行说明一行元数据小字（读到才写）。三处模板共用口径。"""
+    bits = []
+    if meta.get("album"):
+        bits.append("💿 专辑《" + meta["album"] + "》" +
+                    (f"（{meta['year']}）" if meta.get("year") else ""))
+    elif meta.get("year"):
+        bits.append("📅 " + meta["year"])
+    if meta.get("album_artist") and meta["album_artist"] != meta.get("artist"):
+        bits.append("专辑歌手 " + meta["album_artist"])
+    for label, field in (("作词", "lyricist"), ("作曲", "composer"),
+                         ("编曲", "arranger"), ("制作人", "producer")):
+        if meta.get(field):
+            bits.append(label + " " + "、".join(meta[field][:4]))
+    if not (meta.get("lyricist") or meta.get("composer")) \
+            and meta.get("songwriters"):
+        bits.append("词曲 " + "、".join(meta["songwriters"][:4]))
+    if meta.get("genre"):
+        bits.append("流派 " + "、".join(meta["genre"][:3]))
+    if meta.get("label"):
+        bits.append("厂牌 " + meta["label"])
+    if meta.get("duration"):
+        bits.append("时长 " + meta["duration"])
+    if meta.get("isrc"):
+        bits.append("ISRC " + meta["isrc"])
+    return "　·　".join(bits)
+
+
 def metadata_labels(meta):
-    """按元数据打的标签：歌手/专辑/对唱/合唱/背景歌词/词曲作者。
-    读不到不打。歌手/专辑过长或带怪字符不打，免得标签表被污染。"""
+    """按元数据打的标签。读不到不打；值过长/带怪字符不打。"""
     labels = []
     for prefix, value in (("歌手：", meta.get("artist")),
-                          ("专辑：", meta.get("album"))):
+                          ("专辑：", meta.get("album")),
+                          ("专辑歌手：", meta.get("album_artist")
+                           if meta.get("album_artist") != meta.get("artist") else ""),
+                          ("厂牌：", meta.get("label"))):
         v = _clean(value)
         if v and len(v) <= 40 and not re.search(r"[,，;；|/\\<>\"']", v):
             labels.append(prefix + v)
+    for g in (meta.get("genre") or [])[:3]:
+        if len(g) <= 24 and not re.search(r"[,，;；|/\\<>\"']", g):
+            labels.append("流派：" + g)
+    if meta.get("year"):
+        labels.append("发行年份：" + meta["year"])
     if meta.get("duet"):
         labels.append("对唱")
     if meta.get("chorus"):
         labels.append("合唱")
     if meta.get("background"):
         labels.append("背景歌词")
-    if meta.get("songwriters"):
+    if meta.get("lyricist"):
+        labels.append("作词")
+    if meta.get("composer"):
+        labels.append("作曲")
+    if meta.get("arranger"):
+        labels.append("编曲")
+    if meta.get("producer"):
+        labels.append("制作人")
+    if meta.get("songwriters") and not (meta.get("lyricist")
+                                        or meta.get("composer")):
         labels.append("词曲作者")
+    if meta.get("isrc"):
+        labels.append("ISRC")
     return labels
 
 
@@ -251,9 +462,17 @@ def card_svg(meta, contributor="", labels=None, status_text=""):
     seed = int(hashlib.sha1((title + artist).encode()).hexdigest()[:4], 16)
     c1, c2 = _PALETTES[seed % len(_PALETTES)]
     chips = [l for l in (labels or [])
-             if not l.startswith(("歌手：", "专辑："))
+             if not l.startswith(("歌手：", "专辑：", "专辑歌手：", "厂牌：",
+                                  "流派：", "发行年份："))
              and l not in ("歌词提交", "歌词补正", "已修改", "覆盖新版本")][:7]
     meta_bits = []
+    if meta.get("genre"):
+        meta_bits.append("、".join(meta["genre"][:2]))
+    if meta.get("language"):
+        meta_bits.append(meta["language"])
+    if meta.get("track"):
+        meta_bits.append("第 " + meta["track"] + " 首" +
+                         (f" · 碟 {meta['disc']}" if meta.get("disc") else ""))
     if meta.get("duration"):
         meta_bits.append("时长 " + meta["duration"])
     if meta.get("lines"):
@@ -263,13 +482,39 @@ def card_svg(meta, contributor="", labels=None, status_text=""):
     if meta.get("size"):
         kb = meta["size"] / 1024
         meta_bits.append(f"{kb:.1f} KB" if kb >= 1 else f"{meta['size']} 字节")
-    sub = artist + (f" · 《{album}》" if album else "")
+    sub = artist + (f" · 《{album}》" if album else "") + \
+        (f" ({meta['year']})" if meta.get("year") else "")
     who = contributor or ""
     foot = " · ".join(x for x in [
         ("首次发布 " + who) if who and not status_text else status_text,
         "TTML 修改一键贡献"] if x)
     font = ("'MiSans','PingFang SC','Noto Sans CJK SC',"
             "'Microsoft YaHei',sans-serif")
+    cover = meta.get("cover_data") or (cover_data_url(meta) if meta.get("cover_url") else "")
+    if cover.startswith(("data:image/", "blob:", "http")):
+        cover_svg = (
+            '<clipPath id="coverClip"><rect x="58" y="52" width="144" '
+            'height="144" rx="20"/></clipPath>'
+            f'<image href="{_esc(cover)}" x="58" y="52" width="144" '
+            'height="144" preserveAspectRatio="xMidYMid slice" '
+            'clip-path="url(#coverClip)"/>'
+            '<rect x="58" y="52" width="144" height="144" rx="20" '
+            'fill="none" stroke="#ffffff" stroke-opacity="0.22"/>')
+    else:
+        cover_svg = (
+            '<g><circle cx="130" cy="128" r="72" fill="#0a0a10" '
+            'stroke="#ffffff" stroke-opacity="0.16"/><g>'
+            '<circle cx="130" cy="128" r="58" fill="none" '
+            'stroke="#ffffff" stroke-opacity="0.10"/>'
+            '<circle cx="130" cy="128" r="44" fill="none" '
+            'stroke="#ffffff" stroke-opacity="0.10"/>'
+            '<path d="M130 56 A72 72 0 0 1 192 92" fill="none" '
+            'stroke="url(#accent)" stroke-width="5" stroke-linecap="round"/>'
+            '<animateTransform attributeName="transform" type="rotate" '
+            'from="0 130 128" to="360 130 128" dur="9s" '
+            'repeatCount="indefinite"/></g>'
+            '<circle cx="130" cy="128" r="25" fill="url(#accent)"/>'
+            '<circle cx="130" cy="128" r="6" fill="#101018"/></g>')
     # 均衡器：12 根柱子，SMIL 高度动画，节奏错开
     bars = []
     for i in range(12):
@@ -298,9 +543,18 @@ def card_svg(meta, contributor="", labels=None, status_text=""):
             f'fill="#f5f5f7" text-anchor="middle" font-family="{font}">'
             f'{_esc(name)}</text>')
         cx += w + 10
-    writers = ""
-    if meta.get("songwriters"):
-        writers = _fit("词曲 " + "、".join(meta["songwriters"]), 15, 540)
+    credit_bits = []
+    for _lb, _fd in (("作词", "lyricist"), ("作曲", "composer"),
+                     ("编曲", "arranger"), ("制作人", "producer")):
+        if meta.get(_fd):
+            credit_bits.append(_lb + " " + "、".join(meta[_fd][:3]))
+    if not credit_bits and meta.get("songwriters"):
+        credit_bits.append("词曲 " + "、".join(meta["songwriters"][:4]))
+    if meta.get("label"):
+        credit_bits.append(meta["label"])
+    if meta.get("isrc"):
+        credit_bits.append("ISRC " + meta["isrc"])
+    writers = _fit(" · ".join(credit_bits), 15, 540) if credit_bits else ""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="320" viewBox="0 0 840 320" role="img" aria-label="{_esc(title)}">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -328,17 +582,7 @@ def card_svg(meta, contributor="", labels=None, status_text=""):
       <animate attributeName="opacity" values="0.45;0.3;0.45" dur="8s" repeatCount="indefinite"/>
     </circle>
     <rect x="18" y="18" width="804" height="284" rx="22" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.14"/>
-    <g>
-      <circle cx="130" cy="128" r="72" fill="#0a0a10" stroke="#ffffff" stroke-opacity="0.16"/>
-      <g>
-        <circle cx="130" cy="128" r="58" fill="none" stroke="#ffffff" stroke-opacity="0.10"/>
-        <circle cx="130" cy="128" r="44" fill="none" stroke="#ffffff" stroke-opacity="0.10"/>
-        <path d="M130 56 A72 72 0 0 1 192 92" fill="none" stroke="url(#accent)" stroke-width="5" stroke-linecap="round"/>
-        <animateTransform attributeName="transform" type="rotate" from="0 130 128" to="360 130 128" dur="9s" repeatCount="indefinite"/>
-      </g>
-      <circle cx="130" cy="128" r="25" fill="url(#accent)"/>
-      <circle cx="130" cy="128" r="6" fill="#101018"/>
-    </g>
+    {cover_svg}
     {''.join(bars)}
     <text x="248" y="86" font-size="37" font-weight="700" fill="#ffffff" font-family="{font}">{_esc(_fit(title, 37, 540))}</text>
     <text x="248" y="124" font-size="21" fill="#e8e8ee" fill-opacity="0.88" font-family="{font}">{_esc(_fit(sub, 21, 540))}</text>
@@ -368,6 +612,7 @@ def main():
     ap.add_argument("--print-svg", action="store_true")
     args = ap.parse_args()
     meta = metadata(args.file)
+    meta["cover_data"] = cover_data_url(meta)
     labels = all_labels(args.file, meta, args.status)
     svg = card_svg(meta, args.contributor, labels)
     if args.print_svg:
