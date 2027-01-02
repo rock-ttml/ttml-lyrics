@@ -1340,6 +1340,8 @@ def main():
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import render_email_png as _rep
         for _svg in _rep.targets(ROOT / "assets"):
+            if _svg.with_suffix(".png").exists():
+                continue  # 只补缺失；全量重渲曾让规范化跑十来分钟、卡片久破图
             try:
                 _rep.render_file(_svg)
             except Exception as _e:

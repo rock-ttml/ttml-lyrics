@@ -95,8 +95,58 @@ def card_filename(filename):
     return f"assets/card-{safe}-{fnv_hash(filename)}.svg"
 
 
+def _ensure_card_png(filename):
+    """发行工作流引用 PNG 前先把同名 PNG 渲好提交进仓。
+
+    此前只提交 SVG 就引用 PNG，PNG 要等 update-readme 全量补渲
+    （十来分钟）才出现，期间发行版卡片破图只剩链接。
+    失败不阻断建版（规范化补渲仍会补上）。
+    """
+    import os, tempfile
+    if os.environ.get("GITHUB_WORKFLOW") != "歌词自动发行版":
+        return
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
+    if not token:
+        return
+    svg_path = card_filename(filename)
+    png_path = svg_path[:-4] + ".png"
+    def api(path, method="GET", payload=None):
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{REPO}/{path}", method=method,
+            data=json.dumps(payload).encode() if payload else None,
+            headers={"Authorization": f"Bearer {token}",
+                     "Accept": "application/vnd.github+json",
+                     "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read() or b"{}")
+    try:
+        svg = base64.b64decode(
+            api(f"contents/{svg_path}?ref=main")["content"]).decode()
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "render_email_png",
+            Path(__file__).resolve().parent / "render_email_png.py")
+        rep = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(rep)
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "card.png"
+            rep.render_text(svg, out)
+            data = out.read_bytes()
+        payload = {"message": f"生成歌曲卡片 PNG：{Path(filename).stem}",
+                   "content": base64.b64encode(data).decode(),
+                   "branch": "main"}
+        try:
+            payload["sha"] = api(f"contents/{png_path}?ref=main")["sha"]
+        except Exception:
+            pass
+        api(f"contents/{png_path}", method="PUT", payload=payload)
+    except Exception as e:
+        print(f"卡片 PNG 同步生成失败（规范化补渲兜底）：{e}", file=sys.stderr)
+
+
 def card_url(filename, version=""):
     # 邮件面引用 PNG（SVG 中文在邮件里方块）；SVG 原文件保留给网页
+    _ensure_card_png(filename)
     url = (f"https://raw.githubusercontent.com/{REPO}/main/"
            + card_filename(filename)[:-4] + ".png")
     return url + (f"?v={version}" if version else "")
