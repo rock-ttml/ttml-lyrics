@@ -4,9 +4,9 @@
 
 <h2 align="center">TTML 歌词库</h2>
 
-<p align="center"><sub>88 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
+<p align="center"><sub>89 首逐字歌词 · 点歌名预览注音与翻译</sub></p>
 <p align="center"><a href="https://rock-ttml.github.io/ttml-editor/?search=1"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-search.svg" alt="搜索歌词" height="30"></a> <a href="https://github.com/rock-ttml/ttml-lexicon"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-lexicon.svg" alt="AI 词库" height="30"></a> <a href="https://modelscope.cn/studios/rockdev2003/ttml-editor"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-mirror.svg" alt="大陆镜像" height="30"></a> <a href="https://ttml-editor-e07.pages.dev"><img src="https://raw.githubusercontent.com/rock-ttml/ttml-lyrics/main/assets/nav-cloudflare.svg" alt="Cloudflare 海外入口" title="Cloudflare 海外入口，大陆直连不保证" height="30"></a></p>
-<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%99%BE%E6%88%98%E6%88%90%E8%AF%972027%20-%20%E4%BB%A4%E7%8B%90%E8%A5%84%E5%84%BF%3B%E7%8E%8B%E6%95%AC%E8%BD%A9%20%28%E5%A6%96%E6%89%AC%29%3B%E8%8B%8F%E5%B0%9A%E5%8D%BF%3BAssen%E6%8D%B7%3B%E5%BC%A0%E6%9B%A6%E5%8C%80%3B%E5%8F%B8%E5%A4%8F%3B%E6%BD%98%E6%BD%98%3B%E5%85%B0%E9%9F%B3Reine%3B%E6%B5%81%E6%B5%AA%E7%9A%84%E8%9B%99%E8%9B%99%3B%E5%A4%A7%E9%97%A8E%3B%E7%8E%8B%E8%80%85%E8%8D%A3%E8%80%80%E5%90%8C%E4%BA%BA%E5%B1%80.ttml"><b>百战成诗2027</b>&nbsp;·&nbsp;令狐襄儿&nbsp;&amp;&nbsp;王敬轩&nbsp;(妖扬)&nbsp;&amp;&nbsp;苏尚卿&nbsp;&amp;&nbsp;Assen捷&nbsp;&amp;&nbsp;张曦匀&nbsp;&amp;&nbsp;司夏&nbsp;&amp;&nbsp;潘潘&nbsp;&amp;&nbsp;兰音Reine&nbsp;&amp;&nbsp;流浪的蛙蛙&nbsp;&amp;&nbsp;大门E&nbsp;&amp;&nbsp;王者荣耀同人局</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Mi%20Gente%20-%20J%20Balvin%20Willy%20William.ttml"><b>Mi&nbsp;Gente</b>&nbsp;·&nbsp;J&nbsp;Balvin&nbsp;Willy&nbsp;William</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E5%9B%A0%E4%B8%BA%E7%88%B1%E6%83%85%20-%20%E9%99%88%E5%A5%95%E8%BF%85%20%E7%8E%8B%E8%8F%B2.ttml"><b>因为爱情</b>&nbsp;·&nbsp;陈奕迅&nbsp;王菲</a></sub></p>
+<p align="center"><sub>最近上架&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Hands%20in%20the%20Fire%20%28Explicit%29%20-%20James%20Carter%20Nevve.ttml"><b>Hands&nbsp;in&nbsp;the&nbsp;Fire&nbsp;(Explicit)</b>&nbsp;·&nbsp;James&nbsp;Carter&nbsp;Nevve</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=%E7%99%BE%E6%88%98%E6%88%90%E8%AF%972027%20-%20%E4%BB%A4%E7%8B%90%E8%A5%84%E5%84%BF%3B%E7%8E%8B%E6%95%AC%E8%BD%A9%20%28%E5%A6%96%E6%89%AC%29%3B%E8%8B%8F%E5%B0%9A%E5%8D%BF%3BAssen%E6%8D%B7%3B%E5%BC%A0%E6%9B%A6%E5%8C%80%3B%E5%8F%B8%E5%A4%8F%3B%E6%BD%98%E6%BD%98%3B%E5%85%B0%E9%9F%B3Reine%3B%E6%B5%81%E6%B5%AA%E7%9A%84%E8%9B%99%E8%9B%99%3B%E5%A4%A7%E9%97%A8E%3B%E7%8E%8B%E8%80%85%E8%8D%A3%E8%80%80%E5%90%8C%E4%BA%BA%E5%B1%80.ttml"><b>百战成诗2027</b>&nbsp;·&nbsp;令狐襄儿&nbsp;&amp;&nbsp;王敬轩&nbsp;(妖扬)&nbsp;&amp;&nbsp;苏尚卿&nbsp;&amp;&nbsp;Assen捷&nbsp;&amp;&nbsp;张曦匀&nbsp;&amp;&nbsp;司夏&nbsp;&amp;&nbsp;潘潘&nbsp;&amp;&nbsp;兰音Reine&nbsp;&amp;&nbsp;流浪的蛙蛙&nbsp;&amp;&nbsp;大门E&nbsp;&amp;&nbsp;王者荣耀同人局</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://rock-ttml.github.io/ttml-editor/?preview=Mi%20Gente%20-%20J%20Balvin%20Willy%20William.ttml"><b>Mi&nbsp;Gente</b>&nbsp;·&nbsp;J&nbsp;Balvin&nbsp;Willy&nbsp;William</a></sub></p>
 
 | 歌曲 | 下载 |
 | --- | :---: |
@@ -23,6 +23,7 @@
 | [**Flamingo**](https://rock-ttml.github.io/ttml-editor/?preview=Flamingo%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml)<br><sub>米津玄师</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=Flamingo%20-%20%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%88.ttml) |
 | [**Gameboy**](https://rock-ttml.github.io/ttml-editor/?preview=Gameboy%20-%20KATSEYE.ttml)<br><sub>KATSEYE</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=Gameboy%20-%20KATSEYE.ttml) |
 | [**golden hour**](https://rock-ttml.github.io/ttml-editor/?preview=golden%20hour%20-%20JVKE.ttml)<br><sub>JVKE</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=golden%20hour%20-%20JVKE.ttml) |
+| [**Hands in the Fire (Explicit)**](https://rock-ttml.github.io/ttml-editor/?preview=Hands%20in%20the%20Fire%20%28Explicit%29%20-%20James%20Carter%20Nevve.ttml)<br><sub>James Carter Nevve</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=Hands%20in%20the%20Fire%20%28Explicit%29%20-%20James%20Carter%20Nevve.ttml) |
 | [**Hold On**](https://rock-ttml.github.io/ttml-editor/?preview=Hold%20On%20-%20Fadi.ttml)<br><sub>Fadi</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=Hold%20On%20-%20Fadi.ttml) |
 | [**Håll om mig**](https://rock-ttml.github.io/ttml-editor/?preview=H%C3%A5ll%20om%20mig%20-%20Nanne.ttml)<br><sub>Nanne</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=H%C3%A5ll%20om%20mig%20-%20Nanne.ttml) |
 | [**Kirari**](https://rock-ttml.github.io/ttml-editor/?preview=Kirari%20-%20%E8%97%A4%E4%BA%95%E9%A3%8E.ttml)<br><sub>藤井风</sub> | [下载](https://rock-ttml.github.io/ttml-editor/?download=Kirari%20-%20%E8%97%A4%E4%BA%95%E9%A3%8E.ttml) |
@@ -102,7 +103,7 @@
 <details>
 <summary>贡献者 · 怎么贡献 · 开源说明</summary>
 
-<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 13 首 · 130 分</sub>
+<a href="https://github.com/zjbenjamin"><img src="https://github.com/zjbenjamin.png?size=48" alt="@zjbenjamin" width="24" height="24"></a> **[@zjbenjamin](https://github.com/zjbenjamin)**<sub> 12 首 · 120 分</sub>
 
 感谢每一位把歌词做细、把注音对准的人。你的名字也会出现在这里（每首 10 分）。
 
